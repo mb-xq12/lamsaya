@@ -1,26 +1,50 @@
 # lamsaya
 
-![Design that doesn't look prompted. The word prompted is smeared by a thumb, like wet ink.](assets/banner.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.jpg">
+  <img src="assets/hero.webp" alt="Big red 3D letters say: Design that doesn't look prompted. A typical AI page drops on top of them and comes apart. Its parts are named: label over the heading, gradient text, cliche copy, pill buttons, made-up numbers. A yellow ball knocks them all away and lands as the full stop." width="100%">
+</picture>
 
 A design skill for Claude Code. It keeps your websites, apps, posters and prints from looking AI generated.
 
-Ask an AI for a page and you get the same one as everybody else: a small label above every heading, a "Most popular" pill, one coloured line in the headline, and "8k+ customers" that nobody counted. lamsaya teaches Claude to notice that, and to start from an idea instead.
+Ask an AI for a page and you often get the one everybody else got: a small label above the heading, a round gradient button, three equal cards, and "10k+ happy users" that nobody counted. lamsaya teaches Claude to notice that, and to start from an idea instead.
 
 The name is from the Arabic word lamsa (لمسة), a touch. As in the human touch.
 
 ## Same prompt, with and without
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/compare-still.jpg">
+  <img src="assets/compare.webp" alt="A yellow ball drags a divider across two real pages for the same bicycle shop. Sonnet 5.5 on its own made a green page with a small bike drawing and price cards. With lamsaya it made a blue page with huge white letters and a black and yellow price board. Then the same for Haiku 5.5." width="100%">
+</picture>
+
 > Make a one-page website for Corner Bikes, a small bicycle repair shop. Save it as index.html, one self-contained file. No external images.
 
-| Without lamsaya | With lamsaya |
-|---|---|
-| ![A dark page with an orange EST. 2009 badge, a centred two-colour headline, two buttons and a small grey bike drawing](assets/without.png) | ![A dark green page with the shop name in huge cream and yellow letters, and a price list right under it](assets/with.png) |
+That is the whole prompt. It doesn't mention the skill, Claude picked it up by itself. These are real pages, one run each, and nobody edited them.
 
-Both are Claude Sonnet 4.6, and neither page was edited. The prompt doesn't mention the skill, Claude picked it up by itself.
+On their own, Sonnet 5.5 and Haiku 5.5 wrote the same headline: "Your bike, back on the road." Sonnet also made up six prices, an address and a phone number. Haiku made up "1,000+ bikes serviced" and a story about starting in a garage.
 
-The page on the left says the shop opened in 2009 and fixed over 8,000 bikes. It made that up. The page on the right turned the shop's price board into the design, and left `[£XX]` where it didn't know a price.
+With lamsaya they started from the shop's price board and repair ticket, and left `[price]` where they didn't know one.
 
-An earlier version of the skill gave a clean but boring page for this same prompt. That is why it now starts with an idea. Take this as an example and not a benchmark.
+Opus 5.5 needs it less. On this prompt it made a good page without the skill too, with the gaps marked. One prompt is an example and not a benchmark, so try it on your own work.
+
+## One shop, six jobs
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/made-still.jpg">
+  <img src="assets/made.webp" alt="A pink table with six things for the same bicycle shop, all in blue, yellow and black: a website, a phone app, a poster with a big 622, tiles with the word bicycle in other scripts, a laser-engraved wooden sign and a printed repair ticket. A yellow ball hops from one to the next and each one moves." width="100%">
+</picture>
+
+The same rules work past the browser. The website is the real Sonnet page from the test above. The other five are samples made for this picture.
+
+## It knows effects by name
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/effects-still.jpg">
+  <img src="assets/effects.webp" alt="Twelve small tiles, each playing one effect with its name under it: number pop-in, like button, gooey plus reveal, dropdown menu morph, 3D tilt, card stack hover, book flip, exploded view, particle morph, dot matrix reveal, warped grid and ASCII animation." width="100%">
+</picture>
+
+These are 12 of the 39. Ask for one by name, or let it suggest one that fits. It waits for your yes before adding any of them.
 
 ## Install
 
@@ -53,11 +77,9 @@ Start a new Claude Code session and ask for a design. It loads by itself, or you
 
 **It doesn't make things up.** No invented years, reviews, prices or phone numbers. You get a marked gap and a list of what to fill in.
 
-**It asks before showing off.** It knows 39 effects by name, from a simple icon swap to an exploded product view. It suggests one that fits and waits for your yes.
-
 ## What's inside
 
-Only `SKILL.md` loads every time. Claude opens the other files when the job needs them, so it stays light on tokens.
+Only `SKILL.md` loads every time. Claude opens the other files only when the job needs them.
 
 | File | What it covers |
 |---|---|
@@ -85,6 +107,7 @@ These are opinions, and yours may differ. Create `references/personal.md` inside
 
 ## Good to know
 
+- It reads more and checks more, so it costs more. In the test above, Sonnet went from $0.09 to $0.13 for the page, and Opus from $0.41 to $0.83.
 - It was made and tested in Claude Code. The files are plain Markdown, so other agents that read skills may work too, but that is untested.
 - Most of the Arabic and laser rules come from real jobs. The print numbers and the rules for other languages are standard practice, and the languages still need a look from native readers. If you read one of them, please open an issue.
 - The laser numbers come from one CO2 machine. Test on yours first.
