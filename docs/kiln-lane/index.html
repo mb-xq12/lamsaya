@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiln Lane, evening pottery classes</title>
+<meta name="description" content="A small pottery studio that runs evening classes.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bowl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0.0 0.0L100.0 0.0L100.0 0.0L100.0 19.2L99.9 27.7L99.8 34.2L99.6 39.8L99.4 44.7L99.1 49.1L98.8 53.1L98.4 56.9L98.0 60.3L97.5 63.6L96.9 66.6L96.4 69.4L95.7 72.1L95.0 74.6L94.3 77.0L93.5 79.2L92.6 81.4L91.7 83.3L90.7 85.2L89.6 86.9L88.5 88.5L87.3 90.0L86.1 91.4L84.7 92.7L83.3 93.9L81.8 95.0L80.2 95.9L78.4 96.8L76.6 97.5L74.5 98.2L72.3 98.7L69.9 99.2L67.1 99.5L63.8 99.8L59.6 99.9L50.0 100.0L40.4 99.9L36.2 99.8L32.9 99.5L30.1 99.2L27.7 98.7L25.5 98.2L23.4 97.5L21.6 96.8L19.8 95.9L18.2 95.0L16.7 93.9L15.3 92.7L13.9 91.4L12.7 90.0L11.5 88.5L10.4 86.9L9.3 85.2L8.3 83.3L7.4 81.4L6.5 79.2L5.7 77.0L5.0 74.6L4.3 72.1L3.6 69.4L3.1 66.6L2.5 63.6L2.0 60.3L1.6 56.9L1.2 53.1L0.9 49.1L0.6 44.7L0.4 39.8L0.2 34.2L0.1 27.7L0.0 19.2L0.0 0.0Z'/%3E%3C/svg%3E");--pot:clamp(200px,42vh,440px);--sky:#dde6f1;--ink:#1b1a19;--glaze:#1f46a3;--clay:#b4562a;--m:24px;--f:'Host Grotesk',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:500 16px/1.45 var(--f);color:var(--ink);background:var(--sky);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+img{display:block;max-width:100%}
+p{text-wrap:pretty}
+
+/* ---------- first screen: one pot in front of the name, one colour for the letters and the floor */
+.top{--c:#a3481d;--paper:#f4e4d6;position:relative;height:100svh;min-height:560px;overflow:clip;background:var(--paper);color:var(--c)}
+.top nav{position:absolute;z-index:3;inset:20px var(--m) auto;display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-weight:500}
+.top nav div{display:flex;gap:28px}
+.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{text-decoration:underline}
+.floor{position:absolute;inset:auto 0 0;height:var(--floor);background:linear-gradient(#0000 25%,#0000002e 62%,#0000006b),var(--c)}
+.top{--floor:25svh;--s:min(30vw,calc((75svh - 78px)/1.49))}
+.name{position:absolute;left:calc(var(--m) - .05em);bottom:calc(var(--floor) - .012em);font-size:var(--s);font-weight:800;letter-spacing:-.04em;user-select:none}
+.name span{display:block;height:.715em;line-height:.715;width:max-content}.name span+span{margin-top:.06em}
+.pot{position:absolute;z-index:2;bottom:calc(var(--floor)*.34);left:calc(var(--m) + var(--s)*2.09);height:min(calc(var(--s)*1.83),calc((100vw - var(--m)*2 - var(--s)*2.09)/var(--r)));width:max-content;border:0;padding:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:flex-start}
+.pot i{position:relative;display:block;height:100%;aspect-ratio:var(--r)}
+.pot img{position:relative;width:100%;height:100%;filter:drop-shadow(calc(var(--s)*-.06) calc(var(--s)*.03) calc(var(--s)*.07) #00000059)}
+/* where it touches the floor: a tight dark line, then a wide soft one. The floor's colour in the lower half of the pot is in the image itself */
+.pot i::before{content:"";position:absolute;left:-38%;right:2%;bottom:-5.5%;height:15%;background:radial-gradient(27% 26% at 64% 56%,#000000d9,#0000 100%),radial-gradient(closest-side,#0000008c,#00000040 50%,#0000 100%);filter:blur(5px)}
+.say{position:absolute;z-index:3;left:var(--m);right:var(--m);bottom:24px;color:#fff;font-size:clamp(17px,1.45vw,22px);line-height:1.25;display:flex;gap:28px;align-items:end}
+/* the button: a bowl. Straight rim, and the belly is half a superellipse, |x/a|^3.8 + |y/b|^3.8 = 1.
+   It squashes like clay when pressed: wider by as much as it gets lower, so the area stays the same. Then it springs back */
+.bowl{position:relative;isolation:isolate;flex:none;display:grid;place-items:center;height:clamp(64px,9vh,82px);padding:0 clamp(36px,3.2vw,48px) .18em;color:var(--c);font-size:clamp(20px,1.65vw,25px);font-weight:700;letter-spacing:-.02em;text-decoration:none;transform-origin:50% 100%;transition:transform .62s linear(0.000,0.090,0.313,0.599,0.882,1.115,1.270,1.340,1.335,1.273,1.180,1.079,0.990,0.925,0.889,0.881,0.895,0.924,0.959,0.992,1.018,1.035,1.041,1.039,1.031,1.019,1.007,0.997,0.990,0.986,0.986,0.988,0.992,0.996,1.000,1.003,1.000);-webkit-tap-highlight-color:#0000}
+.bowl::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;-webkit-mask:var(--bowl) 0 0/100% 100%;mask:var(--bowl) 0 0/100% 100%}
+.bowl:hover{transform:scale(.975,1.0256)}.bowl:active{transform:scale(1.07,.9346);transition:transform .09s ease-out}
+.bowl:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.glaze{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
+.top.wet nav{color:#fff}
+.btn{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;text-decoration:none;padding:13px 18px;font-weight:500}
+.btn:hover{background:var(--clay)}
+
+/* ---------- photographs */
+.full{position:relative;height:118svh;overflow:clip;background:#1b1310}
+.full img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.full p{position:absolute;color:#fff}
+
+.talk{background:#fff;padding:22vh var(--m) 20vh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.talk h2{grid-column:1/12;font-size:clamp(40px,7.4vw,124px);line-height:.96;letter-spacing:-.045em;font-weight:500;text-wrap:balance}
+.talk p{grid-column:8/12;margin-top:9vh;font-size:18px}
+
+.steps{background:#fff;padding:0 0 18vh}
+.step{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--m);align-items:end}
+.step figure{overflow:clip}.step img{width:100%;height:100%;object-fit:cover}
+.step h3{font-size:clamp(40px,7.4vw,124px);line-height:.9;letter-spacing:-.045em;font-weight:500}
+.step p{margin-top:16px;max-width:30ch}
+.s1 figure{grid-column:1/9;margin-left:calc(var(--m)*-1);aspect-ratio:1.185}.s1 div{grid-column:9/13}
+.s2{margin-top:24px}.s2 div{grid-column:5/9;align-self:end}.s2 figure{grid-column:9/13;margin-right:calc(var(--m)*-1);aspect-ratio:4/5}
+.s3{margin-top:24px}.s3 figure{grid-column:3/9;aspect-ratio:1.8}.s3 div{grid-column:9/13}
+
+/* ---------- the long shelf */
+.shelf{background:var(--sky);padding:11vh 0 0;overflow:clip}
+.shelf h2{color:var(--glaze);padding:0 var(--m);font-size:clamp(40px,7.4vw,124px);line-height:.96;letter-spacing:-.045em;font-weight:500;max-width:17ch;text-wrap:balance}
+.run{display:flex;align-items:flex-end;gap:clamp(20px,3.4vw,56px);overflow-x:auto;padding:7vh var(--m) 0;scrollbar-width:none;cursor:grab;background:linear-gradient(#0000 calc(100% - 46px),var(--glaze) 0)}
+.run::-webkit-scrollbar{display:none}.run.drag{cursor:grabbing}.run img{width:auto;max-width:none;pointer-events:none;user-select:none}
+.run{padding-bottom:18px}.run img{filter:drop-shadow(-7px 5px 7px #00000040)}
+.who{background:var(--glaze);color:#fff;padding:16px var(--m) 30px;display:flex;justify-content:space-between;gap:24px;min-height:64px}
+.run button{border:0;background:none;padding:0;cursor:inherit;flex:none;transition:opacity .15s}
+.run.on button{opacity:.28}.run.on button.is{opacity:1}
+
+/* ---------- last light */
+.late{position:relative;min-height:112svh;background:#0d0906;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--m);overflow:clip}
+.late>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.late h2{position:relative;font-size:clamp(64px,11.9vw,210px);line-height:.9;letter-spacing:-.055em;font-weight:500;margin:0 0 5vh -.05em}
+.late .row{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.late .row p{grid-column:9/13}.late .bowl{color:var(--ink);grid-column:1/5;justify-self:start}
+.late mark{background:none;color:#fff;border-bottom:1px dashed #ffffffb0}
+
+.thanks{background:var(--sky);padding:64px var(--m) 40px;font-size:14px}
+.thanks h2{font-size:16px;font-weight:700;margin-bottom:14px}.thanks p{columns:3;column-gap:24px}
+
+@media (max-width:760px){
+ :root{--m:16px;--pot:clamp(150px,28vh,240px)}
+ .top{--s:min(40vw,24svh);--floor:calc(100svh - 80px - var(--s)*1.49)}.pot{left:auto;right:5vw;bottom:104px;height:min(calc(var(--floor) - 104px + var(--s)*.2),calc(86vw/var(--r)))}.top nav{font-size:15px}.top nav>span{display:none}.top nav div{gap:20px;white-space:nowrap}
+ .say{font-size:16px;justify-content:space-between;gap:16px}
+ .full{height:86svh}
+ .talk{padding:16vh var(--m) 12vh}.talk h2{grid-column:1/-1}.talk p{grid-column:3/-1;margin-top:40px}
+ .step{display:block}.step div{margin-top:18px}.s1 figure{margin-right:calc(var(--m)*-1)}.s2{margin-top:12vh}.s2 figure{margin-left:22%;margin-right:calc(var(--m)*-1)}.s2{display:flex;flex-direction:column-reverse;align-items:stretch}.s3{margin-top:12vh}.s3 figure{margin-right:30%}
+ .late .row{display:flex;flex-direction:column;align-items:flex-start;gap:24px}.thanks p{columns:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav aria-label="Main"><span>Evening pottery classes</span><div><a href="#how">How it goes</a><a href="#shelf">The shelf</a><a href="#come">Come along</a></div></nav>
+  <div class="floor"></div>
+  <h1 class="name" aria-label="Kiln Lane"><span aria-hidden="true">KILN</span><span aria-hidden="true">LANE</span></h1>
+  <button class="pot" aria-label="Show another pot"><i><img alt=""></i></button>
+  <svg class="glaze" aria-hidden="true"><path opacity=".42"/><path/></svg>
+  <p class="say"><span>A small studio with<br>the lights on after work.</span><a class="bowl" href="#come">Ask for a place</a></p>
+</header>
+
+<section class="full" data-slow><img src="img/h123.webp" alt="Two hands smoothing the rim of a wet clay pot"></section>
+
+<section class="talk">
+  <h2>You sit down, you get your hands wet, and the day stops.</h2>
+  <p>Kiln Lane is a small studio. We run our classes in the evening, for people who spend the day doing something else.</p>
+</section>
+
+<section class="steps" id="how">
+  <article class="step s1"><figure><img src="img/h106.webp" alt="Hands pressing red clay into the middle of a spinning wheel" loading="lazy"></figure><div><h3>Centre</h3><p>Push the lump until it stops fighting you. This is the hard part, and everyone finds it hard.</p></div></article>
+  <article class="step s2"><div><h3>Pull</h3><p>One hand inside, one outside, and the wall climbs.</p></div><figure><img src="img/h120.webp" alt="Hands raising the wall of a pot on a spinning wheel" loading="lazy" style="object-position:38% 50%"></figure></article>
+  <article class="step s3"><figure><img src="img/h131.webp" alt="A potter smoothing the edge of a plate" loading="lazy" ></figure><div><h3>Finish</h3><p>Smooth it, let it dry, then give it to the fire.</p></div></article>
+</section>
+
+<section class="shelf" id="shelf">
+  <h2>Every one of these was a lump.</h2>
+  <div class="run" tabindex="0" aria-label="A row of studio pots, scroll sideways"></div>
+  <div class="who"><span id="who">Touch one to see who made it.</span><span>York Museums Trust</span></div>
+</section>
+
+<section class="late" id="come">
+  <img src="img/h99.webp" alt="A potter in a dark workshop shaping a tall pot by one light" loading="lazy">
+  <h2>Come one evening.</h2>
+  <div class="row"><a class="bowl" href="mailto:">Ask for a place</a><p>Days, price and address: <mark>to add</mark></p></div>
+</section>
+
+<footer class="thanks"><h2>Photographs</h2><p id="credits"></p></footer>
+
+<script>
+const P={k46:['Vase','Lucie Rie',.9],k59:['Bottle','David Lloyd-Jones',.96],k20:['Fluted bowl','David Leach',.62],k29:['Bottle','Hans Coper',1],k57:['Fluted jar','Katharine Pleydell-Bouverie',.82],k8:['Vase','Joanna Constantinidis',1.18],k52:['Cup','Bernard Leach',.5],k0:['Burnished jar','Magdalene Odundo',.9],k35:['Bowl','Michael Cardew',.5],k22:['Jug','Jim Malone',1.04],k19:['Jar','Barbara Cass',.6],k48:['Vase','Royal Lancastrian',.92],k44:['Teapot','Geoffrey Whiting',.46],k26:['Vase','Barbara Cass',1.06],k24:['Lidded box','Jane Hamlyn',.58],k40:['Jug','Michael Casson',.98],k7:['Pot','Ladi Kwali',.94],k56:['Pot','Magdalene Odundo',1.02],k60:['Bowl','Eleanor Whittall',.4],k55:['Teapot','Walter Keeler',.8],k12:['Porcelain vase','Bernard Leach',.74],k11:['Pot','Ewen Henderson',.96],k21:['Bottle','Irwin Hoyland',1]};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// One pot at a time. Each brings the colour of its glaze, and the letters and the floor take it.
+const hero=[['k40','#a3481d','#f4e4d6',950/1400],['k48','#1f46a3','#dde6f1',1047/1400],['k57','#56641f','#e9ecd6',980/1085],['k59','#1d1b1a','#d8d4cd',1064/1400],['k46','#23595a','#e8dfcd',1200/1273]];
+for(const[k]of hero){const i=new Image;i.src=`img/${k}-big.webp`}
+const top_=document.querySelector('.top'),pot=document.querySelector('.pot');let at=0,timer;
+const put=()=>{const[k,c,p,a]=hero[at],u=`img/${k}-big.webp`;top_.style.setProperty('--c',c);top_.style.setProperty('--paper',p);document.documentElement.style.setProperty('--glaze',c);document.documentElement.style.setProperty('--sky',p);pot.style.setProperty('--r',a);pot.querySelector('img').src=u};
+// The change: the pot is dipped in the next glaze. The new colour rises, covers everything, then drains off and
+// leaves the next pot and the letters in that colour. It drains like a tank, quickly and then slower: h = (1 - t)^2
+const [thin,film]=document.querySelectorAll('.glaze path');let busy=false,rounds=0;
+const sag=px=>.5+.27*Math.sin(px/118+.6)+.15*Math.sin(px/53+2)+.08*Math.sin(px/301);   // how far the thin film hangs behind, in wide soft runs
+const edge=(y,amp,t,hang)=>{const W=top_.clientWidth,H=top_.clientHeight,P=[];for(let i=0;i<=72;i++){const x=i/72;P.push([x*W,y+amp*(Math.sin(x*7.5+t*4.2)*.62+Math.sin(x*15-t*5.6)*.24+Math.sin(x*3.1-t*2.7)*.4)-hang*sag(x*W)])}
+  let d=`M0 ${H+9}L0 ${P[0][1].toFixed(1)}`;for(let i=1;i<P.length-1;i++){const[a,b]=P[i],[c,e]=P[i+1];d+=`Q${a.toFixed(1)} ${b.toFixed(1)} ${((a+c)/2).toFixed(1)} ${((b+e)/2).toFixed(1)}`}return d+`L${W} ${P[72][1].toFixed(1)}L${W} ${H+9}Z`};
+const pour=(y,amp,t,hang)=>{film.setAttribute('d',edge(y,amp,t,0));thin.setAttribute('d',edge(y-2,amp,t,hang));top_.classList.toggle('wet',y<40)};
+const dip=()=>{if(busy)return;at=(at+1)%hero.length;if(calm){put();return}busy=true;film.style.fill=thin.style.fill=hero[at][1];const H=top_.clientHeight,up=900,down=1900,t0=performance.now();let covered=false;
+  const step=now=>{const t=now-t0;if(t<up){const u=t/up,e=(1-Math.cos(Math.PI*u))/2;pour(H+50-e*(H+100),30*Math.sin(Math.PI*u)+4,t/1000,26*Math.sin(Math.PI*u))}
+    else{if(!covered){covered=true;put()}const u=Math.min(1,(t-up)/down),h=(1-u)*(1-u);pour(H+60-h*(H+110),26*Math.exp(-2*u)+2,t/1000,Math.min(1,u*7)*H*.2*(1-u));if(u>=1){film.removeAttribute('d');thin.removeAttribute('d');top_.classList.remove('wet');busy=false;return}}
+    requestAnimationFrame(step)};requestAnimationFrame(step)};
+const wait=ms=>{clearTimeout(timer);if(!calm&&rounds<hero.length)timer=setTimeout(()=>{if(!document.hidden&&scrollY<innerHeight*.5&&!top_.querySelector('a:hover,a:focus-visible')){dip();rounds++}wait(6200)},ms)};
+put();wait(3600);pot.onclick=()=>{rounds=0;dip();wait(9000)};   // by itself it goes round once and then rests
+
+// the long shelf: real sizes next to each other, drag it
+const run=document.querySelector('.run'),who=document.getElementById('who');
+for(const[k,[w,b,h]]of Object.entries(P)){const e=document.createElement('button');e.innerHTML=`<img src="img/${k}.webp" alt="${w} by ${b}" style="height:calc(${h}*var(--pot))">`;const say=()=>{run.classList.add('on');run.querySelector('.is')?.classList.remove('is');e.classList.add('is');who.textContent=`${w}, ${b}`};e.onmouseenter=say;e.onfocus=say;e.onclick=say;run.append(e)}
+run.onmouseleave=()=>{run.classList.remove('on')};
+let d=null;run.onpointerdown=e=>{if(e.pointerType==='mouse'){d=[e.clientX,run.scrollLeft];run.classList.add('drag')}};addEventListener('pointermove',e=>{if(d)run.scrollLeft=d[1]-(e.clientX-d[0])});addEventListener('pointerup',()=>{d=null;run.classList.remove('drag')});
+
+// photos travel a little slower than the page
+if(!calm){const S=[...document.querySelectorAll('[data-slow]')],go=()=>{for(const s of S){const r=s.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)s.firstElementChild.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-.07}px)`}};addEventListener('scroll',go,{passive:true});go()}
+
+document.getElementById('credits').innerHTML='Pots: York Museums Trust, CC BY-SA. Hands on the rim: Alextmaki. Red clay: Guillem Boleda. Pulling the wall: Vijayaraghavan Rajendran. Plate: DorahMalemba. The potter at night: Abdo tahoon. All CC BY-SA 4.0 on Wikimedia Commons, cropped. Kiln Lane is a made-up studio, built to show the <a href="https://github.com/mb-xq12/lamsaya" style="color:inherit">lamsaya</a> skill.';
+</script>
+</body>
+</html>

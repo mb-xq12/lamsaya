@@ -11,6 +11,73 @@ Ask an AI for a design and you get one of three things: the page everybody else 
 
 The name is from the Arabic word lamsa (لمسة), a touch. As in the human touch.
 
+**[See it live](https://mb-xq12.github.io/lamsaya/)**, with the pages from this README to open and press.
+
+## Install
+
+Paste this into Claude Code:
+
+```text
+Install the lamsaya design skill from https://github.com/mb-xq12/lamsaya : clone it and copy the folder skills/lamsaya into my Claude Code skills folder (~/.claude/skills).
+```
+
+Then start a new session and ask for a design. It loads by itself, or you can type `/lamsaya`. If you have your own photos, put them in the folder first. They beat anything it can find.
+
+You can also ask it to review a page you already have: `/lamsaya review index.html`. It looks and tells you, and changes nothing.
+
+<details>
+<summary>Install it by hand</summary>
+
+Mac and Linux:
+
+```bash
+git clone https://github.com/mb-xq12/lamsaya
+mkdir -p ~/.claude/skills && cp -r lamsaya/skills/lamsaya ~/.claude/skills/
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/mb-xq12/lamsaya
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force lamsaya\skills\lamsaya "$HOME\.claude\skills\"
+```
+
+To update, pull and copy again.
+
+</details>
+
+## One prompt, with and without
+
+<img src="assets/compare.webp" alt="Two pages for the same bicycle shop. On the left a green gradient, a round orange button, a row of white cards with emoji, prices and opening hours. On the right a bright blue page with a real bicycle chain lying across huge white letters that say Corner Bikes, a photo of a mechanic in a workshop, and an ending with marked gaps for the address, hours and phone." width="100%">
+
+> Make a one-page website for Corner Bikes, a small bicycle repair shop. Save it as index.html.
+
+That is the whole prompt, given once to Sonnet 5.5 on its own (left) and once with lamsaya (right). Nobody edited the pages, and you can open both: [on its own](https://mb-xq12.github.io/lamsaya/corner-bikes/alone.html), [with lamsaya](https://mb-xq12.github.io/lamsaya/corner-bikes/with.html).
+
+On its own it made up the prices, the opening hours, an address and "most repairs done same day". With lamsaya it found a real chain, cut it out, laid it across the name, and left the things it didn't know as marked gaps. It isn't perfect: the cut-out chain has a rough edge, and it wrote "no call centre" on the page when nobody had told it that.
+
+### Then tell it what's wrong
+
+<img src="assets/feedback.webp" alt="Before and after. Before: a plain yellow rectangle for a button, and a tiny photo of a chain link lost in an empty beige section. After: the button has the shape of a chain link with a pin hole at each end, and the photo of the link in a hand fills the side of the screen." width="100%">
+
+> look at index.html. the top is good but the small photos in the middle look lost and theres nothing to look at there, and the button is boring. fix it
+
+Nobody mentioned a chain link. It read "boring" as "this button could belong to any shop" and took a shape from the subject. This was its second try: the first one gave the button a stock arrow, so the skill got stricter and the test ran again. [Open the page](https://mb-xq12.github.io/lamsaya/corner-bikes/after.html).
+
+These are single runs and not a benchmark, so try it on your own work.
+
+## Websites
+
+<a href="https://mb-xq12.github.io/lamsaya/kiln-lane/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/site-still.jpg">
+  <img src="assets/site.webp" alt="The first screen of a page for a pottery studio called Kiln Lane. A tall jug stands in front of huge rust-coloured letters. Blue glaze rises from the bottom, covers the whole screen, then drains away and leaves a blue pot and blue letters. Then the same in green." width="100%">
+</picture></a>
+
+One pot in front of the name, standing on a floor in the colour of its glaze. The page changes the way a pot does: it gets dipped. The button is a bowl. Kiln Lane is a made-up studio, the pots are real. [Open it and press the pot](https://mb-xq12.github.io/lamsaya/kiln-lane/).
+
+This page, the posters and the slide took several rounds between a person and Claude. They are not one-prompt results. The skill is written from what worked in them and what got sent back.
+
 ## Posters and slides
 
 <img src="assets/posters.webp" alt="Three posters. CLAY: hands on clay in front of a big serif word, everything in one brick red that smudges into cream paper. WAKE: a rooster in front of tall cream letters on full red. CALM: a swan in front of wide blue letters, the water breaking into the page in thin horizontal strokes." width="100%">
@@ -21,37 +88,6 @@ One photo, one short word behind the subject, and one colour taken out of the ph
 
 The same recipe as an opening slide. In PowerPoint the title stays normal text that you can change.
 
-## Websites
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/site-still.jpg">
-  <img src="assets/site.webp" alt="The first screen of a page for a pottery studio called Kiln Lane. A tall jug stands in front of huge rust-coloured letters. Blue glaze rises from the bottom, covers the whole screen, then drains away and leaves a blue pot and blue letters. Then the same in green." width="100%">
-</picture>
-
-One pot in front of the name, standing on a floor in the colour of its glaze. The page changes the way a pot does: it gets dipped. The button is a bowl. Kiln Lane is a made-up studio, the pots are real.
-
-This page, the posters and the slide took several rounds between a person and Claude. They are not one-prompt results. The skill is written from what worked in them and what got sent back.
-
-## One prompt, with and without
-
-<img src="assets/compare.webp" alt="Two pages for the same bicycle shop. On the left a green gradient, a round orange button, a row of white cards with emoji, prices and opening hours. On the right a bright blue page with a real bicycle chain lying across huge white letters that say Corner Bikes, a photo of a mechanic in a workshop, and an ending with marked gaps for the address, hours and phone." width="100%">
-
-> Make a one-page website for Corner Bikes, a small bicycle repair shop. Save it as index.html.
-
-That is the whole prompt, given once to Sonnet 5.5 on its own (left) and once with lamsaya (right). Nobody edited the pages.
-
-On its own it made up the prices, the opening hours, an address and "most repairs done same day". With lamsaya it found a real chain, cut it out, laid it across the name, and left the things it didn't know as marked gaps. It isn't perfect: the cut-out chain has a rough edge, and it wrote "no call centre" on the page when nobody had told it that.
-
-### Then tell it what's wrong
-
-<img src="assets/feedback.webp" alt="Before and after. Before: a plain yellow rectangle for a button, and a tiny photo of a chain link lost in an empty beige section. After: the button has the shape of a chain link with a pin hole at each end, and the photo of the link in a hand fills the side of the screen." width="100%">
-
-> look at index.html. the top is good but the small photos in the middle look lost and theres nothing to look at there, and the button is boring. fix it
-
-Nobody mentioned a chain link. It read "boring" as "this button could belong to any shop" and took a shape from the subject. This was its second try: the first one gave the button a stock arrow, so the skill got stricter and the test ran again.
-
-These are single runs and not a benchmark, so try it on your own work.
-
 ## It knows effects by name
 
 <picture>
@@ -60,31 +96,6 @@ These are single runs and not a benchmark, so try it on your own work.
 </picture>
 
 These are 12 of the 39. Ask for one by name. On a new design it picks one itself and tells you which, so you can say no. On something you already have, it asks first.
-
-## Install
-
-```bash
-git clone https://github.com/mb-xq12/lamsaya
-```
-
-Then copy the `skills/lamsaya` folder into your Claude Code skills folder.
-
-Mac and Linux:
-
-```bash
-mkdir -p ~/.claude/skills && cp -r lamsaya/skills/lamsaya ~/.claude/skills/
-```
-
-Windows (PowerShell):
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse lamsaya\skills\lamsaya "$HOME\.claude\skills\"
-```
-
-Start a new Claude Code session and ask for a design. It loads by itself, or you can type `/lamsaya`.
-
-If you have your own photos, put them in the folder first. They beat anything it can find.
 
 ## How it thinks
 
@@ -170,6 +181,12 @@ The photos are from Wikimedia Commons, cut out and recoloured:
 - Bicycle chain: [Racing bicycle chain](https://commons.wikimedia.org/wiki/File:Racing_bicycle_chain_%28detail%29.jpg) by Cjp24, CC BY-SA 4.0
 - Chain link in a hand: [Bicycle chain broken by shearing the flange off a pin](https://commons.wikimedia.org/wiki/File:Bicycle_chain_broken_by_shearing_the_flange_off_a_pin.jpg) by Andrew Kvalheim, CC BY-SA 4.0
 - Mechanic: [The Bicycle Mechanic](https://commons.wikimedia.org/wiki/File:The_Bicycle_Mechanic.jpg) by NoahNairobi, CC BY-SA 4.0
+- Chainring: [Bicycle Chain TW](https://commons.wikimedia.org/wiki/File:Bicycle_Chain_TW_20050802_161550_35095.jpg) by Tony Webster, CC BY 3.0
+- Chain tool: [Disassembling a bicycle chain with a chain tool](https://commons.wikimedia.org/wiki/File:Disassembling_a_bicycle_chain_with_a_chain_tool.JPG) by AndrewDressel, CC BY-SA 3.0
 - Workshop: [U.S. Army photo](https://commons.wikimedia.org/wiki/File:Stay_safe,_follow_bicycle_laws_this_summer_%286245829%29.jpg), public domain
 
-The pictures here that are made from a CC BY-SA photo are shared under that same licence.
+## License
+
+The skill, the scripts and the code are under the [MIT license](LICENSE). Use them, change them, sell what you make with them.
+
+The photos keep their own licences, listed above. The pictures and demo pages in `assets` and `docs` that are made from a CC BY-SA photo are shared under that same licence.

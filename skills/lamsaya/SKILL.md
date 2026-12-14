@@ -29,6 +29,11 @@ before adding an effect or changing the look.
 
 **They saw your draft and something is wrong**: go to "When they send it back".
 
+**They only want a review or an audit**: change nothing. Run `scripts/look.py` on the page and `scripts/scan.py` on the
+source, open the pictures, and read the file for the medium. Then say what already works, the three weakest
+things in order with the cause and the fix for each, and any invented fact, unreadable text or broken phone layout.
+Skip hits that do a job. If it is good, say that and stop.
+
 **For a new piece, read every file in its row now, from start to end, before you search or write anything.** They
 hold the parts that make the difference, and this file doesn't repeat them.
 

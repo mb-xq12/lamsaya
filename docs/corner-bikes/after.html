@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Bikes · Bicycle repair</title>
+<meta name="description" content="Corner Bikes is a small bicycle repair shop. Bring the bike in and we will fix it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f4fd8;      /* taken from the chain tool handle */
+  --ink:#0b1633;
+  --paper:#f6f4ee;
+  --pad:clamp(18px,3.2vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.5 'Albert Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #ffd33d;outline-offset:3px}
+
+/* top bar */
+.bar{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:#fff;font-weight:500;font-size:15px}
+.bar b{font-weight:800;letter-spacing:.01em}
+.bar nav{display:flex;gap:28px}
+.bar a{text-decoration:none;padding:12px 0}
+.bar a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* 1 hero */
+.hero{position:relative;min-height:100svh;background:var(--blue);color:#fff;overflow:hidden;display:grid;grid-template-rows:1fr auto;padding:0 var(--pad) var(--pad)}
+.hero h1{margin:0;align-self:end;position:relative;z-index:1;font:900 min(23vw,31vh)/.8 'Albert Sans',sans-serif;letter-spacing:-.045em;text-transform:uppercase;padding-top:110px;margin-bottom:.06em}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-left:.9em}
+.chain{position:absolute;z-index:2;right:-12vw;bottom:calc(var(--pad) + 3vh);width:min(66vw,125vh);pointer-events:none;transform:rotate(-7deg);transform-origin:70% 60%;filter:drop-shadow(-18px 22px 22px #0b163399)}
+.hero .foot{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:20px}
+.hero .foot p{margin:0;max-width:19ch;font-size:clamp(18px,1.6vw,24px);font-weight:500;line-height:1.25}
+/* the button is a chain link plate: waisted, with a pin hole at each end */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:72px;padding:0 70px;color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;filter:drop-shadow(0 5px 0 #b88f00);transition:transform .09s,filter .09s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#ffd33d;border-radius:36px;
+  -webkit-mask:radial-gradient(circle 9px at 36px 50%,#000 97%,#0000 100%),radial-gradient(circle 9px at calc(100% - 36px) 50%,#000 97%,#0000 100%),radial-gradient(ellipse 34% 12px at 50% 0,#000 97%,#0000 100%),radial-gradient(ellipse 34% 12px at 50% 100%,#000 97%,#0000 100%),linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:radial-gradient(circle 9px at 36px 50%,#000 97%,#0000 100%),radial-gradient(circle 9px at calc(100% - 36px) 50%,#000 97%,#0000 100%),radial-gradient(ellipse 34% 12px at 50% 0,#000 97%,#0000 100%),radial-gradient(ellipse 34% 12px at 50% 100%,#000 97%,#0000 100%),linear-gradient(#000 0 0);
+  mask-composite:exclude}
+.btn:hover{transform:translateY(2px);filter:drop-shadow(0 3px 0 #b88f00)}
+.btn:active{transform:translateY(5px);filter:drop-shadow(0 0 0 #b88f00)}
+
+/* 2 workshop, full bleed */
+.shop{position:relative;height:min(100svh,900px);color:#fff;background:#222 url(img/shop.jpg) 50% 40%/cover}
+.shop p{position:absolute;left:var(--pad);bottom:var(--pad);margin:0;background:var(--ink);padding:.18em .28em .26em;font:800 clamp(40px,8.4vw,150px)/.92 'Albert Sans';letter-spacing:-.035em;max-width:11ch;color:#fff}
+.shop small{position:absolute;right:var(--pad);top:var(--pad);font-size:14px;background:var(--ink);color:#fff;padding:6px 10px;border-radius:3px}
+
+/* 3 services, one huge sentence */
+.fix{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;padding:clamp(80px,12vw,200px) var(--pad);background:#fff}
+.fix h2{grid-column:1/-1;margin:0;font:900 clamp(40px,8.6vw,160px)/.95 'Albert Sans';letter-spacing:-.04em;text-wrap:balance}
+.fix h2 em{font-style:normal;color:var(--blue)}
+.fix .tool{grid-column:1/8;grid-row:2;margin-top:clamp(40px,7vw,120px);mix-blend-mode:multiply}
+.fix .tool img{width:100%}
+.fix .more{grid-column:8/-1;grid-row:2;align-self:end;margin-top:60px}
+.fix .more p{margin:0 0 14px;max-width:44ch}
+.fix .more ul{margin:24px 0 0;padding:0;list-style:none;columns:1;font-weight:800;font-size:20px;line-height:1.9}
+
+/* 4 the worn link, big, running off the left edge; it opens up as it scrolls in */
+.say{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:1fr auto;gap:0 24px;padding:0 var(--pad) 0 0;background:var(--paper);height:min(100svh,860px)}
+.say img{grid-column:1/8;grid-row:1/3;width:100%;height:100%;min-height:0;object-fit:cover;object-position:62% 50%}
+.say p{grid-column:8/-1;grid-row:1;margin:0;padding-top:var(--pad);font:800 clamp(30px,4.2vw,76px)/1 'Albert Sans';letter-spacing:-.035em;text-wrap:balance}
+.say .sm{grid-column:8/-1;grid-row:2;padding-bottom:var(--pad);font:400 15px/1.45 'Albert Sans';color:#46506b;max-width:30ch}
+
+/* 5 mechanic runs off the edge */
+.hands{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;background:var(--ink);color:#fff;overflow:hidden;align-items:end}
+.hands div{grid-column:1/6;padding:var(--pad);padding-bottom:calc(var(--pad)*1.5)}
+.hands h2{margin:0 0 18px;font:800 clamp(34px,4.6vw,76px)/1 'Albert Sans';letter-spacing:-.03em}
+.hands p{margin:0;max-width:36ch;color:#cfd6ea}
+.hands img{grid-column:6/-1;width:calc(100% + 14vw);max-width:none;aspect-ratio:4/3;object-fit:cover}
+
+/* 6 very close */
+.ring{position:relative;height:min(100svh,860px);background:#111 url(img/ring.jpg) 40% 50%/cover;color:#fff}
+.ring p{position:absolute;right:var(--pad);bottom:var(--pad);margin:0;max-width:21ch;font-weight:500;font-size:clamp(18px,1.7vw,26px);line-height:1.25;background:var(--blue);padding:14px 18px}
+
+/* 7 visit */
+.visit{background:var(--blue);color:#fff;padding:clamp(70px,10vw,160px) var(--pad) var(--pad)}
+.visit h2{margin:0;font:900 min(19vw,34vh)/.82 'Albert Sans';letter-spacing:-.05em;text-transform:uppercase}
+.visit .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:clamp(40px,6vw,90px)}
+.visit .grid>div{grid-column:span 3}
+.visit .grid>div:first-child{grid-column:1/4}
+.visit h3{margin:0 0 6px;font:500 15px/1.4 'Albert Sans';color:#c9d7ff}
+.visit .grid p{margin:0;font-size:20px;font-weight:500;line-height:1.35}
+.visit .tbd{color:#ffe38a}
+.visit .btn{margin-top:4px}
+.credits{margin-top:clamp(50px,7vw,110px);padding-top:18px;border-top:1px solid #ffffff55;font-size:13px;line-height:1.6;color:#c9d7ff;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.credits p{margin:0;max-width:90ch}
+.credits a{color:#fff}
+
+/* motion: the chain rolls in, photos shift slowly on scroll */
+@media (prefers-reduced-motion:no-preference){
+  .chain{animation:slide 1.4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes slide{from{transform:translateX(60vw) rotate(-7deg)}to{transform:translateX(0) rotate(-7deg)}}
+  .shop,.ring{background-attachment:fixed}
+  @supports (animation-timeline:view()){
+    .say img{animation:open linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
+    @keyframes open{from{clip-path:inset(16% 34% 16% 0)}to{clip-path:inset(0)}}
+  }
+}
+
+@media (max-width:760px){
+  .bar nav{gap:16px}
+  .bar nav a:nth-child(1){display:none}
+  .hero h1{font-size:min(19.5vw,22vh);padding-top:90px}
+  .hero h1 span+span{margin-left:.5em}
+  .chain{width:110vw;right:-22vw;top:100px;bottom:auto}
+  .hero .foot{flex-direction:column;align-items:flex-start}
+  .shop{height:80svh}
+  .shop small{display:none}
+  .fix .tool{grid-column:1/-1;grid-row:3}
+  .fix .more{grid-column:1/-1;grid-row:2;margin-top:36px}
+  .fix .more ul{columns:1}
+  .say{display:flex;flex-direction:column;height:auto;padding:0}
+  .say p{order:1;padding:64px var(--pad) 28px}
+  .say img{order:2;height:62svh}
+  .say .sm{order:3;padding:14px var(--pad) 40px}
+  .hands div{grid-column:1/-1;grid-row:2}
+  .hands img{grid-column:1/-1;grid-row:1;width:100%}
+  .visit .grid>div{grid-column:1/-1!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <b>Corner Bikes</b>
+    <nav><a href="#fix">What we fix</a><a href="#visit">Visit</a></nav>
+  </div>
+  <h1><span>Corner</span><span>Bikes</span></h1>
+  <img class="chain" src="img/chain.png" alt="A bicycle chain, shown in close detail">
+  <div class="foot">
+    <p>Bicycle repair, on the corner.</p>
+    <a class="btn" href="#visit">Bring your bike in</a>
+  </div>
+</header>
+
+<section class="shop" aria-label="A bicycle workshop">
+  <small>Stand-in photo of a workshop</small>
+  <p>Stands, tools and one bike at a time.</p>
+</section>
+
+<section class="fix" id="fix">
+  <h2>Flat tyre. Slipping gears. Squeaking brakes. A chain that skips. <em>Bring it in.</em></h2>
+  <div class="tool"><img src="img/tool.jpg" alt="A blue chain tool"></div>
+  <div class="more">
+    <p>Tell us what the bike is doing and we will find out why. A repair shop is mostly listening to a noise and finding where it comes from.</p>
+    <ul>
+      <li>Tyres and tubes</li><li>Brakes</li><li>Gears</li><li>Chains</li><li>Wheels</li><li>General checks</li>
+    </ul>
+  </div>
+</section>
+
+<section class="say">
+  <img src="img/hand.jpg" alt="A worn chain link held in an open palm">
+  <p>Small parts wear out first. We find them before they stop you.</p>
+  <span class="sm">A worn link, a small part, a long ride home.</span>
+</section>
+
+<section class="hands">
+  <div>
+    <h2>Done by hand, on the bench.</h2>
+    <p>No call centre, no ticket numbers. You talk to the person who has the wrench.</p>
+  </div>
+  <img src="img/mech.jpg" alt="A mechanic repairing a bicycle wheel in a workshop">
+</section>
+
+<section class="ring" aria-label="Close up of a chainring">
+  <p>Teeth, links and pins. This is what we look at all day.</p>
+</section>
+
+<footer class="visit" id="visit">
+  <h2>Come to<br>the corner</h2>
+  <div class="grid">
+    <div><h3>Where</h3><p class="tbd">Street address to be added</p></div>
+    <div><h3>When</h3><p class="tbd">Opening hours to be added</p></div>
+    <div><h3>Call</h3><p class="tbd">Phone number to be added</p></div>
+    <div><a class="btn" href="#top">Back to the top</a></div>
+  </div>
+  <div class="credits">
+    <p>Photos are stand-ins from Wikimedia Commons, to be replaced with pictures of the shop. Chain: Cjp24, CC BY-SA 4.0. Chainring: Tony Webster, CC BY 3.0. Chain tool: AndrewDressel, CC BY-SA 3.0. Chain in hand: Andrew Kvalheim, CC BY-SA 4.0. Workshop: U.S. Army, public domain. Mechanic: NoahNairobi, CC BY-SA 4.0. Details at <a href="https://commons.wikimedia.org">commons.wikimedia.org</a>.</p>
+    <p>© Corner Bikes</p>
+  </div>
+</footer>
+
+</body>
+</html>
