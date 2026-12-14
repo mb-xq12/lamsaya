@@ -1,12 +1,50 @@
-# Posters with micrographics
+# Posters, covers and bold social images
 
-A recipe for a bold poster or social image: an action photo, one giant title and small precise
-graphics. Made for sports, and it also suits machines, tools, vehicles and electronics.
+Two recipes. Both start with a strong photo (`pictures.md`), so find that first.
 
-Its home is posters and social images. On a web page it can carry a hero or a campaign page, as one
-composed piece. Don't spread its small capitals, numbered marks and pointer lines over the rest of
-the site as decoration, because that is where they turn into the generic look SKILL.md describes.
-Suggest this style and wait for a yes, unless the user asked for it.
+| Recipe | For |
+|---|---|
+| 1. Behind the subject | Almost anything: events, shops, food, films, covers, first slides. Quiet or loud |
+| 2. Micrographics | Action and engineering: sports, machines, tools, vehicles, electronics |
+
+They are directions and not templates. Read the poster from across the room first: one subject, one word.
+
+# 1. Behind the subject
+
+A huge word, a subject standing in front of it, and one colour that holds everything together.
+
+1. **Make the photo way bigger than feels normal.** The subject fills the lower two thirds and can leave the
+   page on two sides.
+2. **One short word, as wide as the page.** Four to six letters. It says the feeling and not the category:
+   CALM for a swan, WAKE for a rooster, never SWAN or ROOSTER.
+3. **One colour from the photo** for the word, the small text and the photo's background. If the whole page is
+   that colour, the words turn light.
+4. **The word goes behind the subject.** The top of the subject reaches the middle of the letters and covers
+   about a third of them.
+5. **Blend the photo into the page.** Choose the blend from the subject. The table, the steps and the code
+   are in `pictures.md`.
+6. **Two small notes** near the top or in a calm corner, one or two lines each, quiet, and true.
+   A small copy of the original photo in a corner is a nice touch once, not on every poster.
+
+**Read the word out loud after every move.** If the subject hides the foot of an L, it reads as an I. Move the
+subject sideways or change the word.
+
+**A series** keeps the margins, the sizes and the place of the notes. Every poster gets its own colour, its
+own blend and its own crop. The lettering can change too if each subject has its own voice: a rooster in
+tall narrow capitals, a swan in wide calm ones.
+
+**A poster in another script.** Joined scripts like Arabic stay joined and get no letter spacing, so choose a
+short word in a heavy display face (Lalezar, Rakkas) and let the subject cross a long stroke, not a dot.
+
+Save the finished picture with `look.py poster.html --save poster.png --size 1080x1440`.
+
+Check: shrink it to a thumbnail. The word still reads, the subject is clear, and you see one colour.
+
+# 2. Micrographics
+
+An action photo, one giant title and small precise graphics. On a web page it can carry a hero or a
+campaign page, as one composed piece. Don't spread its small capitals, numbered marks and pointer lines over
+the rest of a site as decoration, because that is where they turn into the generic look SKILL.md describes.
 
 ## The idea
 
@@ -66,5 +104,5 @@ A barcode or corner brackets are pure texture. One of them at most.
 
 ## Source
 
-The five steps come from "How to create micrographics for sports" by @charles.unemployed on TikTok.
-The rest are notes from studying the three posters in it.
+Both recipes come from videos by [@charles.unemployed](https://www.tiktok.com/@charles.unemployed) on TikTok.
+The rest are notes from studying those posters and from making our own.

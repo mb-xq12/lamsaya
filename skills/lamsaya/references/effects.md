@@ -5,19 +5,16 @@ know what they mean and how to build it well, and so you have something good to 
 
 Where an item clashes with SKILL.md, SKILL.md wins.
 
-## Ask first, and suggest one
+## When to ask
 
-- Never add an effect silently. When a page has room for one, ask the user in one short
-  message before building it.
-- Come with a suggestion, not an empty question: one showpiece and up to three interactions,
-  with a line on what each would do on this page. Example: "I can let the hero photo of the
-  drill come apart as an exploded view when you scroll. Want it, or keep it still?"
-- Pick at random from the ones that fit the page, not from all 39, and don't offer the same
-  ones every time.
-- If the user named an effect, that is a yes. If they say "you pick", pick one, build it and
-  say which.
-- If there is no way to ask, build the page without it and put the suggestion at the end of
-  your message.
+- **A new piece:** choose one showpiece yourself, the one that shows the idea best. Build it in the first
+  draft and name it when you hand over, so the user can say no. Add the small interactions that belong to it.
+- **Something that already exists:** ask in one short message before adding an effect, and bring a
+  suggestion instead of an empty question. Example: "I can let the hero photo of the drill come apart as
+  an exploded view when you scroll. Want it, or keep it still?" If there is no way to ask, leave it out
+  and put the suggestion at the end of your message.
+- If the user named an effect, that is a yes.
+- Don't choose the same one every time. Pick from the ones that fit this page, at random if several do.
 - Plain loading, empty, error and focus states need no permission. They are basics.
 
 ## Keep the design consistent
@@ -32,9 +29,8 @@ Where an item clashes with SKILL.md, SKILL.md wins.
 
 - **Interactions** (section 1) are fine wherever the matching state really exists: a like, an
   error, a load. Use as many as the interface needs, all with the same timing and easing.
-- **Showpieces** (section 2) carry no information. One per page, for a hero, a portfolio or a
-  product story, and only when the user asks for one or agrees to it. Not on checkout, forms,
-  dashboards or admin pages.
+- **Showpieces** (section 2): one per page, for a hero, a portfolio or a product story. It must show
+  something about the subject. Not on checkout, forms, dashboards or admin pages.
 - `prefers-reduced-motion`: show the end state, or a plain fade.
 - Hover does not exist on touch. Every hover effect needs a tap version or a good still state.
 - Animate `transform`, `opacity` and small `filter: blur()`. Avoid animating layout.

@@ -1,155 +1,239 @@
 ---
 name: lamsaya
-description: Visual design rules that keep work from looking AI generated. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills, rainbow tints), copy, colour, type, component names, named effects, posters, print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
+description: Design direction for work that people want to look at and that doesn't look AI generated or like a beginner's first try. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides and presentations, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers finding an idea, real photos and how to find, cut out and blend them, layout, type, colour, motion, named effects, component names, copy, the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills), print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
 ---
 
 # lamsaya
 
-The goal is work that looks like a person made choices, not one assembled from default parts. Work
-that reads as generated costs the business behind it credibility.
+There are three ways to fail:
+
+- **Generic AI.** A label over every heading, round gradient buttons, three equal cards.
+- **Beginner.** Clean and flat: a big name on a plain colour, then a table, then some steps.
+- **Glossy AI.** The one you reach for when told to be less bland: a shiny object made in code, a drawn
+  scene, fat retro letters, paper texture, soft shadows and waves on everything. It looks like more work,
+  and people see through it faster.
+
+Good work is usually simpler than all three: real photos, very big and very small things, one typeface, flat
+colour, a strict grid, and one idea that is carried all the way through.
 
 The order of authority: the user's own words, then their brand, then `references/personal.md` if that
 file exists (read it first, it holds the owner's own rules), then this file.
 
-## Read the file for the medium
+## First, which job is it?
 
-| Making | Read |
+**A new piece** (a site, a deck, a poster, a new app): do the four steps below. The first draft has to be good
+already. Don't hand over a plain one and wait to be told to make it better.
+
+**A change to something that exists**: match what is there, fix what was asked, and skip to "Tells". Ask
+before adding an effect or changing the look.
+
+**They saw your draft and something is wrong**: go to "When they send it back".
+
+**For a new piece, read every file in its row now, from start to end, before you search or write anything.** They
+hold the parts that make the difference, and this file doesn't repeat them.
+
+| Making | Read all of these first |
 |---|---|
-| A website, web app, HTML page or artifact | `references/web.md` |
+| A website, landing page, HTML page or artifact | `references/pictures.md`, `references/directions.md`, `references/web.md` |
+| Slides or a presentation | `references/pictures.md`, `references/directions.md`, `references/slides.md`, `references/posters.md` |
+| A poster, cover or bold social image | `references/pictures.md`, `references/posters.md` |
 | A phone or desktop app screen | `references/app.md` |
 | Anything printed, cut or engraved | `references/print.md` |
-| A poster or a bold social image | `references/posters.md` |
-| Anything with a language other than English | `references/languages.md` too |
+| Also, if a thing must turn, react or be used | `references/build.md` |
+| Also, for a language other than English | `references/languages.md` |
 
-Read only what the job needs. For a one-line fix, this file is enough.
+## Step 1: Get the pictures
 
-## What this is against
+Before any layout. The pictures decide the colours, the crops and half of the idea.
 
-The target is the generic AI look, not the parts themselves. Most things in the list below are fine in
-the right place. They became tells because generated work puts them everywhere, for no reason. Use one
-when all three are true:
+1. **The user's own photos.** Look in the folder, and ask for them in one line. Phone photos are fine: crop
+   hard, or cut the subject out.
+2. **Real photos from open collections** when the user has none. `scripts/photos.py` finds them and keeps
+   the credits. Say that they are stand-ins, and never present them as the user's own place, people or work.
+3. **No photo may be used, or three rounds of searching found nothing strong:** make the words the picture
+   (directions.md, 10). That beats a fake, but it is the last choice, not the easy one.
 
-1. It does a job here: it carries real information, or people use it.
-2. It was chosen for this piece and this subject, not added out of habit.
-3. A good designer in this field would put it here too.
+Don't draw the main picture in code. No 3D primitives, no SVG scene, no shaded vase. Code is right when
+people have to turn the thing, use it or watch it change, or when it is a diagram that explains something.
 
-"Lots of people use it" is not enough on its own, since that is how the generic look spreads. If you
-can't say in one line what it does here, leave it out. Em dashes are the exception: they stay out
-every time.
+Look at 40 or more and keep the strong ones: about ten for a page, one per slide for a deck, one great one for a
+poster. At least two should be single objects or people you can cut out of their background. A page with one
+photo strip and then text has too few, so search again with other words.
 
-When the user points at one tell, treat it as the whole family. Remove every instance, and in
-anything else built in the same look.
+## Step 2: Choose an idea
 
-## Have an idea first
+1. Write down what only this subject has: objects, materials, tools, places, movements, words. The first
+   three are what everybody thinks of, so look further.
+2. Run `python <this skill folder>/scripts/roll.py`. It deals three directions and some typefaces. Sketch
+   each in one line with the photos you really have, and take the strongest. It is there because without it
+   you will make the same page every time.
+3. Finish this sentence: "People will remember the one where ...". It must describe something you can see
+   or do. "The one with the big name and clean layout" is not an answer.
 
-Taking the tells out gives a clean page, not a good one. Plain and empty is a default look too.
+Write the plan, one line each: **idea, pictures, layout, type, colour, motion**. Show it and keep working,
+unless they asked to choose.
 
-Before building, finish this sentence: "People will remember the one with the ...". Take the answer from
-the subject itself: its materials, tools, paperwork, signs, the way the work is done. A repair shop has job
-tickets, a wall of parts and a price board. A bakery has trays, labels and opening times that matter. Then:
+## Step 3: Build it
 
-- Let that idea decide the layout, the type and the colours, and give it the most space. Everything else
-  stays quiet around it.
-- Be bold in one place: type that fills the width, one strong field of colour, a large crop, a table
-  treated as the main picture.
-- Pick colours from the subject. Cream with one brick red accent and near black with one orange accent are
-  what you would give any business, so don't start there.
-- Pick type with some character for the big words. The plain system font is for reading text.
-- Shape each section by what it holds. Prices and hours are tables, a process is steps, a story is text. A
-  heading over equal cards is for things that really are equal.
-- No photo? Don't fill the gap with a small weak drawing. Use type, colour or the content itself, and tell
-  the user where a real photo should go.
+**Big and small, nothing in between.** The largest words are 8 to 30 times the reading size, often as wide as
+the screen. Reading text is 14 to 18 px on a page. Medium-sized everything is what makes a page look flat.
 
-The test: put another business's name on it. If it still fits, there is no idea yet.
+**Pictures in different sizes on purpose.** One fills the screen, the next is small and alone in a lot of
+space, another runs off the edge. Never a row of equal boxes.
 
-## Tells to avoid
+**A strict grid, used at its edges.** Words go in corners and on the outer lines, far from each other, not in
+one stack on the left. Empty space is fine when both sides of it are placed on purpose.
 
-- **Em dashes** (U+2014) in any text people read. Use a comma, full stop, colon or brackets. Don't
-  swap in a spaced en dash, it is the same tell. Ranges like 9 – 6 are fine.
-- **Gradient buttons and boxes.** Flat solid fill. A gradient inside a supplied logo is fine. Gradients
-  as decoration are not: no gradient boxes, text or borders.
-- **Labels above or beside headings.** Eyebrows, numbered section markers like `01 · ABOUT`, chapter
-  tags, `EST · 2019`, `FOUNDER · 01`, and uppercase letter-spaced mono micro-captions. A heading is
-  just a heading: nothing above it, nothing after it.
-- **A line running out after a heading** (the hairline streak beside a title).
-- **Pills.** Fully round chips, worst of all with a pulsing dot, like `NOW ACCEPTING ●`.
-- **Rainbow tints.** A different pastel colour per item in a list or grid.
-- **Tag lines under cards**, like `React · Node · AWS`.
-- **Fixed chrome.** Side rails, page numbers down the edge of a screen, fixed title blocks, scroll
-  progress bars, live cursor readouts.
-- **Decoration on images.** Tape, ribbons, stickers, corner badges.
-- **Warm sign-offs** like "Crafted with care".
-- **Technical drawing marks a normal reader doesn't know**, like centre lines and detail bubbles with
-  leader lines. If it means nothing to the reader, it's noise.
+**One subject, in front.** Every screen has one thing to look at first, and a front, a middle and a back: the
+subject, then the words, then the ground. The subject covers a small part of the word, stands on something, casts
+one believable shadow there, and shares its colour with the page. Several small cut-outs scattered over
+the letters look chaotic and pasted on, however good each photo is.
 
-## What to do instead
+**One typeface family for nearly everything, two at most.** A plain strong one carries most pages. Use a
+display face when the subject has its own lettering, and not to add character to a weak idea. Really load it:
+Impact, Arial Black, Georgia and the system font are fallbacks, not choices.
 
-**Headings.** Plain heading, then its paragraph directly under it, aligned to the start of the line.
-Don't float a small block of text mid-row beside a big heading. Don't leave half a row empty: if a
-section has two columns, both carry content.
+**Colour from the pictures.** Pick it out of the photo: the glaze, the wall, the hat. One brave colour on
+large flat areas beats five polite ones. No texture, grain or pattern behind text.
 
-**Status.** Show a badge only when something needs attention. An "ok" badge on every row is noise. When
-a chip carries real meaning, make it a rectangle with slightly rounded corners, or a flat dot plus a
-label. Card details go in one quiet line of text, not a row of chips.
+**Motion is in the scroll, the photos and the words.** Hard cuts between photos, a picture that grows to fill
+the screen, a row you can drag. One main moment, named when you hand over. Respect
+`prefers-reduced-motion`, and the still version has to be good too.
 
-**Labels that carry real information.** Keep the information, drop the styling, and give it a plain
-name in the reader's language. `01 · WHATSAPP` becomes `WhatsApp`.
+**All the way to the end.** The usual failure is a strong first screen and then plain text. Each screen has a
+picture, something to use, or one very good sentence.
 
-**Colour.** One accent, two at most, everything else neutral. Colour carries a signal (warning, danger,
-done). Lists use one neutral tint for every item. Per-item colours are only fine where the colour
-identifies the thing, like course cards where each course keeps its colour everywhere.
+A tool people work in all day (a dashboard, an admin page, a form) needs less of this. There the work goes
+into clear structure, good states and fast answers.
 
-**Photos.** Real ones of the real thing. Let a good photo speak: no list of captions beside it unless
-the reader needs the facts.
+### Once is an idea, twice is a habit
 
-**Consistency.** One set of type sizes, spacing, corners and colours for the whole piece, and for the
-next piece of the same brand.
+A trick that works once looks like a template the second time. Inside one piece or one set, don't repeat the
+same blend, crop, entrance or layout: keep the typeface, the margins and the tone, and change the rest.
+Before you start, look at what you made last in this folder and go somewhere else. These come back every
+time, so each needs a reason:
 
-**What is fine, so don't overcorrect into a blank page.** Big editorial numerals used on purpose, real
-step numbers in an actual sequence, a large confident heading, a background grid or texture, small
-interaction details like a click ripple. The objection is to default furniture, not to having a look.
+- Cream paper with a brown or brick accent. Near black with one bright accent. Dark navy for anything technical.
+- Chunky or high-contrast retro serif for anything warm.
+- The name huge on a flat colour with nothing else on the first screen.
+- Words on the left and the picture on the right. Every section full width with the same padding.
+- A list of services as rows with hairlines between them, with one small photo beside it.
+- "How it works" in three numbered steps, then a coloured contact band.
+- Small monospace captions for a technical feel.
+
+### Only what you know
+
+Never invent facts: a name, years open, customer counts, reviews, prices, dates, an address, a phone number,
+what is included, or a promise like "while you wait" or "no call centre". But a table where every cell says
+`[price]` looks broken. Build around what is known, collect the missing things in one or two places, and list
+them when you hand over.
+
+## Step 4: Look, then make it better
+
+Not optional. Run `python <this skill folder>/scripts/look.py <page>` (add `--deck 8` for an eight-slide
+deck). It takes pictures of the whole thing on desktop and phone and lists what looks wrong. Open the
+pictures. Then answer honestly:
+
+1. Put it next to a site or poster you admire. What does that one have that this one doesn't?
+2. Where does the eye go first? Is that the idea, or just the largest word?
+3. Which screen is the weakest? Which two look the same?
+4. Is anything cut off, colliding, hard to read, or a letter hidden so the word reads wrong?
+5. Put another name on it. Does it still fit? Then it isn't about this subject yet.
+6. Would someone say "AI made this"? Point at the part that gives it away, and replace it.
+
+Fix the three weakest things and look again, at least two rounds. The notes it prints are hints: fix each
+one or be able to say why it stays. Remove the pictures with `look.py <page> --clean` at the end. If there
+is no browser to look with, say so.
+
+Something that moves is judged in the middle of the move, where the ugly frames are:
+`look.py <page> --film ".next"` presses that element and puts twelve moments on one sheet.
+
+## When they send it back
+
+1. **Find the cause.** People point at what hurts, and that is seldom the whole reason. "The little pictures on
+   the letters are chaotic" means that nothing is in front and nothing stands on anything. Say the cause in
+   one line before you change anything. If you disagree, say that too, with the reason.
+2. **Read the part about it first, even for a small fix.** Photos: `references/pictures.md`. A button or a page
+   section: `references/web.md`. A transition or anything that moves: `references/build.md`, 3. "Boring" usually means
+   it could belong to any other business, so a bigger standard one is not the answer.
+3. **Copy the old version before the first edit** (`index-v1.html`), so going back is easy. If a copy command is
+   refused, write the file. Leave alone what they said was good.
+4. **Take away before you add, and rebuild instead of patching.** One strong thing in place of five small ones
+   fixes more than an effect on top. Smaller, paler or a filter over the fault comes back a second time.
+5. **Look for the same weakness elsewhere** in the piece. It is usually in two more places.
+6. **Look again** with look.py and open both sheets, desktop and phone. Check everything that shares the style you
+   changed: a second button, the footer.
+7. **Hand it over** with the cause, what changed and what is still weak, in a few lines. End with an offer to keep the
+   lesson as one line in `references/personal.md`: what they said, and what fixed it. Then the next piece
+   starts from there and nobody has to say it twice.
+
+## Tells
+
+None of these is ugly by itself, and good designers use most of them. They became signs of generated work
+because they show up everywhere, by default. So the question is always the same: was it chosen for this
+piece, and does it do a job here? If yes, keep it. If it came by habit, take it out. When the user points at
+one, remove the whole family.
+
+- **Em dashes** (U+2014) in text people read. Use a comma, full stop, colon or brackets. Don't swap in a
+  spaced en dash, it is the same tell. Ranges like 9 – 6 are fine. This one has no exceptions.
+- **Labels above or beside every heading.** Eyebrows, section numbers like `01 · ABOUT`, `EST · 2019`.
+- **Pills**, worst of all with a pulsing dot, like `NOW ACCEPTING ●`.
+- **Gradient buttons, boxes, borders and text.**
+- **Three equal cards** with an icon, a title and two lines. Tag lines under cards.
+- **A hairline running out after a heading**, or one word of it in another colour or in italics.
+- **Rainbow tints.** A different pastel per item in a list.
+- **Fixed chrome.** Side rails, progress bars, live cursor readouts.
+- **Decoration on images.** Tape, stickers, corner badges.
+- **Technical marks a normal reader doesn't know**, and warm sign-offs like "Crafted with care".
+- **Made-up proof.** Ratings, counts and quotes nobody gave. This one is about honesty, so it never stays.
+
+## House rules
+
+**Headings.** The paragraph sits directly under its heading and starts on the same line. Don't leave half
+a row empty by accident. Space is fine when it frames something.
+
+**Status.** Show a badge only when something needs attention. Make it a rectangle with slightly rounded
+corners, or a flat dot plus a label. Card details go in one quiet line of text, not a row of chips.
+
+**Colour roles.** In an interface: one accent, everything else neutral, colour means something. On a page
+that tells or sells: the colours of the pictures, each with a job.
+
+**Photos.** Real ones of the real thing. Let a good photo speak.
+
+**Consistency.** One set of type sizes, spacing, corners and timing for the whole piece, and for the next
+piece of the same brand.
 
 ## Copy
 
-- Less talk. One short paragraph per item plus a facts list people can scan.
+- Less talk. One short paragraph per item. Headings say something, so "Classes" can be a sentence.
 - Plain words. None of: dive into, delve, unlock, unleash, seamless, elevate, empower, cutting-edge,
   robust, innovative, journey, transform, game-changer, revolutionary.
-- Never invent facts: years open, customer counts, reviews, prices, an address or a phone number. Leave
-  a marked gap like `[address]` and list the gaps when you hand it over.
-- No claims nobody can back up: "elite", "5+ years", certifications nobody holds, placeholder contacts,
-  an invented "old price". A real old price is fine. If a draft you are given has doubtful claims, flag
-  them.
+- No claims nobody can back up: "elite", "5+ years", certifications nobody holds, an invented "old
+  price". If a draft you are given has doubtful claims, flag them.
 - Don't promote offers the user hasn't asked to promote.
 
 ## When something has a name
 
-- `references/craft.md`: 60 design terms and principles. Read it before designing a new screen or
-  reviewing motion.
+- `references/effects.md`: 39 named effects, from icon swap to exploded view and liquid distortion. On a
+  new piece, pick one showpiece yourself and say which. On something that exists, ask first.
 - `references/components.md`: 20 interface parts (bottom sheet, drawer, popover, stepper, empty state)
-  and which one fits which job. No need to ask before using these.
-- `references/effects.md`: 39 named effects, from icon swap and skeleton reveal to exploded view and
-  liquid distortion. Ask before using any of them. Offer a suggestion with the question: one that fits,
-  picked at random among those that fit, not the same one every time. Build it after a yes, or when the
-  user named it. It uses the design's own colours, type and timing, and there is one showpiece per page
-  at most.
-- `references/posters.md`: action photo, giant title, small technical graphics. It can also carry a
-  hero or a campaign page when every mark is a real fact. Suggest it and wait for a yes.
+  and which one fits which job.
+- `references/craft.md`: 60 design terms and principles. Read it before designing an app screen or
+  reviewing motion.
 
 ## Reference work
 
-When the user sends references, take their structure (what is there, in what order, what a reader needs
-to find), not their styling, unless the user asks for the styling. If they send a photo of the exact
-thing they want, match it.
+When the user sends references, take what makes them work (the kind of picture, the sizes, the rhythm, the
+order of things), not their exact styling, unless the user asks for the styling. If they send a photo of
+the exact thing they want, match it. If they haven't sent any and the job matters, ask for two or three
+sites they love. Knowing what someone likes helps more than knowing what they hate.
 
-## Check before handing it over
+## Before handing it over
 
-1. Look at the real output at the size people will see it, not only at the code.
-2. Look once more at every heading and what sits above, beside and after it.
-3. Follow the left edge from top to bottom: menu, headings and content start on the same line. No section
-   has an empty half.
-4. Run the three questions on anything from the tells list that is still there.
-5. Text contrast 4.5:1, large text and interface parts 3:1. No word stranded alone on a heading's last
+1. You have looked at the real output twice, at the size people will see it.
+2. Text contrast 4.5:1, large text and interface parts 3:1. No word stranded alone on a heading's last
    line. Nested corners: inner radius = outer radius - padding.
-6. Do the checks at the end of the file for the medium.
-7. Put another name on it. If it still fits, go back to the idea.
-8. If something looks off and you can't fix it, say so when you hand it over.
+3. Menu, headings and content start on the same lines, except where you broke that on purpose.
+4. The checks at the end of the file for the medium are done.
+5. Tell the user the idea in one line, the main effect by name, which photos are stand-ins and who took
+   them, the gaps to fill, and anything that still looks off.
