@@ -25,7 +25,7 @@ An earlier version of the skill gave a clean but boring page for this same promp
 ## Install
 
 ```bash
-git clone https://github.com/hshdbhsudh-code/lamsaya
+git clone https://github.com/mb-xq12/lamsaya
 ```
 
 Then copy the `skills/lamsaya` folder into your Claude Code skills folder.
