@@ -15,10 +15,16 @@ The name is from the Arabic word lamsa (لمسة), a touch. As in the human touc
 
 ## Install
 
-Paste this into Claude Code:
+Type this in Claude Code:
 
 ```text
-Install the lamsaya design skill from https://github.com/mb-xq12/lamsaya : clone it and copy the folder skills/lamsaya into my Claude Code skills folder (~/.claude/skills).
+/plugin install lamsaya --marketplace mb-xq12/lamsaya
+```
+
+Or this in a terminal:
+
+```bash
+claude plugin install lamsaya --marketplace mb-xq12/lamsaya
 ```
 
 Then start a new session and ask for a design. It loads by itself, or you can type `/lamsaya`. If you have your own photos, put them in the folder first. They beat anything it can find.
@@ -26,16 +32,25 @@ Then start a new session and ask for a design. It loads by itself, or you can ty
 You can also ask it to review a page you already have: `/lamsaya review index.html`. It looks and tells you, and changes nothing.
 
 <details>
-<summary>Install it by hand</summary>
+<summary>Older Claude Code, updates, or by hand</summary>
 
-Mac and Linux:
+If your Claude Code doesn't know `--marketplace`, do it in two steps:
+
+```bash
+claude plugin marketplace add mb-xq12/lamsaya
+claude plugin install lamsaya@lamsaya
+```
+
+To update: `claude plugin marketplace update lamsaya`, then `claude plugin update lamsaya@lamsaya`.
+
+By hand, on Mac and Linux:
 
 ```bash
 git clone https://github.com/mb-xq12/lamsaya
 mkdir -p ~/.claude/skills && cp -r lamsaya/skills/lamsaya ~/.claude/skills/
 ```
 
-Windows (PowerShell):
+By hand, on Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/mb-xq12/lamsaya
@@ -43,7 +58,7 @@ New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force lamsaya\skills\lamsaya "$HOME\.claude\skills\"
 ```
 
-To update, pull and copy again.
+Use the plugin or the copy, not both.
 
 </details>
 
@@ -157,7 +172,7 @@ Cutting a subject out of its background needs one extra tool. Claude asks before
 
 ## Make it yours
 
-These are opinions, and yours may differ. Create `references/personal.md` inside the installed skill and write what you like, what you hate and how your brand looks. Claude reads it first and it wins over everything else. Keep a copy somewhere, so you don't lose it when you update the skill.
+These are opinions, and yours may differ. Make a file at `~/.claude/lamsaya.md` and write what you like, what you hate and how your brand looks. Claude reads it first and it wins over the rules here. It sits outside the skill, so an update doesn't touch it.
 
 ## Good to know
 

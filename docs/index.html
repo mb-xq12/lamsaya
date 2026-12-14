@@ -142,9 +142,7 @@ h1{top:calc(124*var(--u));left:var(--m);right:auto;text-align:left;font-size:37v
   <h2>Now try it on yours</h2>
   <div class="row">
     <div><button class="copy"><span>Copy the install line</span><span aria-hidden="true">Now paste it in Claude</span></button><p>Then start a new session and ask for a design. Put your own photos in the folder first, they beat anything it can find.</p><p style="margin-top:1em">It searches, builds, looks at its own work and fixes it, so it is slower and costs more. The bicycle page took about 10 minutes and $0.56, against under a minute and $0.08.</p></div>
-    <div><p>Or by hand, on Mac and Linux:</p><pre>git clone https://github.com/mb-xq12/lamsaya
-mkdir -p ~/.claude/skills
-cp -r lamsaya/skills/lamsaya ~/.claude/skills/</pre><p style="margin-top:22px"><a href="https://github.com/mb-xq12/lamsaya">Windows, and everything else, on GitHub</a></p></div>
+    <div><p>This is the line, for Claude Code:</p><pre>/plugin install lamsaya --marketplace mb-xq12/lamsaya</pre><p style="margin-top:22px">Or in a terminal:</p><pre>claude plugin install lamsaya --marketplace mb-xq12/lamsaya</pre><p style="margin-top:22px"><a href="https://github.com/mb-xq12/lamsaya">By hand, updates and everything else on GitHub</a></p></div>
   </div>
   <small>The skill is free under the MIT licence. Photos from Wikimedia Commons, cut out and recoloured: hands by Guillem Boleda, potter by Abdo tahoon, chain by Cjp24, all CC BY-SA 4.0. Pots by York Museums Trust, CC BY-SA 3.0. Rooster by Ashes Sitoula, CC0. Swan by Michael, public domain. <a href="https://github.com/mb-xq12/lamsaya#credits">Links to every photo</a>. The pictures made from them are shared under the same licences.</small>
 </section>
@@ -167,7 +165,7 @@ addEventListener('load',()=>{go();for(let i=1;i<5;i++)new Image().src=src(i)});
 $('.hands').onclick=()=>{turns=5;clearTimeout(timer);put((at+1)%5)};
 
 // copy, with a way out when the browser says no
-const line='Install the lamsaya design skill from https://github.com/mb-xq12/lamsaya : clone it and copy the folder skills/lamsaya into my Claude Code skills folder (~/.claude/skills).';
+const line='/plugin install lamsaya --marketplace mb-xq12/lamsaya';
 for(const b of $$('.copy'))b.onclick=async()=>{try{await navigator.clipboard.writeText(line)}catch{const t=document.createElement('textarea');t.value=line;document.body.append(t);t.select();document.execCommand('copy');t.remove()}b.classList.add('ok');clearTimeout(b.t);b.t=setTimeout(()=>b.classList.remove('ok'),2600)};
 
 // the divider

@@ -1,0 +1,19 @@
+{
+  "name": "lamsaya",
+  "description": "A design skill for Claude Code. Real photos first, then one idea built around them.",
+  "owner": { "name": "mb-xq12", "url": "https://github.com/mb-xq12" },
+  "plugins": [
+    {
+      "name": "lamsaya",
+      "source": "./skills/lamsaya",
+      "strict": false,
+      "description": "Websites, slides, posters, app screens and print that don't look AI generated. Finds real photos, builds one idea, looks at its own work and takes criticism.",
+      "author": { "name": "mb-xq12", "url": "https://github.com/mb-xq12" },
+      "homepage": "https://mb-xq12.github.io/lamsaya/",
+      "repository": "https://github.com/mb-xq12/lamsaya",
+      "license": "MIT",
+      "category": "design",
+      "keywords": ["design", "web-design", "ui", "poster", "slides", "landing-page", "ai-slop", "rtl"]
+    }
+  ]
+}

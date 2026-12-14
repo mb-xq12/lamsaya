@@ -16,8 +16,8 @@ There are three ways to fail:
 Good work is usually simpler than all three: real photos, very big and very small things, one typeface, flat
 colour, a strict grid, and one idea that is carried all the way through.
 
-The order of authority: the user's own words, then their brand, then `references/personal.md` if that
-file exists (read it first, it holds the owner's own rules), then this file.
+The order of authority: the user's own words, then their brand, then the owner's own rules in
+`~/.claude/lamsaya.md` or `references/personal.md` (look for both and read the one that exists first), then this file.
 
 ## First, which job is it?
 
@@ -169,7 +169,7 @@ Something that moves is judged in the middle of the move, where the ugly frames 
 6. **Look again** with look.py and open both sheets, desktop and phone. Check everything that shares the style you
    changed: a second button, the footer.
 7. **Hand it over** with the cause, what changed and what is still weak, in a few lines. End with an offer to keep the
-   lesson as one line in `references/personal.md`: what they said, and what fixed it. Then the next piece
+   lesson as one line in `~/.claude/lamsaya.md` (or in `references/personal.md` if they use that one): what they said, and what fixed it. Then the next piece
    starts from there and nobody has to say it twice.
 
 ## Tells
