@@ -48,8 +48,8 @@ h1{position:absolute;left:0;right:0;top:calc(112*var(--u));text-align:center;whi
 .two header{padding:0 var(--m);display:grid;grid-template-columns:1fr minmax(0,20em);gap:40px;align-items:end}
 .two h2{font-size:clamp(44px,8vw,156px)}.two header p{justify-self:end}
 .split{--s:50%;position:relative;margin:clamp(36px,4vw,72px) var(--m) 0;aspect-ratio:1280/800;overflow:hidden;background:#1f4edb}
-.split img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.split img+img{clip-path:inset(0 0 0 var(--s))}
+.split picture{position:absolute;inset:0}.split img{width:100%;height:100%;display:block;object-fit:cover}
+.split picture+picture{clip-path:inset(0 0 0 var(--s))}
 .split i{position:absolute;top:0;bottom:0;left:var(--s);width:4px;margin-left:-2px;background:#111;pointer-events:none}
 .split i::after{content:"";position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='m22 18-10 10 10 10M34 18l10 10-10 10'/%3E%3C/svg%3E")}
 .split input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
@@ -85,7 +85,7 @@ h1{position:absolute;left:0;right:0;top:calc(112*var(--u));text-align:center;whi
 .end{margin-top:clamp(90px,12vw,220px);background:var(--c);color:#fff;padding:clamp(70px,8vw,150px) var(--m) 28px}
 .end .row{display:grid;grid-template-columns:1fr 1fr;gap:50px clamp(40px,8vw,160px);margin:clamp(40px,5vw,90px) 0 clamp(70px,9vw,170px);align-items:start}
 .end .copy{margin:0 0 46px 26px}
-pre{font:500 15px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none;margin-top:10px}
+pre{font:500 15px/1.7 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:none;margin-top:10px}pre span{white-space:nowrap}
 small{font-size:14px;line-height:1.5;display:block;max-width:88em}
 
 @media (max-width:760px){
@@ -95,10 +95,10 @@ h1{top:calc(124*var(--u));left:var(--m);right:auto;text-align:left;font-size:37v
 .hands{width:100%;top:calc(560*var(--u));bottom:calc(220*var(--u))}
 .do{bottom:34px;right:auto;left:calc(var(--m) + 20px);justify-items:start;gap:34px}.do a{display:none}
 .two header,.end .row{grid-template-columns:1fr}.two header p{justify-self:start}
-.split{margin-inline:0;aspect-ratio:1/1}.split img{object-fit:cover;object-position:50% 0}
+.split{margin-inline:0;aspect-ratio:390/760}
 .under,.fix .row{flex-wrap:wrap}.under p{flex:1 1 40%}.kiln+.under p{flex-basis:100%;text-align:left}.say .f{display:none}.say{white-space:nowrap}
 .pair{grid-template-columns:1fr;justify-items:start;gap:50px}.new{--k:calc((100vw - 2*var(--m))/290);}
-.wall h2,.wall .a,.wall p{grid-column:1/25;grid-row:auto}.wall .a{width:calc(100% + var(--m));grid-column:4/25}.wall .b{grid-column:1/12;grid-row:auto}.wall .c{grid-column:13/25;grid-row:auto;margin:0;width:100%}.wall .d{grid-column:1/25;grid-row:auto;margin-left:calc(var(--m)*-1);width:calc(100% + 2*var(--m))}
+.wall h2,.wall .a,.wall p{grid-column:1/25}.wall h2{grid-row:1}.wall .a{grid-row:2;width:calc(100% + var(--m));grid-column:4/25}.wall p{grid-row:3}.wall .b{grid-column:1/13;grid-row:4;width:calc(100% - 6px)}.wall .c{grid-column:13/25;grid-row:4;margin:0 0 0 6px;width:calc(100% - 6px)}.wall .d{grid-column:1/25;grid-row:5;margin-left:calc(var(--m)*-1);width:calc(100% + 2*var(--m))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
@@ -115,8 +115,8 @@ h1{top:calc(124*var(--u));left:var(--m);right:auto;text-align:left;font-size:37v
 </section>
 
 <section class="two">
-  <header><h2>One sentence in,<br>two pages out</h2><p>“Make a one-page website for Corner Bikes, a small bicycle repair shop.” Same model, Sonnet 5.5, one try each. Nobody edited them.</p></header>
-  <div class="split"><img src="img/bikes-alone.webp" alt="A green gradient, a round orange button and four white cards with emoji"><img src="img/bikes-with.webp" alt="A bright blue page with a real bicycle chain across huge white letters"><i></i><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the two pages"></div>
+  <header><h2>One sentence in,<br>two pages out</h2><p>“Make a one-page website for Corner Bikes, a small bicycle repair shop.” Same model, Sonnet 5.5, one try each. The designs are as they came out. Two bugs in the second page were fixed by hand later: a bite in the chain’s cut-out, and the layout on phones.</p></header>
+  <div class="split"><picture><source media="(max-width:760px)" srcset="img/bikes-alone-p.webp"><img src="img/bikes-alone.webp" alt="A green gradient, a round orange button and four white cards with emoji"></picture><picture><source media="(max-width:760px)" srcset="img/bikes-with-p.webp"><img src="img/bikes-with.webp" alt="A bright blue page with a real bicycle chain across huge white letters"></picture><i></i><input type="range" min="0" max="100" value="50" aria-label="Drag to compare the two pages"></div>
   <div class="under"><p><b>Claude on its own</b><a href="corner-bikes/alone.html">Open the page</a></p><p><b>With lamsaya</b><a href="corner-bikes/with.html">Open the page</a></p></div>
 </section>
 
@@ -142,7 +142,7 @@ h1{top:calc(124*var(--u));left:var(--m);right:auto;text-align:left;font-size:37v
   <h2>Now try it on yours</h2>
   <div class="row">
     <div><button class="copy"><span>Copy the install line</span><span aria-hidden="true">Now paste it in Claude</span></button><p>Then start a new session and ask for a design. Put your own photos in the folder first, they beat anything it can find.</p><p style="margin-top:1em">It searches, builds, looks at its own work and fixes it, so it is slower and costs more. The bicycle page took about 10 minutes and $0.56, against under a minute and $0.08.</p></div>
-    <div><p>This is the line, for Claude Code:</p><pre>/plugin install lamsaya --marketplace mb-xq12/lamsaya</pre><p style="margin-top:22px">Or in a terminal:</p><pre>claude plugin install lamsaya --marketplace mb-xq12/lamsaya</pre><p style="margin-top:22px"><a href="https://github.com/mb-xq12/lamsaya">By hand, updates and everything else on GitHub</a></p></div>
+    <div><p>This is the line, for Claude Code:</p><pre>/plugin install lamsaya --marketplace <span>mb-xq12/lamsaya</span></pre><p style="margin-top:22px">Or in a terminal:</p><pre>claude plugin install lamsaya --marketplace <span>mb-xq12/lamsaya</span></pre><p style="margin-top:22px"><a href="https://github.com/mb-xq12/lamsaya">By hand, updates and everything else on GitHub</a></p></div>
   </div>
   <small>The skill is free under the MIT licence. Photos from Wikimedia Commons, cut out and recoloured: hands by Guillem Boleda, potter by Abdo tahoon, chain by Cjp24, all CC BY-SA 4.0. Pots by York Museums Trust, CC BY-SA 3.0. Rooster by Ashes Sitoula, CC0. Swan by Michael, public domain. <a href="https://github.com/mb-xq12/lamsaya#credits">Links to every photo</a>. The pictures made from them are shared under the same licences.</small>
 </section>

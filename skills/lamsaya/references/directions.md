@@ -46,7 +46,8 @@ off the screen.
 One photo fills the screen, the next is the size of a stamp in a lot of empty space, the next leaves the edge.
 The jump in size is the rhythm.
 - Good for: portfolios, studios, stories, fashion, buildings.
-- Goes wrong when: the sizes are 100%, 50% and 33%. Make it 100% and 14%.
+- Goes wrong when: the sizes are 100%, 50% and 33%. Make it 100% and about 25%, and let the space around the
+  small one make the jump. Smaller than that and nobody can see what is in it.
 
 ## 7. Hard cuts
 The same frame, and the picture in it changes every second or so, like flipping through prints. No fade.

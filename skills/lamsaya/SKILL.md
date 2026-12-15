@@ -17,7 +17,7 @@ Good work is usually simpler than all three: real photos, very big and very smal
 colour, a strict grid, and one idea that is carried all the way through.
 
 The order of authority: the user's own words, then their brand, then the owner's own rules in
-`~/.claude/lamsaya.md` or `references/personal.md` (look for both and read the one that exists first), then this file.
+`~/.claude/lamsaya.md` and `references/personal.md` (check for both before anything else and read each one that exists), then this file.
 
 ## First, which job is it?
 

@@ -51,8 +51,12 @@ A subject without its background can stand on a letter, in front of a title, on 
 - Automatic: `pip install "rembg[cpu,cli]"`, then `rembg i -m birefnet-general-lite photo.jpg cut.png`. Ask
   before installing it. The first run downloads a model of about 200 MB.
 - By hand: PowerPoint and Keynote have Remove Background, and so do Photoshop, Canva and the phone's photo app.
-- Look at the result on a strong colour at full size. Check hair, fingers, handles and holes. A grey or coloured
-  line around the edge means the mask should come in by a pixel or two.
+- Before using it, put it on magenta at full size and look at every edge:
+  `python -c "from PIL import Image as I;c=I.open('cut.png').convert('RGBA');b=I.new('RGBA',c.size,'#f0f');b.alpha_composite(c);b.save('check.png')"`
+  - **A bite**: part of the object is missing, often a shiny or pale part the tool took for background. Never use
+    it. Cut again with another model (`birefnet-general`, `isnet-general-use`) or by hand.
+  - **Background left in holes and gaps**: inside a chain, a handle, between fingers. Real holes show the page.
+  - **A grey or coloured line** around the edge: bring the mask in by a pixel or two.
 - A product on pure white needs no cutting on a light flat colour: `mix-blend-mode: multiply`.
 
 ### Set it down

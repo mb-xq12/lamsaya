@@ -15,7 +15,8 @@ It decides everything. In two seconds someone should see what this is about with
 - The rest is placed at the edges of the grid: the menu on one side, the short line and the button on the other.
 - No dark layer over the photo to save the text. Choose another photo or move the words.
 - On a phone, recompose it. Break the big word over lines, let the subject stand under it and overlap its feet, and
-  bring the button into view.
+  bring the button into view. The subject still touches or crosses the words there: no empty band of colour
+  between them.
 
 ## The main button
 
@@ -38,12 +39,17 @@ This makes it easy to find and good to press. It doesn't prove that more people 
 
 - Plan five to seven sections as one line each: what it says, **which photo** and **what shape it has**. If
   two neighbours have the same shape, change one.
-- Shapes to mix: a photo edge to edge, one sentence alone and very large, a tiny photo in a lot of space, two
+- Shapes to mix: a photo edge to edge, one sentence alone and very large, a small photo in a lot of space, two
   unequal columns at different heights, a shelf of things people can drag, hard cuts in one frame, something
   to use, a sticky stage (build.md, 2), a dense useful part.
 - Flat backgrounds: white, the one colour, and the photos themselves. The change from one to the next is a
   clean edge. No waves, no torn paper, no texture.
 - Square corners on photos. No frame, no shadow and no rotation around them.
+- A small photo still has to read: at least a quarter of the width on a desktop and most of the width on a phone.
+  A photo of a small detail (a worn part, a stitch, a ring) always goes big.
+- On a phone, a landscape photo in a full-height box becomes a thin strip zoomed until it blurs. Give it its own
+  shape there (its own ratio, square at most), set `object-position` on the subject, and leave out
+  `background-attachment: fixed`.
 - Give photos their own rhythm of size: 100%, then 20%, then 60% off the edge. Their tops and bottoms line up with
   something: a line of text, another photo, the grid.
 - A section with only a heading, a paragraph and rows needs a photo, or it needs to be one very good sentence.
@@ -84,7 +90,8 @@ stand-in and what kind of photo should replace it.
    `python -I <this skill folder>/scripts/scan.py <folder or files>`.
    Hits are candidates, not verdicts: light on a surface, a sky or a round lamp is fine. Judge each hit
    and fix the real ones.
-3. At 390px and 360px wide: no horizontal scroll, nothing cut, nothing hidden behind panning.
+3. At 390px and 360px wide: no horizontal scroll, nothing cut, nothing hidden behind panning. On the phone sheet,
+   every photo shows its subject (no blurred strip, no stamp) and the first screen has no empty band.
 4. Tap targets at least 44 to 48 px, even when the icon is drawn smaller.
 5. Body lines about 65ch at most. `text-wrap: balance` on headings.
 6. `tabular-nums` on prices, tables, timers and counters.

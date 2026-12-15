@@ -22,7 +22,7 @@ a small diagram and a list, six times. Don't make that.
 - Labels sit on the thing they name, with the same word the text uses.
 - Keep words inside one calm area. Never across an edge where the background changes.
 - Change the shape from slide to slide: one photo edge to edge with a short line, a word as wide as the slide
-  behind a person, one huge number, a very close crop, a tiny photo alone in space, two states side by side, a
+  behind a person, one huge number, a very close crop, a small photo alone in space, two states side by side, a
   question with nothing else.
 - Words on the left and the picture on the right on every slide is a list with pictures. Put the
   words where the photo is calm: top, bottom, right, or across it.

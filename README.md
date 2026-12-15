@@ -68,7 +68,7 @@ Use the plugin or the copy, not both.
 
 > Make a one-page website for Corner Bikes, a small bicycle repair shop. Save it as index.html.
 
-That is the whole prompt, given once to Sonnet 5.5 on its own (left) and once with lamsaya (right). Nobody edited the pages, and you can open both: [on its own](https://mb-xq12.github.io/lamsaya/corner-bikes/alone.html), [with lamsaya](https://mb-xq12.github.io/lamsaya/corner-bikes/with.html).
+That is the whole prompt, given once to Sonnet 5.5 on its own (left) and once with lamsaya (right). The designs are as they came out. Two bugs in the second page were fixed by hand later, a bite in the chain's cut-out and the layout on phones, and the skill now checks for both. You can open both: [on its own](https://mb-xq12.github.io/lamsaya/corner-bikes/alone.html), [with lamsaya](https://mb-xq12.github.io/lamsaya/corner-bikes/with.html).
 
 On its own it made up the prices, the opening hours, an address and "most repairs done same day". With lamsaya it found a real chain, cut it out, laid it across the name, and left the things it didn't know as marked gaps. It isn't perfect: the cut-out chain has a rough edge, and it wrote "no call centre" on the page when nobody had told it that.
 
