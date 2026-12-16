@@ -144,9 +144,14 @@ SCREEN = r"""(() => {
     for (const r of range.getClientRects()) {
       if (r.width < 3 || r.height < 3 || area(r) < 9) continue;
       const x = Math.min(W - 1, Math.max(0, (r.left + r.right) / 2)), y = Math.min(H - 1, Math.max(0, (r.top + r.bottom) / 2));
-      const top = document.elementFromPoint(x, y);
-      const shown = !top || top === p || p.contains(top) || top.contains(p) || getComputedStyle(p).pointerEvents === 'none';
-      words.push({t: t.data.trim().slice(0, 40), r, size, shown, cut: r.left < -4 || r.right > W + 4, low: r.bottom > H + 4 || r.top < -4, p});
+      // Only something painted hides words. The empty box around a large name or a drawing doesn't.
+      const over = document.elementsFromPoint(x, y); let shown = !over.length || getComputedStyle(p).pointerEvents === 'none';
+      for (const e of over) {
+        if (shown || e === p || p.contains(e) || e.contains(p)) { shown = true; break; }
+        const c = getComputedStyle(e);
+        if (seen(e) && (e.ownerSVGElement || /^(img|canvas|video|iframe)$/i.test(e.tagName) || c.backgroundImage !== 'none' || !/^transparent$|, 0\)$/.test(c.backgroundColor))) break;
+      }
+      words.push({n: t, t: t.data.trim().slice(0, 40), r, size, shown, cut: r.left < -4 || r.right > W + 4, low: r.bottom > H + 4 || r.top < -4, p});
     }
   }
   const clash = [], v = words.filter(w => w.shown);
@@ -154,10 +159,49 @@ SCREEN = r"""(() => {
     const svg = w.p.ownerSVGElement; return {t: w.t, x: w.r.left, y: w.r.top, w: w.r.width, h: w.r.height, size: w.size, bold: +s.fontWeight >= 600, color: svg ? s.fill : s.webkitTextFillColor || s.color, o}; });
   const stages = [...document.querySelectorAll('canvas')].filter(e => seen(e) && area(e.getBoundingClientRect()) > W * H * .08).map(e => { const r = e.getBoundingClientRect(); return {l: r.left, t: r.top, r: r.right, b: r.bottom}; });
   const cx = v.length ? v.reduce((m, w) => m + (w.r.left + w.r.right) / 2 * w.r.width * w.size, 0) / v.reduce((m, w) => m + w.r.width * w.size, 0) / W : null;
+  // Large letters stick out of their line box (the dot of an i, a long tail), so measure the ink of each one.
+  const pen = document.createElement('canvas').getContext('2d'), known = new Map();
+  const ink = w => {
+    if (w.size < 40) return [{left: w.r.left, right: w.r.right, top: w.r.top + w.r.height * .2, bottom: w.r.bottom - w.r.height * .2}];
+    if (known.has(w.n)) return known.get(w.n);
+    const s = getComputedStyle(w.p), out = []; pen.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    const text = w.n.data, parts = text.matchAll(/[\u0590-\u08ff\u0900-\u0dff\ufb1d-\ufefc]/.test(text) ? /\S+/g : /\S/gu);      // joined scripts: whole words
+    pen.textAlign = 'left';
+    for (const part of parts) {
+      if (out.length > 79) break;
+      const g = document.createRange(); g.setStart(w.n, part.index); g.setEnd(w.n, part.index + part[0].length);
+      if (s.textTransform === 'uppercase') part[0] = part[0].toUpperCase();
+      const r = g.getBoundingClientRect(), m = pen.measureText(part[0]), z = r.height / (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent);
+      if (!r.width || s.writingMode !== 'horizontal-tb') { out.length = 0; break; }
+      const base = r.top + m.fontBoundingBoxAscent * z;
+      out.push({w: part[0], font: pen.font, x: r.left, base, z, left: r.left - m.actualBoundingBoxLeft * z, right: r.left + m.actualBoundingBoxRight * z, top: base - m.actualBoundingBoxAscent * z, bottom: base + m.actualBoundingBoxDescent * z});
+    }
+    if (!out.length) out.push(w.r);
+    known.set(w.n, out); return out;
+  };
+  const turned = e => { for (; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.rotate !== 'none') return true; if (s.transform === 'none') continue;
+    const m = new DOMMatrix(s.transform); if (!m.is2D || Math.abs(m.b) > .01 || Math.abs(m.c) > .01 || m.a < 0 || m.d < 0) return true; } return false; };
+  // Two boxes can cross while the letters don't, so draw both and count the pixels they share.
+  const sheet = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+  const alpha = (o, x, y, w, h) => {
+    sheet.canvas.width = w; sheet.canvas.height = h;                                   // this also clears it
+    if (!o.w) sheet.fillRect(o.left - x, o.top - y, o.right - o.left, o.bottom - o.top);
+    else { sheet.setTransform(o.z, 0, 0, o.z, o.x - x, o.base - y); sheet.font = o.font; sheet.lineWidth = 3 / o.z; sheet.fillText(o.w, 0, 0); sheet.strokeText(o.w, 0, 0); }
+    return sheet.getImageData(0, 0, w, h).data;
+  };
+  const touch = (a, b) => ink(a).some(p => ink(b).some(q => {
+    const x = Math.max(p.left, q.left), y = Math.max(p.top, q.top), w = Math.ceil(Math.min(p.right, q.right) - x), h = Math.ceil(Math.min(p.bottom, q.bottom) - y);
+    if (w < 2 || h < 2) return false;
+    const one = alpha(p, x, y, w, h), two = alpha(q, x, y, w, h); let n = 0;
+    for (let k = 3; k < one.length; k += 4) if (one[k] > 127 && two[k] > 127) n++;
+    return n > 8;
+  }));
   for (let i = 0; i < v.length; i++) for (let j = i + 1; j < v.length; j++) {
     const a = v[i], b = v[j]; if (a.p === b.p || a.p.contains(b.p) && a.size > 60 || b.p.contains(a.p) && b.size > 60) continue;
     const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (w > 6 && h > Math.min(a.r.height, b.r.height) * 0.45) clash.push(a.t + ' / ' + b.t);
+    const large = a.size >= 40 || b.size >= 40;
+    if (large && w > 0 && (turned(a.p) || turned(b.p))) continue;                       // the box of a turned word says nothing: look at the picture
+    if (large ? touch(a, b) : w > 6 && h > Math.min(a.r.height, b.r.height) * 0.45) clash.push(a.t + ' / ' + b.t);
   }
   return {pic, big: v.reduce((m, w) => Math.max(m, w.size), 0), small: v.reduce((m, w) => Math.min(m, w.size), 999),
           clash: [...new Set(clash)].slice(0, 3), cut: [...new Set(v.filter(w => w.cut).map(w => w.t))].slice(0, 3),

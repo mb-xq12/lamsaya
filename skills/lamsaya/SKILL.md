@@ -26,7 +26,10 @@ The order of authority: the user's own words, then their brand, then the owner's
 already. Don't hand over a plain one and wait to be told to make it better. It starts with your questions (Step 1).
 
 **A change to something that exists**: match what is there, fix what was asked, and skip to "Tells". Ask
-before adding an effect or changing the look.
+before adding an effect or changing the look. **When a whole section or page is redone**, first list what people use on it
+(each product, the price, the buy button, the links, the language switch) and what belongs to the brand (its lettering, its
+photos, the shape of its buttons, its margins). At the end all of it is still there, or you said what went and why. Run
+look.py before and after and compare the same screens.
 
 **They saw your draft and something is wrong**: go to "When they send it back".
 
@@ -186,7 +189,8 @@ pictures. Then answer honestly:
    on every screen, or is it text on a colour?
 2. Where does the eye go first? Is that the idea, or just the largest word?
 3. Which screen is the weakest? Which two look the same?
-4. Is anything cut off, colliding, hard to read, or a letter hidden so the word reads wrong?
+4. Is anything cut off, colliding, hard to read, or a letter hidden so the word reads wrong? Ask it at every stop of the
+   scroll, and for the bar on top as well.
 5. Put another name on it. Does it still fit? Then it isn't about this subject yet. And can the person look, choose
    or act on the first screen, whichever they came for?
 6. Would someone say "AI made this"? Point at the part that gives it away, and replace it.

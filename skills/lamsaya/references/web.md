@@ -90,9 +90,16 @@ This makes it easy to find and good to press. It doesn't prove that more people 
   shape there (its own ratio, about square), set `object-position` on the subject, and leave out
   `background-attachment: fixed`.
 - Give photos their own rhythm of size: 100%, then 20%, then 60% off the edge. Their tops and bottoms line up with
-  something: a line of text, another photo, the grid.
+  something: a line of text, another photo, the grid. A hole under the small ones reads as a picture that is missing:
+  put the words there, or let the next photo move up.
 - A section with only a heading, a paragraph and rows needs a photo, or it needs to be one very good sentence.
-- The footer is the last thing people see. Give it an ending: a large photo, the name once more, the button.
+- **The footer is for people who are looking for something**: a link, a way to reach you, the next thing to do. So the links
+  come first: big enough, 4.5:1 (dark grey on dark is the usual fault down here), in groups with plain names, on the same
+  margins as the rest, with no half of a row left empty. All of it fits on about one screen.
+- **Then an ending, from the page's one real thing**: the rest of the photo it opened with, the same place in the evening,
+  the thing finished or packed. If the bottle lies on the sand at the top, the page can end in the water. The name blown
+  up on a flat colour is the stock footer and needs a reason. If it stays, it fills the width or is cut off on
+  purpose, and its dots and tails stay clear of the small print.
 
 ## Dividers
 
@@ -147,6 +154,10 @@ stand-in and what kind of photo should replace it.
 ## Structure
 
 - Navigation is a plain horizontal top bar, part of the picture, and not a floating rounded capsule.
+- A bar that stays on top passes over every section, the pale photos too. Glass takes the colour of what is under it: cream
+  letters that were fine on a dark first screen fell to 1.4:1 over a photo of a dessert. Give it a ground of its own that is
+  nearly solid, or change its letters with the section, and look at it over each one. Its logo starts on the same line
+  as the content.
 - Links and buttons next to each other (menu links, tabs, a list stacked below each other) touch: the space
   between them is padding inside each one, not a `gap` or margin between them. Then a hover glow, underline or
   highlight goes straight from one to the next, with no dead strip where it switches off and on again.

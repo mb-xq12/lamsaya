@@ -62,7 +62,7 @@ px. Medium-sized everything tends to look flat.
 
 One picture fills the screen, the next is small and alone in space, another runs off the edge. The jump between
 sizes is what makes the eye move. A small one is still about a quarter of the width, or nobody can see what is
-in it.
+in it. The thing itself stays whole: a crop can cut the table and the sky, not the cap of the bottle that is for sale.
 
 - **Helps:** a page with several strong photos or drawings.
 - **Skip:** when people compare like with like (products in a shop, a team, a catalogue). There equal boxes are
