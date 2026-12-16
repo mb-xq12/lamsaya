@@ -16,8 +16,9 @@ python <this skill folder>/scripts/photos.py get 3 11 14
 `get` downloads the ones you chose in large and writes `credits.txt`. Add `--free` for photos that need no credit.
 
 - It is slow when the site is busy. Give the command five minutes, or run it in the background while you plan.
-- Reviewed photos come first. **Search for a subject, not for a scene**, in one or two words: "swimmer", "diver",
-  "goggles", "heron". A search like "pool lights night" brings back bridges and city halls.
+- It opens the album people on the site keep for that thing, and falls back to a text search. So **search for a
+  subject, not for a scene**, by its own name: "swimmer", "heron", "dung beetle", "serrano pepper". "Pool lights
+  night" brings back bridges and city halls. No album? Try the plural, the wider thing, or the Latin name.
 - **The photo doesn't have to show the event.** Light, season and mood come from the one colour you put on it: a
   swimmer at noon becomes a night swim in deep blue. So look for a strong shape you can cut out.
 - **One weak sheet is not a reason to give up.** Do three rounds with other subjects before you decide: the person
@@ -93,8 +94,8 @@ Only the cut-out subject keeps its real colours, so it jumps forward.
 
 ## Blend: how the photo meets the page
 
-Choose it from the subject, by asking what this thing does at its own edge. **Never the same blend twice in
-one set, and not the one you used last time.**
+Choose it from the subject, by asking what this thing does at its own edge. **The same blend twice in one set
+looks like a template, and so does the one you used last time.**
 
 | Blend | Looks like | Suits |
 |---|---|---|

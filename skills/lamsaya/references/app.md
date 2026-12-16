@@ -14,6 +14,9 @@ For phone and desktop apps. Flutter names are given because they are handy, the 
 - Offline is a normal state, not an error page. Show the last known data and say how old it is.
 - Ask before anything that can't be undone. For the rest, act and offer Undo.
 - Words in the app match the words on the product, the box and the website.
+- Before designing a flow (onboarding, paywall, checkout, sign up), look at how two or three top apps do the
+  same flow, when there is a browser: screensdesign.com records whole flows. Take the steps and their order,
+  not the look.
 
 ## Check
 

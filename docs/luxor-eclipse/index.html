@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxor goes dark: the total solar eclipse of 2 August 2027</title>
+<meta name="description" content="On Monday 2 August 2027 the Moon covers the whole Sun over Luxor for about 6 minutes 22 seconds. Scroll through the day, and learn when to wear eclipse glasses.">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/BigShouldersDisplay-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/BigShouldersDisplay-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/SourceSerif4-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/SourceSerif4-400-600-normal.woff2) format('woff2')}
+
+:root{
+  --ink:#0b0d16;      /* the sky at totality */
+  --cream:#f3e7cf;    /* the corona */
+  --stone:#d9a441;    /* Luxor sandstone, in full sun */
+  --display:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --text:'Source Serif 4',Georgia,serif;
+  --m:20px;           /* the one side margin, used by every section */
+  --h2:clamp(2.3rem,7vw,4.75rem);
+}
+@media (min-width:760px){:root{--m:clamp(28px,4vw,64px)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font:400 1.0625rem/1.55 var(--text);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:0;text-wrap:balance}
+h2{font-size:var(--h2)}
+:focus-visible{outline:3px solid var(--stone);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== The day: one sticky stage, driven by the scroll ===== */
+.story{position:relative;height:560svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--ink);
+  --d:0;--c:0;--g:0;--mx:1.1;--cw:min(118vw,64svh);--sx:56%;--sy:40%;--sw:calc(var(--cw) * .37)}
+/* layers, back to front: sky photo, Sun, corona, the stone (same photo, sky cut away), dusk, horizon glow */
+.scene,.scene img,.fg,.fg img{position:absolute;inset:0;width:100%;height:100%}
+.scene img,.fg img{object-fit:cover;object-position:100% 0}
+.dusk{position:absolute;inset:0;background:#0a1030;mix-blend-mode:multiply;opacity:calc(var(--d) * .97)}
+/* dusk for the stone: the cut-out darkens by itself, so the Sun and corona behind it stay bright */
+.fg img{filter:brightness(calc(1 - var(--d) * .94)) saturate(calc(1 - var(--d) * .35))}
+.glow{position:absolute;inset:0;opacity:calc(var(--g) * .8);mix-blend-mode:screen;
+  background:radial-gradient(120% 38% at 50% 100%,#e0761f 0%,#8f3a22 45%,#0000 100%)}
+
+.sun{position:absolute;left:var(--sx);top:var(--sy);width:var(--sw);aspect-ratio:1;transform:translate(-50%,-50%);opacity:calc(1 - var(--c));pointer-events:none}
+.sun .halo{position:absolute;inset:-85%;border-radius:50%;opacity:var(--u,1);background:radial-gradient(closest-side,#fffbe6 24%,#fff3b5aa 34%,#ffe9a044 58%,#0000 100%)}
+.sun .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fffefa}
+.sun .moon{position:absolute;inset:0;border-radius:50%;background:#070a18;transform:translate(calc(var(--mx) * 100%),calc(var(--mx) * -26%))}
+
+.corona{position:absolute;left:var(--sx);top:var(--sy);width:var(--cw);aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.94 + var(--c) * .06));
+  opacity:var(--c);pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,#0000 100%);mask-image:radial-gradient(closest-side,#000 62%,#0000 100%)}
+.corona img{width:100%;height:100%}
+
+.hero{position:absolute;inset:0 0 auto 0;padding:max(14px,env(safe-area-inset-top)) var(--m) 0;transition:opacity .25s;opacity:calc(1 - var(--h,0))}
+.hero nav{display:flex;justify-content:space-between;align-items:center;min-height:44px;font:900 1.125rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;color:#000}
+.hero nav a{display:flex;align-items:center;min-height:44px;padding:0 0 0 20px;text-decoration:none}
+.hero h1{margin-top:min(7svh,44px);color:#000;font-size:min(16.5vw,12.5svh);max-width:11ch}
+.hero h1 small{display:block;font-size:.5em;margin-top:.22em}
+
+/* the clock: a small tab in the corner, as big as its content and no bigger */
+.clock{position:absolute;left:0;top:0;padding:max(10px,env(safe-area-inset-top)) var(--m) 12px;background:var(--ink);color:var(--cream);opacity:var(--h,0);pointer-events:none}
+.clock .t{display:block;font:900 min(17vw,11svh)/.85 var(--display);letter-spacing:0}
+.clock .t i{font:800 .3em/1 var(--display);font-style:normal;margin-left:.2em;letter-spacing:.04em}
+.clock .left{display:none;margin-top:.6rem;font:800 1rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--stone)}
+.stage[data-tot="1"] .clock .left{display:block}
+.clock .left span{display:block;margin-top:.1em;font:900 min(13vw,8svh)/.85 var(--display);letter-spacing:0}
+
+.lower{position:absolute;left:0;right:0;bottom:0}
+.strip{background:var(--cream);color:var(--ink);padding:14px var(--m) calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;
+  transition:transform .3s,opacity .2s;transform:translateY(calc(var(--h,0) * 110%));opacity:calc(1 - var(--h,0))}
+.strip p{font-size:1.0625rem;line-height:1.35}
+.strip p b{font-weight:600}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;color:var(--ink);text-decoration:none;
+  font:900 1.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.05em;transition:transform .09s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stone);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)} /* a pylon: wider at the foot */
+.btn:active{transform:translateY(2px)}
+
+/* caption panels: as wide and tall as their words */
+.beats{list-style:none;padding:0}
+.beat{background:var(--ink);padding:14px var(--m) calc(16px + env(safe-area-inset-bottom))}
+.beat h2{font-size:clamp(1.9rem,7.5vw,2.6rem);color:var(--cream);margin-bottom:.45rem}
+.beat h2 time{display:block;color:var(--stone);font-size:.6em;margin-bottom:.2em;letter-spacing:.04em}
+.beat p{max-width:36ch;font-size:1rem;line-height:1.45}
+.js .beats{position:absolute;left:0;right:0;bottom:0;height:0;pointer-events:none}
+.js .beat{position:absolute;left:0;bottom:0;width:fit-content;max-width:min(28rem,100%);opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;visibility:hidden}
+.js .beat.on{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+
+/* no JavaScript: the day is a plain page */
+html:not(.js) .story{height:auto}
+html:not(.js) .stage{position:static;height:auto}
+html:not(.js) .scene{position:relative;display:block;height:78svh}
+html:not(.js) .hero{position:absolute;opacity:1}
+html:not(.js) .lower{position:static}
+html:not(.js) .dusk,html:not(.js) .glow,html:not(.js) .corona,html:not(.js) .clock,html:not(.js) .sun,html:not(.js) .fg{display:none}
+
+/* ===== After the day: glasses on, glasses off, and the times ===== */
+.watch{background:var(--cream);color:var(--ink);padding:clamp(40px,7vw,88px) var(--m)}
+.watch h2{max-width:14ch}
+.watch .lede{margin-top:14px;font-size:1.25rem;line-height:1.35;max-width:36ch}
+.steps{list-style:none;padding:0;margin-top:clamp(24px,4vw,44px);display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:baseline;padding:14px 16px}
+.steps time{font:900 clamp(2.4rem,9vw,3.6rem)/.9 var(--display);text-transform:uppercase}
+.steps time small{font-size:.45em;margin-left:.15em}
+.steps b{font:900 clamp(1.6rem,6vw,2.4rem)/.9 var(--display);text-transform:uppercase}
+.steps span{grid-column:1 / -1;font-size:1.0625rem;line-height:1.4;max-width:44ch}
+.steps .off{background:var(--ink);color:var(--cream)}
+.steps .off time,.steps .off b{color:var(--stone)}
+.watch .note{margin-top:clamp(22px,3vw,36px);max-width:62ch;font-size:1rem;line-height:1.5}
+.watch .note p+p{margin-top:.7em}
+.watch .note a{color:#6b2a10}
+
+.end{background:var(--ink);padding-bottom:36px}
+.end .pic img{width:100%;max-height:88svh;object-fit:cover}
+.end h2{padding:24px var(--m) 0;max-width:14ch;color:var(--cream)}
+.end .credits{padding:26px var(--m) 0;font-size:.875rem;line-height:1.45;color:#cdbfa3;max-width:70ch}
+.end .credits h3{font-size:1.25rem;letter-spacing:.06em;color:var(--cream);margin-bottom:.6rem;line-height:1}
+.end .credits ul{padding-left:1.1em}
+.end .credits li{margin-bottom:.35rem}
+
+@media (min-width:760px){
+  .stage{--cw:min(60vw,86svh);--sx:78%;--sy:36%}
+  .strip{grid-template-columns:1fr auto;align-items:center}
+  .strip p{max-width:60ch}
+  .scene img,.fg img{object-position:50% 0}  .hero h1{font-size:min(8.2vw,15svh);max-width:none}
+  .hero h1 small{font-size:.46em}
+  .clock .t{font-size:min(8vw,15svh)}
+  .clock .left span{font-size:min(6vw,10svh)}
+  .watch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(28px,5vw,80px);align-items:start}
+  .watch .head{position:sticky;top:32px}
+  .watch .steps{margin-top:0}
+  .watch .note{grid-column:2}
+  .steps li{grid-template-columns:minmax(9rem,auto) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<main>
+<section class="story" id="day" aria-label="The day, minute by minute">
+  <div class="stage" id="stage">
+    <picture class="scene">
+      <source media="(min-width:760px)" srcset="img/luxor-wide.webp">
+      <img src="img/karnak-tall.webp" width="1100" height="1820" alt="Two obelisks at Karnak temple in Luxor, under a blue midday sky">
+    </picture>
+    <div class="dusk"></div>
+    <div class="sun" aria-hidden="true"><i class="halo"></i><div class="disc"><i class="moon"></i></div></div>
+    <div class="corona"><img src="img/corona.webp" width="1200" height="1200" alt="" loading="lazy"></div>
+    <picture class="fg" aria-hidden="true">
+      <source media="(min-width:760px)" srcset="img/luxor-wide-fg.webp">
+      <img src="img/karnak-tall-fg.webp" width="1100" height="1820" alt="">
+    </picture>
+    <div class="glow"></div>
+
+    <header class="hero">
+      <nav><b>Eclipse 2027</b><a href="#safe">Glasses and times</a></nav>
+      <h1>Luxor goes dark <small>just after 1 pm</small></h1>
+    </header>
+
+    <div class="clock" aria-hidden="true">
+      <span class="t num" id="clk">11:40:00<i id="ampm">am</i></span>
+      <span class="left num" id="left">Dark for another <span id="rem">6:22</span></span>
+    </div>
+
+    <div class="lower">
+      <div class="strip">
+        <p><b>Monday 2 August 2027.</b> The Moon covers the whole Sun for about 6 minutes 22 seconds. Never look at the Sun without eclipse glasses.</p>
+        <a class="btn" href="#day-start" id="go">Start at 11:40 am</a>
+      </div>
+      <ol class="beats" id="beats">
+        <li class="beat" data-b="0">
+          <h2><time>11:40 am</time> A bite out of the Sun</h2>
+          <p>The Moon touches the edge of the Sun. Through eclipse glasses you can see the bite. Without them, look away.</p>
+        </li>
+        <li class="beat" data-b="1">
+          <h2><time>12:30 pm</time> The light goes wrong</h2>
+          <p>Shadows turn sharp, the air cools, and the birds and the street go quiet.</p>
+        </li>
+        <li class="beat" data-b="2">
+          <h2><time>1:01 pm</time> Totality</h2>
+          <p>Now, and only now, take your glasses off. It is dusk at one in the afternoon, and a white halo hangs where the Sun was. That is the corona.</p>
+        </li>
+        <li class="beat" data-b="3">
+          <h2><time>1:07 pm</time> A spark of light</h2>
+          <p>A bright point returns at the edge. Glasses back on, at once. The Sun takes about as long to come back as it took to go.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <span id="day-start" style="position:absolute;top:0"></span>
+</section>
+
+<section class="watch" id="safe">
+  <div class="head">
+    <h2>Sunglasses will not protect your eyes</h2>
+    <p class="lede">Use eclipse glasses marked <b style="white-space:nowrap">ISO&nbsp;12312-2</b>.</p>
+  </div>
+  <ol class="steps" id="times">
+    <li><time class="num">11:40<small>am</small></time><b>Glasses on</b>
+      <span>The Moon starts to cover the Sun. Keep them on while any Sun shows.</span></li>
+    <li class="off"><time class="num">1:01<small>pm</small></time><b>Glasses off</b>
+      <span>Totality. The sky goes dark for 6&nbsp;min 22&nbsp;s. Only now is it safe to look.</span></li>
+    <li><time class="num">1:07<small>pm</small></time><b>Glasses on</b>
+      <span>A spark returns. Put them back at once, and keep them on until the Sun is whole again.</span></li>
+  </ol>
+  <div class="note">
+    <p><b>Only Luxor and the path around it go dark.</b> In Cairo the Sun is never completely covered, so the glasses stay on the whole time. Don't point a phone or camera at the Sun without a proper solar filter either.</p>
+    <p>Times are for Luxor, on Egypt summer time (UTC+3). They are rounded and can be a minute or two off, so check an official table before the day. Figures from
+      <a href="https://en.wikipedia.org/wiki/Solar_eclipse_of_August_2,_2027">Wikipedia</a>,
+      <a href="https://english.ahram.org.eg/News/577603.aspx">Ahram Online</a> and
+      <a href="https://photoephemeris.com/en-GB/eclipses/solar/TSE2027">PhotoEphemeris</a>.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="pic">
+    <img src="img/corona-full.webp" width="1920" height="1420" alt="The Sun's white corona around the black disc of the Moon during a total eclipse" loading="lazy">
+  </div>
+  <h2>Just after 1 pm, bring glasses</h2>
+  <div class="credits">
+    <h3>Photo credits</h3>
+    <p>All photos are stand-ins from Wikimedia Commons, not pictures of the 2027 eclipse. The corona is from a different total eclipse.</p>
+    <ul>
+      <li>Karnak obelisks and Luxor Temple: Diego Delso, <a href="https://commons.wikimedia.org/wiki/File:Templo_de_Karnak,_Luxor,_Egipto,_2022-04-03,_DD_159.jpg">Karnak</a> and <a href="https://commons.wikimedia.org/wiki/File:Templo_de_Luxor,_Luxor,_Egipto,_2022-04-01,_DD_01.jpg">Luxor Temple</a>, CC BY-SA 4.0.</li>
+      <li>Corona: Luc Viatour, <a href="https://commons.wikimedia.org/wiki/File:Eclipse-totale-2026-couronne-Luc-Viatour.jpg">Eclipse-totale-2026-couronne</a>, CC BY-SA 4.0.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const story = document.getElementById('day'), stage = document.getElementById('stage');
+  const clk = document.getElementById('clk'), ampm = document.getElementById('ampm'), rem = document.getElementById('rem');
+  const beats = [...document.querySelectorAll('.beat')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T0 = 11 * 3600 + 40 * 60;          // 11:40:00, partial begins (minutes below count from here)
+  const TOT_START = 81, TOT_END = 87.37, MID = (TOT_START + TOT_END) / 2, END = 90;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = x => x * x * (3 - 2 * x);
+  const lerp = (a, b, x) => a + (b - a) * x;
+
+  // scroll position (0 to 1) to minutes since 11:40. Totality gets the longest stretch of scroll.
+  const marks = [[0, 0], [.07, 0], [.30, 50], [.50, 81], [.88, TOT_END], [1, END]];
+  function minutes(f) {
+    for (let i = 1; i < marks.length; i++) if (f <= marks[i][0]) {
+      const [f0, t0] = marks[i - 1], [f1, t1] = marks[i];
+      return lerp(t0, t1, (f - f0) / (f1 - f0));
+    }
+    return END;
+  }
+  const beatAt = t => t < 50 ? 0 : t < TOT_START ? 1 : t < TOT_END ? 2 : 3;
+  const still_t = [10, 70, 84, 88.8];
+
+  // Where the Moon is, in Sun-widths from centre. It takes 81 minutes to get to the middle, and as long to leave again.
+  const into = t => 1.1 * Math.pow(clamp(1 - t / TOT_START), 1.15);
+  const moon = t => t < TOT_START ? into(t) : t < TOT_END ? 0 : -into(2 * MID - t);
+  // the share of the Sun that is covered (two equal circles overlapping; the Moon travels a little uphill, so the path is 3% longer)
+  function cover(mx) {
+    const s = 2 * Math.abs(mx) * 1.033;
+    return s >= 2 ? 0 : (2 * Math.acos(s / 2) - (s / 2) * Math.sqrt(4 - s * s)) / Math.PI;
+  }
+  // the sky is as dark as the Sun is covered: light falls off faster than the area does
+  const dark = t => (t >= TOT_START && t < TOT_END) ? 1 : Math.pow(cover(moon(t)), 1.8) * .97;
+  const corona = t => ease(clamp((t - (TOT_START - .4)) / .4)) * (1 - ease(clamp((t - (TOT_END - .2)) / .25)));
+  const pad = n => String(n).padStart(2, '0');
+
+  let queued = false, lastBeat = -1;
+  function draw() {
+    queued = false;
+    const range = story.offsetHeight - innerHeight;
+    const f = clamp((scrollY - story.offsetTop) / range);
+    let t = minutes(f), b = beatAt(t);
+    if (still) { t = still_t[b]; }
+    const secs = Math.round(T0 + t * 60), h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60), s = secs % 60;
+    clk.firstChild.nodeValue = (h > 12 ? h - 12 : h) + ':' + pad(m) + ':' + pad(s);
+    ampm.textContent = h >= 12 ? 'pm' : 'am';
+    const inTot = t >= TOT_START && t < TOT_END;
+    const left = Math.max(0, Math.round((TOT_END - t) * 60));
+    rem.textContent = Math.floor(left / 60) + ':' + pad(left % 60);
+    const c = corona(t);
+    stage.style.setProperty('--d', dark(t).toFixed(3));
+    stage.style.setProperty('--c', (inTot ? 1 : c).toFixed(3));
+    stage.style.setProperty('--g', c.toFixed(3));
+    stage.style.setProperty('--mx', moon(t).toFixed(3));
+    stage.style.setProperty('--u', Math.pow(1 - cover(moon(t)), 1.5).toFixed(3));   // the glow follows how much Sun is left
+    stage.style.setProperty('--h', clamp(f / .05).toFixed(3));
+    stage.dataset.tot = inTot ? 1 : 0;
+    if (b !== lastBeat) { beats.forEach((el, i) => el.classList.toggle('on', i === b && f > .04)); lastBeat = b; }
+    else if (f <= .04) beats.forEach(el => el.classList.remove('on'));
+    else if (!beats[b].classList.contains('on')) beats[b].classList.add('on');
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  draw();
+
+  document.getElementById('go').addEventListener('click', e => {
+    e.preventDefault();
+    scrollTo({ top: story.offsetTop + (story.offsetHeight - innerHeight) * .09, behavior: still ? 'auto' : 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

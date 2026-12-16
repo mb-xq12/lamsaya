@@ -9,6 +9,12 @@ Two recipes. Both start with a strong photo (`pictures.md`), so find that first.
 
 They are directions and not templates. Read the poster from across the room first: one subject, one word.
 
+**One event, not many pieces.** A temple cut into blocks with thirty of them flying about is noise. The same temple whole,
+with one face hanging from the crane and the hole it left, is a poster. Ask what is happening, and show that moment once.
+
+**The place has to be true too.** A background that only sets a mood still says where we are: pine trees behind an African
+beetle are a mistake people notice.
+
 # 1. Behind the subject
 
 A huge word, a subject standing in front of it, and one colour that holds everything together.
@@ -16,7 +22,7 @@ A huge word, a subject standing in front of it, and one colour that holds everyt
 1. **Make the photo way bigger than feels normal.** The subject fills the lower two thirds and can leave the
    page on two sides.
 2. **One short word, as wide as the page.** Four to six letters. It says the feeling and not the category:
-   CALM for a swan, WAKE for a rooster, never SWAN or ROOSTER.
+   CALM for a swan, WAKE for a rooster. SWAN or ROOSTER only repeats the photo.
 3. **One colour from the photo** for the word, the small text and the photo's background. If the whole page is
    that colour, the words turn light.
 4. **The word goes behind the subject.** The top of the subject reaches the middle of the letters and covers
@@ -62,8 +68,8 @@ are clean, it falls flat.
    water, amber for wood, green for a dark hall. Keep one small accent if the photo has it, like a
    red line. The type is an off-white tinted with the same colour, not pure white. In a series each
    poster gets its own colour and everything else stays the same.
-4. **Micrographics in the empty space.** Small line graphics around the subject, never over the face
-   or the action. See below.
+4. **Micrographics in the empty space.** Small line graphics around the subject, off the face
+   and the action. See below.
 5. **Giant title.** One number or one short word in a heavy condensed face, about a fifth to a third
    of the poster's height. It should read from across the room. It can sit partly behind the subject
    for depth, as long as it still reads.
@@ -84,11 +90,11 @@ decorated. Collect five to eight real facts first, then choose a shape for each:
 | A detail on the subject | Thin pointer line with a two-line note |
 | A comparison | Small bars, one filled |
 
-A barcode or corner brackets are pure texture. One of them at most.
+A barcode or corner brackets are pure texture. One of them is plenty; two start to look like a kit.
 
 - Never invent a number, a coordinate or a spec. If a fact can't be checked, leave the mark out.
 - One line weight for everything, one colour, the same colour as the title.
-- Two typefaces at most: the heavy title face and one narrow or mono face for the small text.
+- Two typefaces tend to be enough: the heavy title face and one narrow or mono face for the small text.
 - Line everything up on shared margins. Group the marks in two or three corners and leave the rest
   of the photo alone.
 - Many scripts have no capitals, and joined ones must not be letter spaced. Use size and weight

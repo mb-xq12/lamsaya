@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chilli Ladder: which pepper for what you're cooking</title>
+<meta name="description" content="Name the dish and see which chilli peppers suit it, from mildest to hottest. Shop out of one? See what to swap in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#1f2a17;
+  --red:#b8201a;
+  --paper:#fff;
+  --ground:#e6e9de;
+  --floor:#d3d9c4;
+  --mute:#4d5a43;
+  --r:8px;
+  --head:'Young Serif',Georgia,serif;
+  --body:'Hanken Grotesk',system-ui,sans-serif;
+  --pad:clamp(16px,3vw,40px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--body)}
+body.has-pick{padding-bottom:var(--barh,120px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+
+.top{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.mark{font:400 22px/1 var(--head);text-decoration:none;display:flex;align-items:center;gap:.28em;min-height:44px}
+.mark i{font-style:normal;color:var(--red)}
+
+h1{font:400 clamp(34px,5.4vw,68px)/1.02 var(--head);margin:2px 0 14px;text-wrap:balance}
+.controls{display:none}
+.js .controls{display:block}
+.row-label{font-weight:700;font-size:14px;color:var(--mute)}
+.dishes{display:flex;flex-wrap:wrap;margin:0 0 10px;padding:0;list-style:none}
+.dishes li{margin:0 6px 6px 0}
+@media(max-width:599px){.note{min-height:0;font-size:15.5px}.cap{display:none}.dishes{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--pad)*-1);padding-right:var(--pad);scrollbar-width:none;scroll-snap-type:x proximity}.dishes::-webkit-scrollbar{display:none}.dishes li{flex:none;scroll-snap-align:start}}
+.chip{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r);font-weight:600;font-size:16px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
+.ctl2 .note{flex:1 1 420px}
+.limit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px}
+.seg{display:flex}
+.seg button{min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600;font-size:15px;margin-left:-1.5px;border-radius:0}
+.seg button:first-child{margin-left:0;border-radius:var(--r) 0 0 var(--r)}
+.seg button:last-child{border-radius:0 var(--r) var(--r) 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.note{min-height:3.1em;margin:4px 0 8px;max-width:70ch;font-size:16.5px}
+.cap{margin:6px 0 14px;font-size:14px;color:var(--mute)}
+
+/* the shelf */
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 10px}
+@media(min-width:600px){.ladder{grid-template-columns:repeat(4,1fr);gap:22px 12px}}
+@media(min-width:1000px){.ladder{grid-template-columns:repeat(8,1fr);gap:0 8px}}
+.pep{min-width:0}
+.face{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;background:none;text-align:left;border-radius:var(--r);position:relative;transition:opacity .2s}
+.ph{position:relative;display:block;width:100%;aspect-ratio:480/560;border-radius:var(--r);overflow:hidden;background:linear-gradient(var(--ground) 0 84%,var(--floor) 84%)}
+.ph::after{content:'';position:absolute;left:50%;bottom:1.5%;width:58%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,30,10,.42),rgba(20,30,10,0));}
+.pep{--rel:1}
+.ph img{position:absolute;z-index:1;left:50%;bottom:4.3%;transform:translateX(-50%);height:calc(var(--rel)*86%);width:auto;max-width:92%;transition:filter .2s}
+.txt{display:block}
+.name{font:400 clamp(20px,1.65vw,22px)/1.1 var(--head);margin:10px 0 3px}
+.heat{display:block;font-size:14.5px;line-height:1.3}
+.heat .band{display:block}
+.band{font-weight:700;color:var(--red)}
+.vs{display:block;color:var(--ink)}
+.shu{display:block;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.3}
+.role{display:none;font-size:14px;line-height:1.3;margin-top:4px}
+.has-dish .role{display:block;min-height:2.7em}
+.role em{font-style:normal;font-weight:700;color:var(--red)}
+.pep.off .face{opacity:.28}
+.pep.off .face img{filter:grayscale(1)}
+.pep.sel .face{outline:3px solid var(--ink);outline-offset:4px}
+.more{margin-top:10px;font-size:15px}
+.js .more{display:none}
+.more p{margin:0 0 8px}
+.more b{font-weight:700}
+
+/* picked bar */
+.pick{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:20;transform:translateY(105%);transition:transform .22s ease;max-height:78vh;overflow:auto;overscroll-behavior:contain}
+.has-pick .pick{transform:none}
+.pick-in{max-width:1400px;margin:0 auto;padding:8px var(--pad) 10px}
+.pick-top{display:grid;grid-template-columns:44px 1fr auto;gap:10px 12px;align-items:center}
+.pick-top .th{width:44px;height:52px;border-radius:6px;overflow:hidden;background:var(--ground)}
+.pick-top img{width:100%;height:100%;object-fit:contain}
+.pick h2{font:400 24px/1.05 var(--head);margin:0}
+.pick .sub{font-size:14px;line-height:1.25;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.pick .btns{display:flex}
+.pick .btns button{min-height:44px;min-width:44px;padding:0 12px;background:none;border:1.5px solid #fff;font-weight:600;font-size:15px;margin-left:-1.5px;border-radius:0}
+.pick .btns button:first-child{margin-left:0;border-radius:var(--r) 0 0 var(--r)}
+.pick .btns button:last-child{border-radius:0 var(--r) var(--r) 0}
+.pick .btns button[aria-expanded=true]{background:#fff;color:var(--ink)}
+.swap{display:flex;gap:8px;margin:8px 0 0}
+.swap button{flex:1 1 0;min-height:44px;padding:6px 12px;background:#33452a;border:1.5px solid #a9b99a;color:#fff;font-weight:600;font-size:15px;text-align:left;border-radius:var(--r)}
+.swap button:disabled{opacity:.4;cursor:default}
+.swap button b{font-weight:700}
+.detail{display:none;margin-top:12px;font-size:15.5px;max-width:80ch}
+.detail.on{display:block}
+.detail p{margin:0 0 8px}
+@media(min-width:900px){
+  .pick-in{display:grid;grid-template-columns:minmax(300px,480px) 1fr;gap:6px 36px;align-items:center}
+  .swap{margin:0}
+  .detail{grid-column:1/-1;columns:3;column-gap:32px;max-width:none}
+  .detail p{break-inside:avoid}
+}
+
+@media(max-width:1099px){.has-dish .pep.off{order:1}}
+@media(min-width:1100px){
+  .shelf{background:var(--ground);min-height:calc(100vh - 262px)}
+  .shelf .wrap{max-width:none;padding:0;height:100%}
+  .ladder{display:flex;gap:0;height:100%;min-height:calc(100vh - 262px);--u:min(35vh,20vw)}
+  .pep{flex:1 1 calc(var(--u)*var(--rel)*var(--wr) + 24px);min-width:134px;display:flex}
+  .face{border-radius:0;padding:0;align-items:stretch}
+  .ph{aspect-ratio:auto;height:calc(var(--u)*1.06);background:none;border-radius:0;overflow:visible;flex:none}
+  .ph img{bottom:-6px;height:calc(var(--u)*var(--rel));max-width:none}
+  .ph::after{bottom:-14px;width:calc(var(--u)*var(--rel)*var(--wr)*.9 + 20px);height:16px}
+  .txt{flex:1;background:var(--floor);padding:18px 8px 22px;text-align:center}
+  .name{font-size:clamp(20px,1.7vw,23px);white-space:nowrap}
+  .pep.sel .face{outline:none}
+  .pep.sel .txt{background:var(--ink);color:#fff}
+  .pep.sel .band{color:#ffb9ae}
+  .pep.sel .shu{color:#d5dccb}
+  .pep.sel .role em{color:#ffb9ae}
+  footer{margin-top:0}
+}
+footer{margin-top:48px;padding:24px 0 36px;border-top:1.5px solid var(--ink);font-size:14.5px;color:var(--mute)}
+footer p{max-width:70ch;margin:0 0 8px}
+footer summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--ink)}
+footer ul{padding:0;margin:4px 0 0;list-style:none;font-size:13.5px;display:grid;gap:5px;max-width:100ch}
+footer a{text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="mark" href="#top">The Chilli <i>Ladder</i></a>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <h1>What are you cooking?</h1>
+
+  <div class="controls">
+    <ul class="dishes" id="dishes" aria-label="Dish"></ul>
+    <div class="ctl2">
+      <p class="note" id="note" aria-live="polite">Tap a dish, or tap any pepper to see how hot it is next to a jalapeño and what to swap it with.</p>
+      <div class="limit">
+        <span class="row-label" id="ll">Keep it no hotter than</span>
+        <div class="seg" id="limit" role="group" aria-labelledby="ll">
+          <button type="button" data-l="-1" aria-pressed="true">Any</button>
+          <button type="button" data-l="0" aria-pressed="false">Mild</button>
+          <button type="button" data-l="1" aria-pressed="false">Medium</button>
+          <button type="button" data-l="2" aria-pressed="false">Hot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="cap">Mildest first, drawn roughly to size. Heat is in Scoville units (SHU).</p>
+</div>
+<div class="shelf"><div class="wrap">
+  <ol class="ladder" id="ladder">
+
+    <li class="pep" data-id="bell" data-band="0" style="--rel:0.89;--wr:0.81">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/bell.webp" width="519" height="639" alt="A whole red bell pepper"></span>
+        <span class="txt"><span class="name">Bell pepper</span>
+        <span class="heat"><span class="band">No heat</span></span>
+        <span class="shu">0 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> sweet and crunchy, no heat at all. Green is less sweet than red, yellow or orange.</p>
+        <p><b>Good for:</b> stuffing, roasting, fajitas, salads, and as the body of a dish under hotter peppers.</p>
+        <p><b>No bell pepper at the shop?</b> Poblano is the next step up, and still mild.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="poblano" data-band="0" style="--rel:0.96;--wr:0.66">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/poblano.webp" width="459" height="694" alt="A whole dark green poblano pepper"></span>
+        <span class="txt"><span class="name">Poblano</span>
+        <span class="heat"><span class="band">Mild</span> <span class="vs">a quarter of a jalapeño</span></span>
+        <span class="shu">1,000–2,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> earthy and rich, with thick walls. Left to ripen and then dried, it becomes the ancho.</p>
+        <p><b>Good for:</b> roasting and peeling, then stuffing or cutting into strips. Soups and creamy sauces too.</p>
+        <p><b>No poblano at the shop?</b> Anaheim is the closest match if they have it. Otherwise a bell pepper with a little jalapeño.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="jalapeno" data-band="1" style="--rel:0.78;--wr:0.33">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/jalapeno.webp" width="186" height="562" alt="A whole green jalapeño"></span>
+        <span class="txt"><span class="name">Jalapeño</span>
+        <span class="heat"><span class="band">Medium</span> <span class="vs">the benchmark</span></span>
+        <span class="shu">2,500–8,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> grassy and fresh, with thick walls that hold up when sliced. Red ones are riper and a little sweeter.</p>
+        <p><b>Good for:</b> salsa, nachos, pickles, cornbread, burgers, chilli.</p>
+        <p><b>No jalapeño at the shop?</b> Serrano is hotter and thinner-skinned, so start with fewer. For less heat, cut out the seeds and white ribs, or use poblano.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="serrano" data-band="1" style="--rel:0.76;--wr:0.24">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/serrano.webp" width="130" height="544" alt="A whole dark green serrano pepper"></span>
+        <span class="txt"><span class="name">Serrano</span>
+        <span class="heat"><span class="band">Medium</span> <span class="vs">3× a jalapeño</span></span>
+        <span class="shu">10,000–23,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> bright and sharp. Thin skin, so there is no need to peel.</p>
+        <p><b>Good for:</b> fresh salsa, pico de gallo, guacamole, stir-fries, curries.</p>
+        <p><b>No serrano at the shop?</b> Jalapeño is milder: use a bit more and keep the seeds in. Thai chilli or cayenne for more heat.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="cayenne" data-band="2" style="--rel:1.00;--wr:0.44">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/cayenne.webp" width="317" height="720" alt="A whole red cayenne pepper"></span>
+        <span class="txt"><span class="name">Cayenne</span>
+        <span class="heat"><span class="band">Hot</span> <span class="vs">8× a jalapeño</span></span>
+        <span class="shu">30,000–50,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> clean, direct heat with little flavour of its own. Often sold dried or ground.</p>
+        <p><b>Good for:</b> hot sauce, curries, stews, rubs, chilli oil for pizza.</p>
+        <p><b>No cayenne at the shop?</b> Chilli flakes or cayenne powder do the same job. Thai chilli is the nearest fresh one.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="thai" data-band="2" style="--rel:0.68;--wr:0.46">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/thai.webp" width="224" height="488" alt="A whole red Thai chilli"></span>
+        <span class="txt"><span class="name">Thai chilli</span>
+        <span class="heat"><span class="band">Hot</span> <span class="vs">14× a jalapeño</span></span>
+        <span class="shu">50,000–100,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> small, sharp and fruity, with heat that arrives fast. Also sold as bird's eye chilli.</p>
+        <p><b>Good for:</b> Thai and South-East Asian curries, stir-fries, dipping sauces, noodle soups.</p>
+        <p><b>No Thai chilli at the shop?</b> Serrano is milder, so use more of it. Cayenne is in the same range.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="habanero" data-band="3" style="--rel:0.62;--wr:0.47">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/habanero.webp" width="211" height="446" alt="A whole orange habanero"></span>
+        <span class="txt"><span class="name">Habanero</span>
+        <span class="heat"><span class="band">Fierce</span> <span class="vs">40× a jalapeño</span></span>
+        <span class="shu">100,000–350,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> fruity, almost floral, with a lot of fire. Scotch bonnet is the same heat and its closest cousin.</p>
+        <p><b>Good for:</b> hot sauce, jerk marinades, mango or pineapple salsa, Caribbean curry. Wear gloves and keep your hands off your eyes.</p>
+        <p><b>No habanero at the shop?</b> Scotch bonnet is the best swap. For less fire, use a few Thai chillies or a serrano.</p>
+      </div>
+    </li>
+
+    <li class="pep" data-id="ghost" data-band="3" style="--rel:0.76;--wr:0.70">
+      <button class="face" type="button" aria-pressed="false">
+        <span class="ph"><img src="img/ghost.webp" width="379" height="544" alt="A whole red ghost pepper"></span>
+        <span class="txt"><span class="name">Ghost pepper</span>
+        <span class="heat"><span class="band">Fierce</span> <span class="vs">180× a jalapeño</span></span>
+        <span class="shu">about 1,000,000 SHU</span>
+        <span class="role"></span></span>
+      </button>
+      <div class="more">
+        <p><b>Tastes like:</b> smoky fruit first, then the heat builds slowly and stays. Also called bhut jolokia.</p>
+        <p><b>Good for:</b> hot sauce, or a single sliver in a big pot of curry. Wear gloves.</p>
+        <p><b>No ghost pepper at the shop?</b> A few habaneros give a gentler version. Never swap it in for a milder pepper without cutting right back.</p>
+      </div>
+    </li>
+  </ol>
+</div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Heat varies from pepper to pepper, so the numbers are ranges and the "times a jalapeño" figures are averages. The photos are stand-ins from Wikimedia Commons, cut out and shown roughly to size. Real peppers differ in shape and colour.</p>
+    <details>
+      <summary>Photo credits</summary>
+      <ul>
+        <li>Bell pepper: Red bell pepper, AntanO, <a href="https://commons.wikimedia.org/wiki/File:Red_bell_pepper.jpg">CC BY-SA 4.0</a></li>
+        <li>Poblano: PasillaKnife, PureJadeKid, <a href="https://commons.wikimedia.org/wiki/File:PasillaKnife.jpg">CC BY-SA 3.0</a> (sold as poblano in the US)</li>
+        <li>Jalapeño: Jalapeno Peppers on a wooden plate, Cindy Shebley, <a href="https://commons.wikimedia.org/wiki/File:Jalapeno_Peppers_on_a_wooden_plate_(55119576429).jpg">CC BY 4.0</a></li>
+        <li>Serrano: SerranosP1090858, Don Manfredo, <a href="https://commons.wikimedia.org/wiki/File:SerranosP1090858.jpg">CC BY-SA 4.0</a></li>
+        <li>Cayenne: Large Cayenne, André Karwath aka Aka, <a href="https://commons.wikimedia.org/wiki/File:Large_Cayenne.jpg">CC BY-SA 2.5</a></li>
+        <li>Thai chilli: Three Rawit chili peppers on a kitchen table, JIP, <a href="https://commons.wikimedia.org/wiki/File:Three_Rawit_chili_peppers_on_a_kitchen_table.jpg">CC BY-SA 4.0</a> (rawit is the Indonesian bird's eye chilli)</li>
+        <li>Habanero: Chile Habanero, Manu486, <a href="https://commons.wikimedia.org/wiki/File:Chile_Habanero.jpg">public domain</a></li>
+        <li>Ghost pepper: Naga-jolokia edit1, Xaime Méndez and Mfield, <a href="https://commons.wikimedia.org/wiki/File:Naga-jolokia_edit1.jpg">CC BY 3.0</a> (colour deepened)</li>
+      </ul>
+      <p>Photos under CC BY-SA keep that licence once cut out.</p>
+    </details>
+  </div>
+</footer>
+
+<aside class="pick" id="pick" aria-label="Your pick" hidden>
+  <div class="pick-in">
+    <div>
+      <div class="pick-top">
+        <span class="th"><img id="pk-img" src="" alt="" width="44" height="52"></span>
+        <div>
+          <h2 id="pk-name"></h2>
+          <p class="sub" id="pk-sub"></p>
+        </div>
+        <div class="btns">
+          <button type="button" id="pk-more" aria-expanded="false" aria-controls="pk-detail">Details</button>
+          <button type="button" id="pk-x" aria-label="Close">&times;</button>
+        </div>
+      </div>
+    </div>
+    <div class="swap" id="pk-swap">
+      <button type="button" id="pk-down"></button>
+      <button type="button" id="pk-up"></button>
+    </div>
+    <div class="detail" id="pk-detail"></div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var DISH = [
+    {id:'salsa', label:'Fresh salsa', best:'jalapeno', note:'Fresh salsa runs on green, crunchy heat. Keep the seeds in for more bite.',
+      r:{bell:'Bulk, no heat', jalapeno:'The default', serrano:'Sharper, thinner skin', habanero:'Fruit salsas only'}},
+    {id:'tacos', label:'Tacos', best:'poblano', note:'Roasted strips inside, a sharp salsa on top.',
+      r:{poblano:'Roast and cut in strips', jalapeno:'Sliced or pickled', serrano:'In the salsa', habanero:'In a hot sauce on the side'}},
+    {id:'curry', label:'Curry', best:'thai', note:'Thai chillies for Thai curry. Serrano is the easy stand-in for Indian-style, and habanero suits Caribbean.',
+      r:{serrano:'Whole or slit, Indian-style', cayenne:'Ground, in the spice mix', thai:'For Thai curries', habanero:'Caribbean curry'}},
+    {id:'stirfry', label:'Stir-fry', best:'thai', note:'Small and sliced thin so the heat spreads through the pan.',
+      r:{bell:'Crunch, no heat', jalapeno:'Milder, sliced', serrano:'Easier to find', thai:'Small, sliced thin'}},
+    {id:'stew', label:'Chilli and stew', best:'jalapeno', note:'A mild pepper for the base, a hotter one for the kick.',
+      r:{bell:'Body, no heat', poblano:'A deep, mild base', jalapeno:'Medium heat in the pot', serrano:'More kick', cayenne:'A pinch to lift it'}},
+    {id:'pizza', label:'Pizza and pasta', best:'jalapeno', note:'Heat that sits on top: sliced fresh, or dried as flakes and oil.',
+      r:{bell:'Topping, no heat', jalapeno:'Sliced on top', serrano:'Thin rings, hotter', cayenne:'As flakes or in oil'}},
+    {id:'sauce', label:'Hot sauce', best:'habanero', note:'Almost anything works. Pick the heat you want in the bottle.',
+      r:{jalapeno:'Mild green sauce', serrano:'Everyday sauce', cayenne:'Classic vinegar sauce', thai:'Sharp and quick', habanero:'Fruity and fierce', ghost:'For people who asked for it'}},
+    {id:'jerk', label:'Jerk and marinades', best:'habanero', note:'Jerk is built on Scotch bonnet, so habanero is the closest to hand.',
+      r:{jalapeno:'Mild stand-in', serrano:'Gentler stand-in', habanero:'Scotch bonnet is the proper one'}},
+    {id:'eggs', label:'Eggs', best:'jalapeno', note:'Diced small into scrambled eggs, or roasted into an omelette.',
+      r:{bell:'Diced in omelettes', poblano:'Roasted, with cheese', jalapeno:'Diced into scrambled eggs', serrano:'In the salsa on top'}},
+    {id:'roast', label:'Stuffed or roasted', best:'poblano', note:'Thick walls hold the filling. Roast first, then peel.',
+      r:{bell:'Stuffed whole', poblano:'Roast, peel, fill', jalapeno:'Halved and stuffed'}}
+  ];
+  var VS = {bell:'No heat at all', poblano:'About a quarter of a jalapeño', jalapeno:'The one most people know', serrano:'About 3 times a jalapeño',
+    cayenne:'About 8 times a jalapeño', thai:'About 14 times a jalapeño', habanero:'About 40 times a jalapeño', ghost:'About 180 times a jalapeño'};
+  var LIM = ['Mild','Medium','Hot'];
+
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var peps = [].slice.call(document.querySelectorAll('.pep'));
+  var dish = null, limit = -1, sel = null;
+  var body = document.body, pick = $('#pick');
+  pick.hidden = false;
+
+  var ul = $('#dishes');
+  DISH.forEach(function(d){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=d.label; b.setAttribute('aria-pressed','false'); b.dataset.d=d.id;
+    li.appendChild(b); ul.appendChild(li);
+  });
+  ul.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    dish = (dish && dish.id===b.dataset.d) ? null : DISH.filter(function(d){return d.id===b.dataset.d})[0];
+    render();
+    if(dish && window.innerWidth < 1100){
+      var t = $('#ladder').getBoundingClientRect().top;
+      if(t > window.innerHeight * .5){
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollBy({top: t - window.innerHeight * .36, behavior: calm ? 'auto' : 'smooth'});
+      }
+    }
+  });
+  $('#limit').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    limit = +b.dataset.l; render();
+  });
+
+  function render(){
+    $('#ladder').classList.toggle('has-dish', !!dish);
+    [].forEach.call(ul.querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', String(!!dish && dish.id===b.dataset.d)); });
+    [].forEach.call($('#limit').querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(+b.dataset.l===limit)); });
+    var shown = 0;
+    peps.forEach(function(p){
+      var id = p.dataset.id, band = +p.dataset.band;
+      var fits = !dish || (id in dish.r);
+      var okHeat = limit < 0 || band <= limit;
+      var off = !(fits && okHeat);
+      p.classList.toggle('off', off);
+      var role = $('.role', p);
+      role.innerHTML = '';
+      if(dish && fits){ role.innerHTML = (dish.best===id ? '<em>Start here.</em> ' : '') + dish.r[id]; }
+      if(!off) shown++;
+    });
+    var n = $('#note');
+    if(!dish && limit<0){ n.textContent = 'Tap a dish, or tap any pepper to see how hot it is next to a jalapeño and what to swap it with.'; }
+    else if(!shown){ n.textContent = 'Nothing on the ladder is both that mild and right for ' + (dish?dish.label.toLowerCase():'this') + '. Try a higher heat limit.'; }
+    else {
+      var s = dish ? dish.note : 'Showing peppers no hotter than ' + LIM[limit].toLowerCase() + '.';
+      if(dish && limit>=0) s += ' Capped at ' + LIM[limit].toLowerCase() + '.';
+      n.textContent = s;
+    }
+  }
+
+  function select(p){
+    sel = p;
+    peps.forEach(function(q){ q.classList.toggle('sel', q===p); $('.face',q).setAttribute('aria-pressed', String(q===p)); });
+    var id = p.dataset.id, i = peps.indexOf(p);
+    $('#pk-img').src = $('img',p).src; $('#pk-img').alt = $('img',p).alt;
+    $('#pk-name').textContent = $('.name',p).textContent;
+    $('#pk-sub').textContent = $('.shu',p).textContent + '. ' + VS[id] + '.';
+    var down = peps[i-1], up = peps[i+1];
+    var bd = $('#pk-down'), bu = $('#pk-up');
+    bd.disabled = !down; bu.disabled = !up;
+    bd.innerHTML = down ? 'Swap milder: <b>' + $('.name',down).textContent + '</b>' : 'Nothing milder';
+    bu.innerHTML = up ? 'Swap hotter: <b>' + $('.name',up).textContent + '</b>' : 'Nothing hotter';
+    bd.onclick = function(){ if(down) select(down); };
+    bu.onclick = function(){ if(up) select(up); };
+    $('#pk-detail').innerHTML = $('.more',p).innerHTML;
+    body.classList.add('has-pick');
+    size();
+    p.style.scrollMarginBottom = (pick.offsetHeight + 12) + 'px';
+    p.scrollIntoView({block:'nearest'});
+  }
+  function size(){ body.style.setProperty('--barh', (pick.offsetHeight + 16) + 'px'); }
+  peps.forEach(function(p){ $('.face',p).addEventListener('click', function(){ select(p); }); });
+  $('#pk-more').addEventListener('click', function(){
+    var on = $('#pk-detail').classList.toggle('on');
+    this.setAttribute('aria-expanded', String(on)); this.textContent = on ? 'Less' : 'Details'; size();
+  });
+  function close(){
+    body.classList.remove('has-pick'); sel = null;
+    peps.forEach(function(q){ q.classList.remove('sel'); $('.face',q).setAttribute('aria-pressed','false'); });
+  }
+  $('#pk-x').addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && sel) close(); });
+  window.addEventListener('resize', function(){ if(sel) size(); });
+  render();
+})();
+</script>
+</body>
+</html>

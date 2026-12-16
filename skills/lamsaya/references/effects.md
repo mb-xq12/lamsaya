@@ -19,8 +19,8 @@ Where an item clashes with SKILL.md, SKILL.md wins.
 
 ## Keep the design consistent
 
-- The effect uses the page's own colours, type, corner radii and spacing. It never brings a
-  new colour or font with it.
+- The effect uses the page's own colours, type, corner radii and spacing. A new colour or font
+  that comes with it makes it look pasted in.
 - One set of durations and easings for the whole site.
 - The same action gets the same effect everywhere.
 - If an effect only looks right after changing the design around it, choose another one.
@@ -29,8 +29,8 @@ Where an item clashes with SKILL.md, SKILL.md wins.
 
 - **Interactions** (section 1) are fine wherever the matching state really exists: a like, an
   error, a load. Use as many as the interface needs, all with the same timing and easing.
-- **Showpieces** (section 2): one per page, for a hero, a portfolio or a product story. It must show
-  something about the subject. Not on checkout, forms, dashboards or admin pages.
+- **Showpieces** (section 2): usually one per page, for a hero, a portfolio or a product story. Two tend
+  to fight. It shows something about the subject, or it is decoration. Not on checkout, forms, dashboards or admin pages.
 - `prefers-reduced-motion`: show the end state, or a plain fade.
 - Hover does not exist on touch. Every hover effect needs a tap version or a good still state.
 - Animate `transform`, `opacity` and small `filter: blur()`. Avoid animating layout.
@@ -85,7 +85,7 @@ Where an item clashes with SKILL.md, SKILL.md wins.
 13. **Toast open and close.** Rises from the edge with a fade, leaves faster than it came.
     Pause the timer on hover and focus, use `role="status"`, stack new ones in front.
 14. **Confetti burst.** One short burst from the button for a rare, real win (order placed,
-    course finished). Never on page load or routine saves.
+    course finished). On page load or routine saves it turns into noise.
 15. **Input clear with dissolve.** On clear, the typed text drops, blurs and fades while the
     placeholder comes back. The real value clears at once and focus stays in the field.
 
@@ -98,7 +98,7 @@ Where an item clashes with SKILL.md, SKILL.md wins.
 
 ### Cards and groups
 
-18. **3D tilt.** A card leans toward the pointer, 5 to 8 degrees at most, with `perspective` on
+18. **3D tilt.** A card leans toward the pointer, about 5 to 8 degrees (past that it feels like a toy), with `perspective` on
     the parent and an optional soft glare. Eases back on leave. For one key card, not a grid.
 19. **Avatar group hover.** The hovered avatar lifts about 4px and its neighbours follow less
     and less with distance. Show the person's name too.

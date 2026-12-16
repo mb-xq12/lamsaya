@@ -93,6 +93,26 @@ One pot in front of the name, standing on a floor in the colour of its glaze. Th
 
 This page, the posters and the slide took several rounds between a person and Claude. They are not one-prompt results. The skill is written from what worked in them and what got sent back.
 
+### One to look at, one to choose from
+
+Before it draws anything, lamsaya asks what people come to do: look at something, choose one, or get something done. Each gets a different page.
+
+<a href="https://mb-xq12.github.io/lamsaya/luxor-eclipse/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/eclipse.jpg">
+  <img src="docs/img/eclipse.webp" alt="A page about the total solar eclipse over Luxor. A clock runs from 11:40 while the Moon covers the Sun behind the obelisk of Luxor Temple, the photo turns dark blue, and at 1:01 the corona shines behind the black stone." width="100%">
+</picture></a>
+
+**To look at.** You scroll through 2 August 2027, and Luxor goes dark just after one. [Open it and scroll](https://mb-xq12.github.io/lamsaya/luxor-eclipse/). The times are rounded, so check an official table before you travel.
+
+<a href="https://mb-xq12.github.io/lamsaya/chilli-ladder/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/ladder.jpg">
+  <img src="docs/img/ladder.webp" alt="Eight real peppers standing in a row from no heat to the hottest. Someone picks Curry: four peppers stay in colour and the others turn grey. Then they pick a serrano and a bar offers a milder and a hotter one." width="100%">
+</picture></a>
+
+**To choose from.** Say what you are cooking and the peppers that suit it stay lit. The row is the page, and there is nothing to scroll past. [Open it and tap Curry](https://mb-xq12.github.io/lamsaya/chilli-ladder/). The heat numbers are the usual ranges, not checked against a source.
+
+How these were made: a fresh Sonnet 5.5 with the skill asked its questions, another Claude answered as the client and sent back what was weak, two rounds for the eclipse and three for the peppers. The first versions were plainer. With all the rounds each site cost about $3.
+
 ## Posters and slides
 
 <img src="assets/posters.webp" alt="Three posters. CLAY: hands on clay in front of a big serif word, everything in one brick red that smudges into cream paper. WAKE: a rooster in front of tall cream letters on full red. CALM: a swan in front of wide blue letters, the water breaking into the page in thin horizontal strokes." width="100%">
@@ -102,6 +122,10 @@ One photo, one short word behind the subject, and one colour taken out of the ph
 <img src="assets/slide.webp" alt="A presentation slide. The word LATE in huge green letters grows out of a green block, and a potter in a green knitted hat sits in front of it." width="100%">
 
 The same recipe as an opening slide. In PowerPoint the title stays normal text that you can change.
+
+<img src="docs/img/abu-simbel.webp" alt="Poster: the great temple of Abu Simbel as a photo sawn into blocks on strong blue. One block with the face of Ramses hangs from a crane above the dark hole it left. Below it the number 807." width="60%">
+
+Not every poster is one word. This one shows the single thing that happened: a face leaves the wall. The first version had blocks flying everywhere and a wrong number written from memory, so now the skill looks up any public fact before it prints it.
 
 ## It knows effects by name
 
@@ -114,7 +138,13 @@ These are 12 of the 39. Ask for one by name. On a new design it picks one itself
 
 ## How it thinks
 
-**Pictures come first.** Yours if you have them. If not, it searches Wikimedia Commons, keeps the name and licence of every photo, and tells you which ones are stand-ins. If no photo fits, the words become the picture.
+**It asks first, in plain words.** What people come to do, who opens the page and when, what real things there are to show. You never have to know a style's name, and "you choose" is always an answer.
+
+**Look, choose or act.** A page for an event can be a show. A page where people pick a font, a size or a pepper puts the choices on the first screen. Good work in the wrong one of these is still the wrong page.
+
+**One real thing carries it.** It looks for something only this subject has, and lets that decide the colours, the order and the movement. Put another name on the page, and if it still fits, it isn't finished. When there is nothing real to show, it picks one of ten complete styles instead: photo-led, Swiss grid, newspaper, risograph, blueprint, pixel art, isometric, zine, Y2K and book page.
+
+**Real photos.** Photos are yours if you have them. If not, it searches Wikimedia Commons, keeps the name and licence of every photo, and tells you which ones are stand-ins. If no photo fits, the words become the picture.
 
 **Once is an idea, twice is a habit.** Pills, badges and small labels aren't evil. They became a tell because AI repeats them everywhere. The same goes for its own good tricks, so it doesn't use the same one twice in a set.
 
@@ -131,9 +161,11 @@ Only `SKILL.md` loads every time. Claude opens the other files only when the job
 | File | What it covers |
 |---|---|
 | `SKILL.md` | The steps and the rules that hold for every design |
+| `principles.md` | What tends to make a page good, when each one helps and when to skip it |
+| `styles.md` | Ten complete styles for when there is nothing real to show, and what each fits |
 | `pictures.md` | Finding real photos, cutting out, one colour, and five ways to blend a photo into a page |
 | `directions.md` | Twelve ways to build a design on photos |
-| `web.md` | Websites and HTML pages |
+| `web.md` | Websites and HTML pages, and what a finished one looks like |
 | `slides.md` | Presentations, in PowerPoint or HTML |
 | `posters.md` | Two poster recipes |
 | `build.md` | 3D, scroll and motion, for things that have to move, and typefaces |
@@ -164,6 +196,9 @@ python skills/lamsaya/scripts/photos.py get 3 11 14
 
 # em dashes, pills, gradients, cliche words and other tells in the code, with file and line
 python skills/lamsaya/scripts/scan.py path/to/your/site
+
+# one style at random out of the ones that fit, with a colour and type variant
+python skills/lamsaya/scripts/roll.py --fit swiss,newspaper,book
 ```
 
 What they print are things to look at, not errors. They never change your files.
@@ -198,6 +233,9 @@ The photos are from Wikimedia Commons, cut out and recoloured:
 - Mechanic: [The Bicycle Mechanic](https://commons.wikimedia.org/wiki/File:The_Bicycle_Mechanic.jpg) by NoahNairobi, CC BY-SA 4.0
 - Chainring: [Bicycle Chain TW](https://commons.wikimedia.org/wiki/File:Bicycle_Chain_TW_20050802_161550_35095.jpg) by Tony Webster, CC BY 3.0
 - Chain tool: [Disassembling a bicycle chain with a chain tool](https://commons.wikimedia.org/wiki/File:Disassembling_a_bicycle_chain_with_a_chain_tool.JPG) by AndrewDressel, CC BY-SA 3.0
+- Abu Simbel: [Templo de Ramsés II](https://commons.wikimedia.org/wiki/File:Templo_de_Rams%C3%A9s_II,_Abu_Simbel,_Egipto,_2022-04-02,_DD_03.jpg) by Diego Delso, CC BY-SA 4.0, and [the head during the move](https://commons.wikimedia.org/wiki/File:International_cooperation,_Abu_Simbel_-_UNESCO_-_PHOTO0000003243_0001.tiff) by Alexis N. Vorontzoff, UNESCO, CC BY-SA 3.0 IGO
+- Luxor eclipse: [Luxor Temple](https://commons.wikimedia.org/wiki/File:Templo_de_Luxor,_Luxor,_Egipto,_2022-04-01,_DD_01.jpg) and [Karnak](https://commons.wikimedia.org/wiki/File:Templo_de_Karnak,_Luxor,_Egipto,_2022-04-03,_DD_159.jpg) by Diego Delso, and [the corona](https://commons.wikimedia.org/wiki/File:Eclipse-totale-2026-couronne-Luc-Viatour.jpg) by Luc Viatour, from another eclipse, all CC BY-SA 4.0
+- Peppers: eight photos by eight people, listed with links at the end of [the page itself](https://mb-xq12.github.io/lamsaya/chilli-ladder/)
 - Workshop: [U.S. Army photo](https://commons.wikimedia.org/wiki/File:Stay_safe,_follow_bicycle_laws_this_summer_%286245829%29.jpg), public domain
 
 ## License

@@ -53,7 +53,7 @@ scene.add(key, rim);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.38 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-// A texture drawn in code: never leave a material perfectly even.
+// A texture drawn in code: a perfectly even material looks fake.
 function texture(w, h, draw, rx = 1, ry = 1) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8;
@@ -170,6 +170,24 @@ axis. Write each state as a small object of numbers and mix the two nearest ones
   passes the window. Recipe below. A hard cut is a good answer too. A cross-fade is the one nobody remembers.
 - **Alive while still.** One slow thing in the background, like steam, light or a swinging sign, at a
   speed you notice only after a while.
+- **Small things that make it feel right:**
+  - A dialog or popover enters from `scale(.97)` with the fade, not from 0: 250 ms,
+    `cubic-bezier(.32,.72,0,1)`. From 0 it looks like it came from nowhere.
+  - A pressed button goes to `scale(.97)` in about 150 ms and springs back.
+  - A wrong field shakes once (x: 0, -10, 10, -6, 6, -3, 0 over 360 ms), with the written message beside it.
+  - A stepper slides the next step in from the right and Back from the left (`translate` 100%, 350 ms,
+    `cubic-bezier(.77,0,.175,1)`). A fade loses the direction.
+  - An accordion opens smoothly to its real height: `:root { interpolate-size: allow-keywords }`, then
+    `transition: height` from 0 to `auto` with `overflow: clip`.
+  - Move things with `transform` and `opacity`. Animating `left`, `top`, `width` or `height` repaints every
+    frame and stutters.
+  - Switching light and dark: add `.theme-switching * { transition: none !important }` for that one frame,
+    or every element fades at its own speed and it looks broken.
+  - Tooltips: the first one waits about 600 ms; once one is open, the next opens at once for about 300 ms.
+  - When a drag ends, the spring starts at the speed of the hand (its velocity), not from zero, so it carries on
+    the movement instead of restarting it.
+  - Dragging past the end of a carousel or list moves less and less (`64 * over / (over + 150)`) and springs
+    back on release. A hard stop feels broken.
 - Content must be visible without JavaScript. Add a class from a script before hiding anything:
 
 ```html file=reveal

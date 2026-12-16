@@ -1,6 +1,8 @@
 """Flag common signs of an AI generated web page.
 
-Hits are candidates, not verdicts: judge each one.
+Hits are candidates, not verdicts: judge each one. A page that declares its style
+(<meta name="lamsaya-style" content="y2k">, see references/styles.md) is not flagged for
+what that style uses on purpose.
 
 usage: python -I scan.py <file or folder> [<file or folder> ...]
 exit code: 0 when clean, 1 when anything was flagged
@@ -24,6 +26,12 @@ HINT = {"pill radius": "fine on avatars, round photos and dots",
         "cliche word": "fine when it is the plain word for the thing",
         "uppercase text": "fine for short codes and real abbreviations"}
 MAX_BYTES = 3_000_000
+DECLARED = re.compile(r"<meta[^>]+name\s*=\s*[\"']lamsaya-style[\"'][^>]*content\s*=\s*[\"'](\w+)", re.I)
+# what each style in references/styles.md uses on purpose
+ALLOWED = {"y2k": {"gradient", "pill radius"},
+           "pixel": {"uppercase text"},
+           "zine": {"uppercase text"},
+           "blueprint": {"uppercase text"}}
 
 CHECKS = [
     ("em dash", re.compile(r"\u2014|&mdash;|&#8212;|&#x2014;", re.I)),
@@ -85,10 +93,12 @@ def scan_file(path):
         text = f.read()
     rtl = (bool(RTL_HINT.search(text)) or len(RTL_CHARS.findall(text)) >= 200) and not RTL_RESET.search(text)
     words_only = os.path.splitext(path)[1].lower() in TEXT_ONLY
+    style = DECLARED.search(text)
+    allowed = ALLOWED.get(style.group(1).lower(), set()) if style else set()
     hits = []
     for n, line in enumerate(text.splitlines(), 1):
         for name, rx in CHECKS:
-            if words_only and name in STYLE:
+            if (words_only and name in STYLE) or name in allowed:
                 continue
             found = list(rx.finditer(line))
             if name == "pill radius":       # look only at the rule or the tag this match is in

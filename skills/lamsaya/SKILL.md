@@ -1,6 +1,6 @@
 ---
 name: lamsaya
-description: Design direction for work that people want to look at and that doesn't look AI generated or like a beginner's first try. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides and presentations, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers finding an idea, real photos and how to find, cut out and blend them, layout, type, colour, motion, named effects, component names, copy, the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills), print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
+description: Design direction for work that people want to look at and that doesn't look AI generated or like a beginner's first try. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides and presentations, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers what the page is for (looking, choosing or acting), finding the one real thing that carries it, ten styles for when there is nothing real to show, real photos and how to find, cut out and blend them, layout, type, colour, motion, named effects, component names, copy, the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills), print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
 ---
 
 # lamsaya
@@ -9,20 +9,21 @@ There are three ways to fail:
 
 - **Generic AI.** A label over every heading, round gradient buttons, three equal cards.
 - **Beginner.** Clean and flat: a big name on a plain colour, then a table, then some steps.
-- **Glossy AI.** The one you reach for when told to be less bland: a shiny object made in code, a drawn
+- **Glossy AI.** The one you reach for when told to be less bland: a shiny object that means nothing here, a drawn
   scene, fat retro letters, paper texture, soft shadows and waves on everything. It looks like more work,
   and people see through it faster.
 
-Good work is usually simpler than all three: real photos, very big and very small things, one typeface, flat
-colour, a strict grid, and one idea that is carried all the way through.
+Good work starts from one real thing that only this subject has, and lets it carry the whole piece. It is usually
+simpler than all three, and it looks like its subject: a law firm and a skate shop don't share a typeface, a button,
+a layout or a way of talking.
 
 The order of authority: the user's own words, then their brand, then the owner's own rules in
 `~/.claude/lamsaya.md` and `references/personal.md` (check for both before anything else and read each one that exists), then this file.
 
 ## First, which job is it?
 
-**A new piece** (a site, a deck, a poster, a new app): do the four steps below. The first draft has to be good
-already. Don't hand over a plain one and wait to be told to make it better.
+**A new piece** (a site, a deck, a poster, a new app): do the five steps below. The first draft has to be good
+already. Don't hand over a plain one and wait to be told to make it better. It starts with your questions (Step 1).
 
 **A change to something that exists**: match what is there, fix what was asked, and skip to "Tells". Ask
 before adding an effect or changing the look.
@@ -34,116 +35,160 @@ source, open the pictures, and read the file for the medium. Then say what alrea
 things in order with the cause and the fix for each, and any invented fact, unreadable text or broken phone layout.
 Skip hits that do a job. If it is good, say that and stop.
 
-**For a new piece, read every file in its row now, from start to end, before you search or write anything.** They
-hold the parts that make the difference, and this file doesn't repeat them.
+**For a new piece, read every file in its row from start to end before you ask, search or write anything.** They hold the parts that make the difference.
 
 | Making | Read all of these first |
 |---|---|
-| A website, landing page, HTML page or artifact | `references/pictures.md`, `references/directions.md`, `references/web.md` |
-| Slides or a presentation | `references/pictures.md`, `references/directions.md`, `references/slides.md`, `references/posters.md` |
-| A poster, cover or bold social image | `references/pictures.md`, `references/posters.md` |
+| A website, landing page, HTML page or artifact | `references/principles.md`, `references/web.md`, `references/pictures.md` |
+| Slides or a presentation | `references/principles.md`, `references/slides.md`, `references/posters.md`, `references/pictures.md` |
+| A poster, cover or bold social image | `references/principles.md`, `references/posters.md`, `references/pictures.md` |
+| Only when there is nothing real to show (Step 3, 4) | `references/styles.md` |
 | A phone or desktop app screen | `references/app.md` |
 | Anything printed, cut or engraved | `references/print.md` |
 | Also, if a thing must turn, react or be used | `references/build.md` |
 | Also, for a language other than English | `references/languages.md` |
 
-## Step 1: Get the pictures
+## Step 1: Ask, in plain words
 
-Before any layout. The pictures decide the colours, the crops and half of the idea.
+**A new piece starts with questions.** One sentence is never a full brief, even when it names the subject, the date
+and the place: you still don't know who opens it, what they came to do, or what real things there are to show. Ask
+before you search, plan or write, right after you have read the files. Skip this only for a small change, when the
+user has already answered all of it, or when they said to choose for them.
 
-1. **The user's own photos.** Look in the folder, and ask for them in one line. Phone photos are fine: crop
-   hard, or cut the subject out.
-2. **Real photos from open collections** when the user has none. `scripts/photos.py` finds them and keeps
-   the credits. Say that they are stand-ins, and never present them as the user's own place, people or work.
-3. **No photo may be used, or three rounds of searching found nothing strong:** make the words the picture
-   (directions.md, 10). That beats a fake, but it is the last choice, not the easy one.
+Ask three or four multiple-choice questions at once, with the question tool:
 
-Don't draw the main picture in code. No 3D primitives, no SVG scene, no shaded vase. Code is right when
-people have to turn the thing, use it or watch it change, or when it is a diagram that explains something.
+1. **What do people come here to do:** look at it, choose one, or get something done? Put it in this subject's words,
+   with what each answer would mean for the page.
+2. **Who opens it, and when?** Name real people for this subject (a family planning a trip, a teacher, someone in
+   the street), not "a general audience".
+3. **What real things can we show?** Their photos of the product, the place, the hands, the sign, a label, a price
+   list. Phone photos are fine. Offer open collections as the stand-in.
+4. **One open decision that changes the piece the most**, and only they can settle: the language, the feeling, the
+   one fact that has to be on it, or two sites or things they like.
 
-Look at 40 or more and keep the strong ones: about ten for a page, one per slide for a deck, one great one for a
-poster. At least two should be single objects or people you can cut out of their background. A page with one
-photo strip and then text has too few, so search again with other words.
+Plain words, not style or effect names, and a "you choose" in each. Don't ask what you can look up, and don't ask
+about fonts, colours or layouts: that is your job. If an answer opens a new question that matters, ask once more. With no
+question tool, write the questions in your reply and wait. With nobody there, choose yourself, say so, and carry on.
 
-## Step 2: Choose an idea
+## Step 2: Do they come to look, to choose or to act?
 
-1. Write down what only this subject has: objects, materials, tools, places, movements, words. The first
-   three are what everybody thinks of, so look further.
-2. Run `python <this skill folder>/scripts/roll.py`. It deals three directions and some typefaces. Sketch
-   each in one line with the photos you really have, and take the strongest. It is there because without it
-   you will make the same page every time.
-3. Finish this sentence: "People will remember the one where ...". It must describe something you can see
-   or do. "The one with the big name and clean layout" is not an answer.
+Settle this before the look. The same beautiful page is right for one and wrong for another. A shop for engraved name
+plates was once built as a show, with one huge plate and big dark panels. It was good work in the wrong place, because
+people come there to pick a font and a size.
 
-Write the plan, one line each: **idea, pictures, layout, type, colour, motion**. Show it and keep working,
-unless they asked to choose.
+| They come to | So the page is | First screen |
+|---|---|---|
+| **Look**: an event, a place, a story, one special product, a portfolio | One real thing that carries the page from top to bottom and changes on the way. Few words | The thing, large |
+| **Choose**: fonts, sizes, flavours, materials, models, a catalogue | The choices themselves. Many seen together at one size, in an order that helps to decide. The one picked stays in view beside them and changes at once. Differences are shown, not described | Several choices, already usable |
+| **Act**: book, search, pay, use a tool, read the docs | The action, with short plain blocks under it: a real picture, a short title, one line, one button | The action, ready in about two seconds |
 
-## Step 3: Build it
+A page often has two of these. The main one is the one people would be annoyed to wait for, and it gets the first
+screen. Drama costs little on a page for looking. On the other two it stands between the person and what they came
+for, so it goes into the things themselves: a better photo of every choice, not a bigger panel above them.
 
-**Big and small, nothing in between.** The largest words are 8 to 30 times the reading size, often as wide as
-the screen. Reading text is 14 to 18 px on a page. Medium-sized everything is what makes a page look flat.
+This tells you what to weigh, not what to draw. Nothing in the table is a layout to copy.
 
-**Pictures in different sizes on purpose.** One fills the screen, the next is small and alone in a lot of
-space, another runs off the edge. Never a row of equal boxes.
+## Step 3: Find the one real thing, and its pictures
 
-**A strict grid, used at its edges.** Words go in corners and on the outer lines, far from each other, not in
-one stack on the left. Empty space is fine when both sides of it are placed on purpose.
+Character comes from the subject. A style put on top of a subject gives the same page in another costume.
 
-**One subject, in front.** Every screen has one thing to look at first, and a front, a middle and a back: the
-subject, then the words, then the ground. The subject covers a small part of the word, stands on something, casts
-one believable shadow there, and shares its colour with the page. Several small cut-outs scattered over
-the letters look chaotic and pasted on, however good each photo is.
+1. Write what only this subject has: the object, a material, a tool, a place, a movement, an order, a sign, a word
+   people there use. The first three are what everybody thinks of, so look further.
+2. Pick the one that can carry the piece, and let it decide things: its colours are the palette, its shape or its
+   order is the layout, the way it moves is the motion. Their own mark, sign or name counts as a real thing too. Tea stands in a row from pale to black. A lock opens as the
+   page goes down.
+3. Get its pictures before any layout, in this order:
+   - **The user's own photos.** Crop hard, or cut the subject out.
+   - **Real photos from open collections** when there are none. `scripts/photos.py` finds them and keeps the
+     credits. Say that they are stand-ins, and never present them as the user's own place, people or work.
+   - Look at 40 or more and keep the strong ones: about ten for a page, every single choice on a page for choosing,
+     one great one for a poster. One photo strip and then text is too few, so search again with other words.
+4. **Nothing real to show, or three rounds of searching found nothing strong?** Then a style carries it. List every
+   style in styles.md that fits, two or more: its Fits line matches the subject and its Feels line matches the person.
+   Run `python "<this skill folder>/scripts/roll.py" --fit key1,key2,key3` as its own command, with no `cd` in
+   front, and take what it picks. Chosen by you, every subject gets the same safe style. Declare it in the page:
+   `<meta name="lamsaya-style" content="riso">`.
+5. Finish this sentence: "People will remember the one where ...". It must describe something you can see or do, and
+   it has to help the person who opens it, in the state they are in: a tenant holding an eviction notice is worried, a
+   skater is bored. "The one with the big name and clean layout" is not an answer.
+6. The swap test: put another business's name on it. If it still works, it isn't about this one yet.
 
-**One typeface family for nearly everything, two at most.** A plain strong one carries most pages. Use a
-display face when the subject has its own lettering, and not to add character to a weak idea. Really load it:
-Impact, Arial Black, Georgia and the system font are fallbacks, not choices.
+**When to make the thing in code.** A stock shiny object, an SVG scene or a shaded vase standing in for a photo reads as
+generated at once. 3D and drawing are right when the object belongs to this subject and does something: people turn it,
+use it, or watch it become the next thing. Then make it properly (`build.md`, and "What finished looks like" in `web.md`).
+Ask what it becomes on the next screen. If the answer is "it spins", use a photo.
 
-**Colour from the pictures.** Pick it out of the photo: the glaze, the wall, the hat. One brave colour on
-large flat areas beats five polite ones. No texture, grain or pattern behind text.
+Write the plan, one line each: **look, choose or act; the one real thing; pictures; layout; type; colour; motion**.
+Show it and keep working, unless they asked to choose.
 
-**Motion is in the scroll, the photos and the words.** Hard cuts between photos, a picture that grows to fill
-the screen, a row you can drag. One main moment, named when you hand over. Respect
-`prefers-reduced-motion`, and the still version has to be good too.
+## Step 4: Build it
 
-**All the way to the end.** The usual failure is a strong first screen and then plain text. Each screen has a
-picture, something to use, or one very good sentence.
+Read `references/principles.md` (it is in your row of the table). Each law there says when it helps and when to
+skip it. Use the ones that fit this subject and drop the others on purpose. If a style carries the piece, its entry
+in styles.md names what it turns around.
 
-A tool people work in all day (a dashboard, an admin page, a form) needs less of this. There the work goes
-into clear structure, good states and fast answers.
+### What comes back by itself
 
-### Once is an idea, twice is a habit
+These show up every time nothing was chosen, so each one needs a reason you can say in one line. Before you
+start, look at what you made last in this folder and go somewhere else.
 
-A trick that works once looks like a template the second time. Inside one piece or one set, don't repeat the
-same blend, crop, entrance or layout: keep the typeface, the margins and the tone, and change the rest.
-Before you start, look at what you made last in this folder and go somewhere else. These come back every
-time, so each needs a reason:
-
+- A centred hero over a centred paragraph over three equal cards.
 - Cream paper with a brown or brick accent. Near black with one bright accent. Dark navy for anything technical.
 - Chunky or high-contrast retro serif for anything warm.
 - The name huge on a flat colour with nothing else on the first screen.
+- A giant heavy grotesk, black on off-white, top left, then full-width colour bands each with one giant heading.
+  This is this skill's own habit.
+- A square-cornered solid button, the same on every page.
+- Every heading a short command with a full stop: "Come by." "Talk to us." "Go and look."
 - Words on the left and the picture on the right. Every section full width with the same padding.
 - A list of services as rows with hairlines between them, with one small photo beside it.
 - "How it works" in three numbered steps, then a coloured contact band.
 - Small monospace captions for a technical feel.
+- The usual AI typefaces: Inter, Instrument Serif, Playfair Display, Space Grotesk, DM Sans, Poppins, Montserrat,
+  Fraunces. And one neutral sans for everything.
+- Tall, heavy, condensed capitals (Big Shoulders, Bebas, Anton, Oswald, League Gothic) for anything with energy. A page
+  about an eclipse and a page about chillies came out in the same face. Get the lettering from the subject: how is it
+  written on its own signs, crates, labels, tickets, tools?
+- A strong first half, and then headings with paragraphs until the footer.
+- Thin rules between every section and under every list item.
+- Square boxes and buttons whatever the feeling.
 
-### Only what you know
+## The floor
 
-Never invent facts: a name, years open, customer counts, reviews, prices, dates, an address, a phone number,
-what is included, or a promise like "while you wait" or "no call centre". But a table where every cell says
-`[price]` looks broken. Build around what is known, collect the missing things in one or two places, and list
-them when you hand over.
+This holds in every style and under every principle. Only the user's own words change it.
 
-## Step 4: Look, then make it better
+- **Only what you know.** Never invent facts: a name, years open, customer counts, reviews, prices, dates, an
+  address, a phone number, what is included, or a promise like "while you wait" or "no call centre". But a table
+  where every cell says `[price]` looks broken. Build around what is known, collect the missing things in one or
+  two places, and list them when you hand over. **A public fact gets looked up before it goes on the page**, above all
+  a number set large: one poster put a block count from memory in letters a hand high, and no source had that number.
+  With no way to search, leave the number out and build on something else.
+- **Stand-ins are stand-ins.** Photos from open collections keep their credits and are called stand-ins. They are
+  never shown as the user's own place, people or work, and real people get no words put in their mouths.
+- **Readable.** Text contrast 4.5:1, large text and interface parts 3:1. Reading text in a readable face, about
+  16 px on a phone, on a calm background.
+- **Usable.** Tap targets 44 px. On a phone nothing is cut off, nothing scrolls sideways, and the keyboard
+  doesn't cover the field.
+- **Reachable.** Content and links work without JavaScript and are real text, not only in a canvas or an image.
+  `prefers-reduced-motion` gets a still version.
+- **Scripts.** Every word in a real font, never traced from a picture. No letter spacing on joined scripts. The
+  rest is in `references/languages.md`.
+- **No em dashes**, by the owner's choice (see Tells).
+
+## Step 5: Look, then make it better
 
 Not optional. Run `python <this skill folder>/scripts/look.py <page>` (add `--deck 8` for an eight-slide
 deck). It takes pictures of the whole thing on desktop and phone and lists what looks wrong. Open the
 pictures. Then answer honestly:
 
-1. Put it next to a site or poster you admire. What does that one have that this one doesn't?
+1. Put it next to a site or poster you admire. What does that one have that this one doesn't? Could it go
+   live tomorrow, apart from the gaps you listed? On a page that tells or sells: is there something to look at
+   on every screen, or is it text on a colour?
 2. Where does the eye go first? Is that the idea, or just the largest word?
 3. Which screen is the weakest? Which two look the same?
 4. Is anything cut off, colliding, hard to read, or a letter hidden so the word reads wrong?
-5. Put another name on it. Does it still fit? Then it isn't about this subject yet.
+5. Put another name on it. Does it still fit? Then it isn't about this subject yet. And can the person look, choose
+   or act on the first screen, whichever they came for?
 6. Would someone say "AI made this"? Point at the part that gives it away, and replace it.
 
 Fix the three weakest things and look again, at least two rounds. The notes it prints are hints: fix each
@@ -169,8 +214,8 @@ Something that moves is judged in the middle of the move, where the ugly frames 
 6. **Look again** with look.py and open both sheets, desktop and phone. Check everything that shares the style you
    changed: a second button, the footer.
 7. **Hand it over** with the cause, what changed and what is still weak, in a few lines. End with an offer to keep the
-   lesson as one line in `~/.claude/lamsaya.md` (or in `references/personal.md` if they use that one): what they said, and what fixed it. Then the next piece
-   starts from there and nobody has to say it twice.
+   lesson as one line in `~/.claude/lamsaya.md` (or in `references/personal.md` if they use that one): what they
+   said, and what fixed it.
 
 ## Tells
 
@@ -180,9 +225,11 @@ piece, and does it do a job here? If yes, keep it. If it came by habit, take it 
 one, remove the whole family.
 
 - **Em dashes** (U+2014) in text people read. Use a comma, full stop, colon or brackets. Don't swap in a
-  spaced en dash, it is the same tell. Ranges like 9 – 6 are fine. This one has no exceptions.
+  spaced en dash, it is the same tell. Ranges like 9 – 6 are fine. The owner of this skill keeps them out of
+  everything, in every style.
 - **Labels above or beside every heading.** Eyebrows, section numbers like `01 · ABOUT`, `EST · 2019`.
-- **Pills**, worst of all with a pulsing dot, like `NOW ACCEPTING ●`.
+- **Pills** as tags and badges on a square page, worst of all with a pulsing dot, like `NOW ACCEPTING ●`. On a
+  page that is round all through, a pill is just its shape.
 - **Gradient buttons, boxes, borders and text.**
 - **Three equal cards** with an icon, a title and two lines. Tag lines under cards.
 - **A hairline running out after a heading**, or one word of it in another colour or in italics.
@@ -190,7 +237,7 @@ one, remove the whole family.
 - **Fixed chrome.** Side rails, progress bars, live cursor readouts.
 - **Decoration on images.** Tape, stickers, corner badges.
 - **Technical marks a normal reader doesn't know**, and warm sign-offs like "Crafted with care".
-- **Made-up proof.** Ratings, counts and quotes nobody gave. This one is about honesty, so it never stays.
+- **Made-up proof.** Ratings, counts and quotes nobody gave. This one is about honesty, so it is in the floor.
 
 ## House rules
 
@@ -202,8 +249,6 @@ corners, or a flat dot plus a label. Card details go in one quiet line of text, 
 
 **Colour roles.** In an interface: one accent, everything else neutral, colour means something. On a page
 that tells or sells: the colours of the pictures, each with a job.
-
-**Photos.** Real ones of the real thing. Let a good photo speak.
 
 **Consistency.** One set of type sizes, spacing, corners and timing for the whole piece, and for the next
 piece of the same brand.
@@ -230,8 +275,12 @@ piece of the same brand.
 
 When the user sends references, take what makes them work (the kind of picture, the sizes, the rhythm, the
 order of things), not their exact styling, unless the user asks for the styling. If they send a photo of
-the exact thing they want, match it. If they haven't sent any and the job matters, ask for two or three
-sites they love. Knowing what someone likes helps more than knowing what they hate.
+the exact thing they want, match it.
+
+With no references and a browser at hand, look at three to five real pages of the same kind before you design:
+collectui.com by part (hero, footer, 404, button), motionsites.ai by industry, screensdesign.com for app flows,
+inspora.design, bencho.dev for pieces people can use. Take how they work. Many of them share one template, so
+their look is the habit to avoid.
 
 ## Before handing it over
 
@@ -240,5 +289,8 @@ sites they love. Knowing what someone likes helps more than knowing what they ha
    line. Nested corners: inner radius = outer radius - padding.
 3. Menu, headings and content start on the same lines, except where you broke that on purpose.
 4. The checks at the end of the file for the medium are done.
-5. Tell the user the idea in one line, the main effect by name, which photos are stand-ins and who took
-   them, the gaps to fill, and anything that still looks off.
+5. Tell the user the idea in one line, whether the page is for looking, choosing or acting, the style if one was
+   needed, which answer drove which choice, the
+   principles you used and the ones you dropped on purpose with the reason (one or two lines), the main effect
+   by name, which photos are stand-ins and who took them, the gaps to fill, the reference files you read, and
+   anything that still looks off.

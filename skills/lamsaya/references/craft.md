@@ -13,8 +13,8 @@ noted where they differ. Where an item overlaps a rule in SKILL.md, SKILL.md win
    field whose placeholder says Email, "Features" above a list of features.
 3. **Unitalicize random words.** One word in a headline set italic, serif, coloured or
    underlined for drama is a generated-page tell. Emphasis only where the sentence needs it.
-4. **Mono only where needed.** Monospace for code, part numbers, IDs, data. Never as a
-   style for labels or headings.
+4. **Mono only where needed.** Monospace for code, part numbers, IDs, data. As a style for
+   labels or headings it is a generated-page tell, unless the style calls for it.
 5. **Use a design system.** Fixed scales as tokens: spacing (4/8 base), type sizes, radii,
    colours, shadows. No one-off values.
 6. **Show the actual product.** Real screenshots, real UI, real photos of the product. Not
@@ -28,9 +28,9 @@ noted where they differ. Where an item overlaps a rule in SKILL.md, SKILL.md win
 10. **Emphasize the CTA.** One primary action per view, visually dominant. Secondary
     actions as outline or text buttons.
 11. **Add an accent colour.** One brand accent, used sparingly for actions and state;
-    everything else neutral. (SKILL.md: one accent, two at most.)
+    everything else neutral. (SKILL.md, Colour roles.)
 12. **Keep icons consistent.** One icon set: same stroke width, size, corner style, filled
-    or outlined, never mixed.
+    or outlined, not mixed.
 13. **Remove embellishments.** Decorative glows, sparkles, blobs, gradient strokes,
     shadows on everything.
 14. **Inner radius = outer radius - padding.** Nested rounded shapes must be concentric.
@@ -112,7 +112,7 @@ them subtle in an interface. Items 13 to 20 are UX laws.
 5. **Follow through.** Parts settle after the main move stops: a slight overshoot via a
    spring.
 6. **Slow in and slow out.** Easing. Ease-out for things entering, ease-in for things
-   leaving. Never linear for movement (linear is fine for spinners and progress).
+   leaving. Linear movement looks mechanical (linear is fine for spinners and progress).
 7. **Arcs.** Natural motion curves rather than travelling in straight lines.
 8. **Secondary action.** Supporting motion that backs up the main one (an icon reacting when
    its switch flips). It must not compete.
@@ -126,7 +126,8 @@ them subtle in an interface. Items 13 to 20 are UX laws.
 13. **Fitts's law.** Time to hit a target grows with distance and shrinks with size. Keep
     important targets big and near the thumb; screen edges are easy to hit.
 14. **Bigger hit areas.** Extend the tap zone past the drawing with padding, especially for
-    small icons and inline links.
+    small icons and inline links. Neighbouring targets share an edge, with the spacing as padding inside
+    them, so a hover effect doesn't drop out in the gap between two menu links.
 15. **Hick's law.** Decision time grows with the number of choices. Cut options, group them,
     mark the recommended one.
 16. **Miller's law.** People hold about 4 to 7 items in mind. Chunk information: phone

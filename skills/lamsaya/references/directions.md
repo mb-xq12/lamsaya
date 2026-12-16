@@ -43,7 +43,7 @@ off the screen.
 - Goes wrong when: the colour is a safe pastel and the subject sits in the middle with air around it.
 
 ## 6. Huge, then tiny
-One photo fills the screen, the next is the size of a stamp in a lot of empty space, the next leaves the edge.
+One photo fills the screen, the next is small and alone in a lot of empty space, the next leaves the edge.
 The jump in size is the rhythm.
 - Good for: portfolios, studios, stories, fashion, buildings.
 - Goes wrong when: the sizes are 100%, 50% and 33%. Make it 100% and about 25%, and let the space around the

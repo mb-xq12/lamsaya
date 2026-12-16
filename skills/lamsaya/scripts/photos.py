@@ -9,7 +9,8 @@ usage: python photos.py find "potter hands" "kiln fire" [--free] [--out FOLDER]
   --out    the folder (default: photos, where you are)
 
 It needs Python, and a browser for the sheet (see look.py). Nothing to install.
-Short searches of one or two words work best. It goes slowly on purpose and waits when the site is busy. It stops
+It looks for the thing's own album first ("dung beetle", "poblano"), then it searches. One or two words, and the name
+people on the site would give it. It goes slowly on purpose and waits when the site is busy. It stops
 by itself after about four minutes and says what is left. The sheet is saved after every phrase.
 """
 import argparse
@@ -62,6 +63,32 @@ def search(words):
             time.sleep(wait)
 
 
+def ask(**what):
+    return json.loads(fetch(API + urllib.parse.urlencode(dict(action="query", format="json", **what))))
+
+
+def album(phrase, free):
+    """Photos from the category people on the site keep for this thing. It is exact, and quicker than the search."""
+    reply = json.loads(fetch(API + urllib.parse.urlencode(dict(action="opensearch", format="json", search=phrase, namespace=14, limit=5))))
+    if not reply[1]:
+        return None, []
+    top = min(reply[1], key=len)                            # "Pomegranate fruit" before "Pomegranate fruit in art"
+    below = ask(list="categorymembers", cmtitle=top, cmtype="subcat", cmlimit=30)["query"]["categorymembers"]
+    skip = re.compile(r"\b(art|painting|drawing|illustration|map|stamp|logo|video|diagram|coat of arms|by (year|country|month))s?\b", re.I)
+    pages = {}
+    for name in [top] + [c["title"] for c in below if not skip.search(c["title"])][:5]:
+        got = ask(generator="categorymembers", gcmtitle=name, gcmtype="file", gcmlimit=50, prop="imageinfo",
+                  iiprop="url|size|mime|extmetadata", iiurlwidth=330, iiextmetadatafilter="LicenseShortName|Artist|Assessments")
+        pages.update(got.get("query", {}).get("pages", {}))
+    keep = [p for p in pages.values() if "imageinfo" in p and p["imageinfo"][0]["width"] > 1400 and p["imageinfo"][0]["mime"] in ("image/jpeg", "image/png")]
+    if free:
+        keep = [p for p in keep if re.match(r"cc0|public|pd", plain(p["imageinfo"][0].get("extmetadata", {}).get("LicenseShortName", {}).get("value")), re.I)]
+    checked = [p for p in keep if p["imageinfo"][0].get("extmetadata", {}).get("Assessments", {}).get("value")]
+    others = [p for p in keep if p not in checked]
+    step = max(1, len(others) // 12)                        # spread over the whole album, not twelve shots of one afternoon
+    return top, checked[:6] + others[::step]
+
+
 def sheet(found, new, out):
     if not new:
         return
@@ -88,18 +115,23 @@ def find(words, free, out):
         if time.time() - start > 170:
             print("Time is up. Not searched yet: " + ", ".join(words[at:]) + ". Look at the sheet first, it may be enough")
             break
+        name, best = album(phrase, free)
+        if name:
+            print(f"{phrase}: album {name[9:]}, {len(best)} to choose from")
+        rest = []
         base = f"{phrase} filetype:bitmap filew:>1800" + (" incategory:CC-Zero" if free else "")
-        best = search(base + " " + REVIEWED)               # photos that people on the site checked and found good
-        rest = search(base) if best is not None and len(best) < 12 else []
-        if best is None or rest is None and not best:
+        if len(best) < 8:                                   # no album, or a thin one: the text search, checked photos first
+            more = search(base + " " + REVIEWED)
+            rest = (more or []) + ((search(base) or []) if more is not None and len(more) < 12 else [])
+        if not best and not rest:
             print(f"{phrase}: not searched, the site is too busy. Try again in a few minutes")
             continue
         got = 0
-        for p in best + (rest or []):
+        for p in best + rest:
             info = p["imageinfo"][0]
             meta = info.get("extmetadata", {})
             licence = plain(meta.get("LicenseShortName", {}).get("value"))
-            if p["title"] in seen or not GOOD.match(licence) or got == 10:
+            if p["title"] in seen or not GOOD.match(licence) or got == 12:
                 continue
             n = len(found) + 1
             try:
