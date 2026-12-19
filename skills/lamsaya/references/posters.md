@@ -1,13 +1,16 @@
 # Posters, covers and bold social images
 
-Two recipes. Both start with a strong photo (`pictures.md`), so find that first.
+A poster has to read from across the room, but the thing that reads can be the picture. Big words are one way to make
+a poster, not a requirement. Three recipes, all starting from a strong photo (`pictures.md`), so find that first:
 
 | Recipe | For |
 |---|---|
-| 1. Behind the subject | Almost anything: events, shops, food, films, covers, first slides. Quiet or loud |
+| 1. Behind the subject | A word that is the idea: events, shops, food, films, covers, first slides. Quiet or loud |
 | 2. Micrographics | Action and engineering: sports, machines, tools, vehicles, electronics |
+| 3. The picture speaks | One strong photo or a pattern of the real things: exhibitions, places, products, a quiet event |
 
-They are directions and not templates. Read the poster from across the room first: one subject, one word.
+They are directions and not templates. Read the poster from across the room first: one subject, and one thing that
+reads first. It doesn't have to be a word.
 
 **One event, not many pieces.** A temple cut into blocks with thirty of them flying about is noise. The same temple whole,
 with one face hanging from the crane and the hole it left, is a poster. Ask what is happening, and show that moment once.
@@ -48,7 +51,7 @@ Check: shrink it to a thumbnail. The word still reads, the subject is clear, and
 
 # 2. Micrographics
 
-An action photo, one giant title and small precise graphics. On a web page it can carry a hero or a
+An action photo, small precise graphics, and a title that is giant or small. On a web page it can carry a hero or a
 campaign page, as one composed piece. Don't spread its small capitals, numbered marks and pointer lines over
 the rest of a site as decoration, because that is where they turn into the generic look SKILL.md describes.
 
@@ -70,9 +73,9 @@ are clean, it falls flat.
    poster gets its own colour and everything else stays the same.
 4. **Micrographics in the empty space.** Small line graphics around the subject, off the face
    and the action. See below.
-5. **Giant title.** One number or one short word in a heavy condensed face, about a fifth to a third
-   of the poster's height. It should read from across the room. It can sit partly behind the subject
-   for depth, as long as it still reads.
+5. **The title.** One number or one short word. It can be giant, a fifth to a third of the poster's height in a
+   heavy face, partly behind the subject for depth. Or it can be small and exact beside the graphics, when the
+   photo already reads from across the room.
 
 ## Micrographics that earn their place
 
@@ -102,13 +105,27 @@ A barcode or corner brackets are pure texture. One of them is plenty; two start 
 
 ## Check it
 
-- Shrink it to phone thumbnail size. The title and the subject still read.
+- Shrink it to phone thumbnail size. The subject still reads, and a giant title too. A small title may not, as long as
+  it is sharp at full size.
 - Look at it full size. The smallest text is sharp, and spelled and sourced correctly. For social
   posts keep anything that matters above about 24px on a 1080px wide image. Smaller text is texture.
 - Cover the micrographics with a hand. If the poster got better, there were too many.
 - On TikTok and Reels keep text out of the bottom and right edges, where the buttons sit.
 
+# 3. The picture speaks
+
+The photo, or one pattern of the real things, fills the poster. The words are small: the name, the date, the place, at
+one or two sizes, together in one calm edge. It reads from across the room because the picture does, like a good
+exhibition poster.
+
+1. **A picture that reads at a glance:** one clear shape, a hard crop, or the same thing many times in a grid (every
+   bottle in the range, the tiles of one floor).
+2. **The words in one place,** along an edge or in a corner where the picture is calm, lined up with a line in the
+   picture. Not spread around it.
+3. **Small, not tiny:** at least 24 px on a 1080 px wide image, sharp and spelled right.
+4. **Check:** shrink it to a thumbnail. The picture still says what this is.
+
 ## Source
 
-Both recipes come from videos by [@charles.unemployed](https://www.tiktok.com/@charles.unemployed) on TikTok.
+Recipes 1 and 2 come from videos by [@charles.unemployed](https://www.tiktok.com/@charles.unemployed) on TikTok.
 The rest are notes from studying those posters and from making our own.

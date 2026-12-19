@@ -140,7 +140,9 @@ These are 12 of the 39. Ask for one by name. On a new design it picks one itself
 
 **It asks first, in plain words.** What people come to do, who opens the page and when, what real things there are to show. You never have to know a style's name, and "you choose" is always an answer.
 
-**Look, choose or act.** A page for an event can be a show. A page where people pick a font, a size or a pepper puts the choices on the first screen. Good work in the wrong one of these is still the wrong page.
+**Look, choose, act or understand.** A page for an event can be a show. A page where people pick a font, a size or a pepper puts the choices on the first screen. A project talk explains, with diagrams and named parts. Good work in the wrong one of these is still the wrong page.
+
+**Fix or redesign.** "Fix this" keeps your look and repairs what is wrong. "Redesign" changes the structure, not only the colours.
 
 **One real thing carries it.** It looks for something only this subject has, and lets that decide the colours, the order and the movement. Put another name on the page, and if it still fits, it isn't finished. When there is nothing real to show, it picks one of ten complete styles instead: photo-led, Swiss grid, newspaper, risograph, blueprint, pixel art, isometric, zine, Y2K and book page.
 

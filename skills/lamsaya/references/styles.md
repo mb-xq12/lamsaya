@@ -30,7 +30,7 @@ The principles in `principles.md` are weighed for every piece. An "Overrides" li
 style turns around on purpose, and the tells it is allowed to use.
 
 ## 1. Photo-led `photo`
-Real photos, very big and very small type, one typeface chosen for the subject, flat colour taken out of the photo,
+Real photos, type sized for the job (very large only where a word is the idea), one typeface chosen for the subject, flat colour taken out of the photo,
 a strict grid.
 
 - **Feels:** whatever the photos feel like: warm bread, cold steel, a crowd. The photos set it.

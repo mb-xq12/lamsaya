@@ -6,19 +6,20 @@ For slides use `slides.md`. For photos, cut-outs and blends use `pictures.md`.
 
 It decides everything. In two seconds someone should see what this is about without reading.
 
-- A real photo or a real object leads, together with very large words. There is one subject, and it
-  stands in front of the words: the jug covers the end of the name, the word passes behind a person, the
-  small line sits in the calm corner of the photo.
-- All of the big words, the line and the button fit on the first screen, at 1280 x 720 too. Size the words by
-  height as well as width: `font-size: min(24vw, 46vh)`. Nothing is cut by accident.
+- A real photo or a real object leads. The words are as big as their job. On most sites a short title and one line
+  beside the picture are enough: the sites people use every day (Apple, Samsung, a clinic, a parts shop) put a normal
+  title next to a real picture, with one button. Very large words are one choice among many, for a page people come to
+  look at, when the word itself is the idea. Then the subject can stand in front of them: the jug covers the end of the
+  name, the word passes behind a person, the small line sits in the calm corner of the photo.
+- The title, the line and the button fit on the first screen, at 1280 x 720 too. Large words are sized by height as
+  well as width: `font-size: min(24vw, 46vh)`. Nothing is cut by accident.
 - One line says what it is in plain words: "Evening pottery classes". One main action is enough.
 - The rest is placed at the edges of the grid: the menu on one side, the short line and the button on the other.
 - No dark layer over the photo to save the text. Choose another photo or move the words.
 - A caption box on a picture is only as big as its words, and it stays off the subject. An empty corner in it means it is
   too big.
-- On a phone, recompose it. Break the big word over lines, let the subject stand under it and overlap its feet, and
-  bring the button into view. The subject still touches or crosses the words there: no empty band of colour
-  between them.
+- On a phone, recompose it and bring the button into view. A large word with a subject in front of it breaks over
+  lines, and the subject stands under it and overlaps its feet: no empty band of colour between them.
 
 ## What finished looks like
 
@@ -45,7 +46,8 @@ The distance between a nice page and a finished one is in these. They are things
 **Layout**
 - The same skeleton for items of the same kind, so the eye learns it once and only the content changes: the thing on
   one side, something to try on the other, the name and the facts on one line at the bottom.
-- Outer margins are the same from the menu to the footer. Few type sizes: one very large, one for reading, one small.
+- Outer margins are the same from the menu to the footer. Few type sizes: one for headings, one for reading, one small. The
+  headings are as large as the page needs, and on a shop, a clinic or a tool that is not very.
 - On a phone each item is rebuilt to fit one screen, in the order of use, and the menu moves to where the thumb is.
 
 **One small signature** repeated in unlikely places (a texture in the headline, the button and the background; the
@@ -95,11 +97,12 @@ This makes it easy to find and good to press. It doesn't prove that more people 
 - A section with only a heading, a paragraph and rows needs a photo, or it needs to be one very good sentence.
 - **The footer is for people who are looking for something**: a link, a way to reach you, the next thing to do. So the links
   come first: big enough, 4.5:1 (dark grey on dark is the usual fault down here), in groups with plain names, on the same
-  margins as the rest, with no half of a row left empty. All of it fits on about one screen.
+  margins and the same columns as the page above it (the product grid, not a grid of its own), with no half of a row
+  left empty. All of it fits on about one screen.
 - **Then an ending, from the page's one real thing**: the rest of the photo it opened with, the same place in the evening,
-  the thing finished or packed. If the bottle lies on the sand at the top, the page can end in the water. The name blown
-  up on a flat colour is the stock footer and needs a reason. If it stays, it fills the width or is cut off on
-  purpose, and its dots and tails stay clear of the small print.
+  the thing finished or packed. If the bottle lies on the sand at the top, the page can end in the water. A short footer
+  that simply stops is fine too. The name blown up across the bottom is the stock ending ("What comes back by itself" in
+  SKILL.md): use it when the user asks for it, not as the way out when there is no photo.
 
 ## Dividers
 

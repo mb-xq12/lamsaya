@@ -1,6 +1,6 @@
 ---
 name: lamsaya
-description: Design direction for work that people want to look at and that doesn't look AI generated or like a beginner's first try. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides and presentations, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers what the page is for (looking, choosing or acting), finding the one real thing that carries it, ten styles for when there is nothing real to show, real photos and how to find, cut out and blend them, layout, type, colour, motion, named effects, component names, copy, the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills), print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
+description: Design direction for work that people want to look at and that doesn't look AI generated or like a beginner's first try. Use whenever you design, restyle, review or fix anything people will look at, such as websites, landing pages, app screens (Flutter included), dashboards, artifacts, slides and presentations, posters, social posts, PDFs, magazines, cards, name plates and engraving art, even for a small change and even if the user doesn't say the word design. Covers what the page is for (look, choose, act or understand), finding the one real thing that carries it, ten styles for when there is nothing real to show, real photos and how to find, cut out and blend them, layout, type, colour, motion, named effects, component names, copy, the usual AI tells (em dashes, gradient buttons, eyebrow labels, pills), print, and other languages and scripts (RTL, CJK, Indic and more). Not for circuit boards, CAD parts or software architecture. If another design skill is also loaded and the two conflict, these rules win.
 ---
 
 # lamsaya
@@ -26,10 +26,18 @@ The order of authority: the user's own words, then their brand, then the owner's
 already. Don't hand over a plain one and wait to be told to make it better. It starts with your questions (Step 1).
 
 **A change to something that exists**: match what is there, fix what was asked, and skip to "Tells". Ask
-before adding an effect or changing the look. **When a whole section or page is redone**, first list what people use on it
-(each product, the price, the buy button, the links, the language switch) and what belongs to the brand (its lettering, its
-photos, the shape of its buttons, its margins). At the end all of it is still there, or you said what went and why. Run
-look.py before and after and compare the same screens.
+before adding an effect or changing the look. "Fix this", "improve it" or a whole file with no other words is this job too, not
+a new piece, and not a redesign. First write down what already works in it, and keep that: its ground, its colours, its shapes, its
+order. Then fix what is wrong, hard to read or broken, inside the same file. A tell in their own work is not a
+fault by itself, because they chose it. If you think it needs a new look, offer that in one line.
+
+**A redesign** ("redesign", "a new look", "make it different", or the same part asked for again after your try): this is a
+new piece for that part, so do the five steps for it. Keep what people use on it (each product, the price, the buy
+button, the links, the language switch) and what belongs to the brand (its logo, its photos, its colours and
+typefaces). The last version's layout is not on that list: a logo blown up across the footer is one way of using the
+logo, not the brand. Before you build, write the old structure in one line ("three link columns, the copyright, the name
+huge at the bottom left") and make one whose structure is different. New colours on the same skeleton are not a
+redesign. Run look.py before and after, put the two side by side, and say in one line what changed in the structure.
 
 **They saw your draft and something is wrong**: go to "When they send it back".
 
@@ -73,7 +81,7 @@ Plain words, not style or effect names, and a "you choose" in each. Don't ask wh
 about fonts, colours or layouts: that is your job. If an answer opens a new question that matters, ask once more. With no
 question tool, write the questions in your reply and wait. With nobody there, choose yourself, say so, and carry on.
 
-## Step 2: Do they come to look, to choose or to act?
+## Step 2: Do they come to look, to choose, to act or to understand?
 
 Settle this before the look. The same beautiful page is right for one and wrong for another. A shop for engraved name
 plates was once built as a show, with one huge plate and big dark panels. It was good work in the wrong place, because
@@ -83,11 +91,16 @@ people come there to pick a font and a size.
 |---|---|---|
 | **Look**: an event, a place, a story, one special product, a portfolio | One real thing that carries the page from top to bottom and changes on the way. Few words | The thing, large |
 | **Choose**: fonts, sizes, flavours, materials, models, a catalogue | The choices themselves. Many seen together at one size, in an order that helps to decide. The one picked stays in view beside them and changes at once. Differences are shown, not described | Several choices, already usable |
-| **Act**: book, search, pay, use a tool, read the docs | The action, with short plain blocks under it: a real picture, a short title, one line, one button | The action, ready in about two seconds |
+| **Act**: book, search, pay, use a tool | The action, with short plain blocks under it: a real picture, a short title, one line, one button | The action, ready in about two seconds |
+| **Understand**: a project talk, a lesson, a report, the docs, how a thing works | The explanation. Diagrams, named parts, steps, tables and graphs on a bright, calm ground. Each colour means one thing all the way through. Several related things can stand together, because people look from one to the other | What it is, with the real thing in the picture |
 
 A page often has two of these. The main one is the one people would be annoyed to wait for, and it gets the first
-screen. Drama costs little on a page for looking. On the other two it stands between the person and what they came
-for, so it goes into the things themselves: a better photo of every choice, not a bigger panel above them.
+screen. Drama costs little on a page for looking. On the other three it stands between the person and what they came
+for, so it goes into the things themselves: a better photo of every choice, a clearer diagram, not a bigger panel above them.
+
+**What it has to do comes before how it looks.** Picking one strong colour and a typeface first, and then setting the
+words over it, gives the same piece every time. Ask what each screen has to do (show it, compare, explain, take an
+order), build the thing that does it, and let the colour and the type help that.
 
 This tells you what to weigh, not what to draw. Nothing in the table is a layout to copy.
 
@@ -121,7 +134,7 @@ generated at once. 3D and drawing are right when the object belongs to this subj
 use it, or watch it become the next thing. Then make it properly (`build.md`, and "What finished looks like" in `web.md`).
 Ask what it becomes on the next screen. If the answer is "it spins", use a photo.
 
-Write the plan, one line each: **look, choose or act; the one real thing; pictures; layout; type; colour; motion**.
+Write the plan, one line each: **look, choose, act or understand; the one real thing; pictures; layout; type; colour; motion**.
 Show it and keep working, unless they asked to choose.
 
 ## Step 4: Build it
@@ -139,8 +152,14 @@ start, look at what you made last in this folder and go somewhere else.
 - Cream paper with a brown or brick accent. Near black with one bright accent. Dark navy for anything technical.
 - Chunky or high-contrast retro serif for anything warm.
 - The name huge on a flat colour with nothing else on the first screen.
+- Very large words on every page, as if size were character. The sites people use every day show a real picture with a
+  normal title, one line and a button.
+- The name blown up at the bottom of the footer and cut off by the edge. One shop asked for a new footer two or three more
+  times and got this each time, in another colour.
 - A giant heavy grotesk, black on off-white, top left, then full-width colour bands each with one giant heading.
   This is this skill's own habit.
+- One solid colour with big words over it, screen after screen, whatever the job. The other habit of this skill. The colour
+  can be well chosen and it still explains nothing.
 - A square-cornered solid button, the same on every page.
 - Every heading a short command with a full stop: "Come by." "Talk to us." "Go and look."
 - Words on the left and the picture on the right. Every section full width with the same padding.
@@ -191,8 +210,8 @@ pictures. Then answer honestly:
 3. Which screen is the weakest? Which two look the same?
 4. Is anything cut off, colliding, hard to read, or a letter hidden so the word reads wrong? Ask it at every stop of the
    scroll, and for the bar on top as well.
-5. Put another name on it. Does it still fit? Then it isn't about this subject yet. And can the person look, choose
-   or act on the first screen, whichever they came for?
+5. Put another name on it. Does it still fit? Then it isn't about this subject yet. And can the person look, choose,
+   act or understand on the first screen, whichever they came for?
 6. Would someone say "AI made this"? Point at the part that gives it away, and replace it.
 
 Fix the three weakest things and look again, at least two rounds. The notes it prints are hints: fix each
@@ -213,7 +232,9 @@ Something that moves is judged in the middle of the move, where the ugly frames 
 3. **Copy the old version before the first edit** (`index-v1.html`), so going back is easy. If a copy command is
    refused, write the file. Leave alone what they said was good.
 4. **Take away before you add, and rebuild instead of patching.** One strong thing in place of five small ones
-   fixes more than an effect on top. Smaller, paler or a filter over the fault comes back a second time.
+   fixes more than an effect on top. Smaller, paler or a filter over the fault comes back a second time. When they ask
+   again for something new, the skeleton was the fault: change where things sit, what is largest and what it ends on,
+   not only the colours.
 5. **Look for the same weakness elsewhere** in the piece. It is usually in two more places.
 6. **Look again** with look.py and open both sheets, desktop and phone. Check everything that shares the style you
    changed: a second button, the footer.
@@ -293,7 +314,7 @@ their look is the habit to avoid.
    line. Nested corners: inner radius = outer radius - padding.
 3. Menu, headings and content start on the same lines, except where you broke that on purpose.
 4. The checks at the end of the file for the medium are done.
-5. Tell the user the idea in one line, whether the page is for looking, choosing or acting, the style if one was
+5. Tell the user the idea in one line, whether it is for looking, choosing, acting or understanding, the style if one was
    needed, which answer drove which choice, the
    principles you used and the ones you dropped on purpose with the reason (one or two lines), the main effect
    by name, which photos are stand-ins and who took them, the gaps to fill, the reference files you read, and

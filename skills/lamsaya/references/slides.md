@@ -1,7 +1,32 @@
 # Slides and presentations
 
-A deck is one story told with pictures, with a person talking next to it. The beginner version is a title,
-a small diagram and a list, six times. Don't make that.
+A deck is a person talking with something to show. What it shows depends on the job, so settle that first.
+
+## What does this deck have to do?
+
+| The job | So the slides |
+|---|---|
+| **Explain**: a project at university, a lesson, a technical review, a training | Are bright and calm, with the title in the same place. The diagram, the parts with their names, the steps, the table or the graph is the slide. A colour means one thing from the first slide to the last: blue is the signal, orange is the power. Cards, icons and numbers are fine when each one holds a real part or step |
+| **Tell**: a story, a place, an event, a talk on a stage | Are led by photos, with few words. "Each slide" and "The opening slide" below are mostly for this one |
+| **Sell**: a pitch, an offer | Show the thing working first, and what happens next at the end |
+| **Be read** with nobody speaking | Carry more words, and each one makes sense alone |
+
+A student project about a motor once came back as huge words on solid copper and black slides, like the titles of
+a documentary. The deck they had sent, with circuit lines on the cover, white cards and coloured diagrams, explained the
+motor far better. It only needed the right numbers, a readable wiring drawing and larger small print.
+
+## When they hand you a deck to fix
+
+Work inside their file. A rebuild loses what they liked about it.
+
+1. **Say what works and keep it:** the ground, the colours, the typeface, the shapes, the order, the titles.
+2. **Check every fact** against the real thing (Plan it, 5), in the speaker notes too.
+3. **Then what people can't read:** small print, pale text on a bright colour, words that spill out of a box or touch
+   something, one word alone on a line. A slide with three jobs becomes two slides in the same style.
+4. **Swap the weak pictures:** a drawn screen for the real screenshot, a dark photo for a better one, in the same frame.
+5. **Check the file itself.** Decks made by a script can hide faults that LibreOffice ignores and PowerPoint may want to
+   repair: two `a:pPr` in one paragraph, the same shape id twice on a slide.
+6. A new look is one line at the end, as an offer.
 
 ## Plan it
 
@@ -11,8 +36,15 @@ a small diagram and a list, six times. Don't make that.
 3. **One idea per slide, and the title says it.** "The arch pushes sideways", not "Forces". Reading only
    the titles should tell the story.
 4. Write the line for each slide and what the picture does there, before any code.
+5. **A deck about something that was made: look at the thing before the old slides.** The code, the measurements, the photos on
+   the phone. Old slides often describe the plan, not what was built: one said two batteries and a slider from 40%, the real
+   board ran on a bench supply and started at 10%. A number somebody measured beats a range from a datasheet, and a
+   real screenshot beats a drawn one. Never say a test was done unless it was.
 
 ## Each slide
+
+For a deck that tells or sells. In one that explains, the diagram takes the place of the photo, the title stays where
+it is, and the sizes can be smaller: on a 13.33 inch slide from 14 pt in a card and 12 pt for a label.
 
 - The photo leads: half the slide or more, often all of it, on two slides out of three. When an idea needs a
   diagram, make one clear diagram that fills the slide, with the real names on it. Don't decorate with it.
@@ -36,7 +68,7 @@ the next one. Give them one thing to try or guess, like a slider the teacher can
 
 ## The opening slide
 
-Recipe 1 in `posters.md` works as well on a slide as on a poster: one word as wide as the slide, the person or
+Recipe 1 in `posters.md` is one way to open a deck that tells a story, not the only one: one word as wide as the slide, the person or
 thing standing in front of it, and the photo's background in the same colour as the word. Use it for the title
 and for one or two chapter slides. Each one gets its own blend and its own colour, and the slides between
 them stay calm. On every slide it turns into wallpaper.
@@ -86,6 +118,8 @@ deck.save("deck.pptx")
 - Fonts must exist on the computer that shows it. Use one that is surely there, or tell the user which one to
   install or embed.
 - Place photos edge to edge, at least 1920 px wide. All words stay real, editable text.
+- With only one good photo, use it more than once and light a different part each time: the whole thing first, then
+  everything dark except the parts this slide is about.
 - The Morph transition can move or grow a photo when two slides have it under the same name.
 - Turn the finished file into pictures (LibreOffice: `soffice --headless --convert-to pdf`) and look at
   every slide.

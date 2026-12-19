@@ -6,6 +6,9 @@ the one that gives this subject the strongest first screen with the photos you r
 They are starting points and not templates. If the result is the description below and nothing more, push it
 further with things only this subject has.
 
+1, 3, 6 and 10 are built on very large words, so they suit pages people come to look at. A page for choosing or acting
+(a shop, a clinic, a tool) takes one where the picture and the action lead, and keeps its title a normal size.
+
 ## 1. One thing in front of the name
 One real object, as tall as the name and standing in front of its last letter. The letters and the floor are one
 colour, taken from the object, so the word grows out of the ground it stands on. Change the object and the

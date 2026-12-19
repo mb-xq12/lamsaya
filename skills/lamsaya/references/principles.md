@@ -19,6 +19,8 @@ front page, a campaign, a poster. Other kinds use few of them, and that is right
   the laws of use in `craft.md`, 3 (Fitts, Hick, Miller, Doherty).
 - A page people read (an article, a blog, docs, a help centre): line length, type, calm, findable headings.
 - A page people choose from (a catalogue, fonts, sizes, flavours, a configurator): see the next part.
+- Something people learn from (a project talk, a lesson, how a thing works): diagrams, named parts, steps, colours that
+  mean something, a bright calm ground. Cards and icons are fine when each one holds a real part.
 
 None of the laws below is required on any page. Take the ones this kind of page and this subject need.
 
@@ -51,12 +53,16 @@ subject (the 60-30-10 rule, roughly).
 
 ## Big and small, little in between
 
-The largest words are 8 to 30 times the reading size, often as wide as the screen. Reading text stays 14 to 18
-px. Medium-sized everything tends to look flat.
+When a piece goes big, the largest words are 8 to 30 times the reading size, often as wide as the screen, and reading
+text stays 14 to 18 px. Medium-sized everything tends to look flat. But most pages never go big, and that is not a fault:
+size is one tool, not the character of a page.
 
-- **Helps:** a first screen, a poster, a section change, one number that tells the story.
-- **Skip:** a subject that should feel quiet (law, health, grief, money advice), where small calm type and space
-  carry it; a price list or timetable, where people compare equal items. A newspaper wants many steps of size.
+- **Helps:** a poster or the first screen of a page people come to look at, when the word itself is the idea; one number
+  that tells the story.
+- **Skip:** most sites. A shop, a clinic, a booking page or a tool leads with the picture and the action, and its titles
+  are a few times the reading size. Also a subject that should feel quiet (law, health, grief, money advice), where small calm type and space
+  carry it; a price list or timetable, where people compare equal items. A newspaper wants many steps of size. A slide
+  that explains needs the middle sizes: the labels on a diagram are the content.
 
 ## Pictures in different sizes
 
@@ -114,6 +120,9 @@ Pick the colours out of the photos: the glaze, the wall, the hat. The page and t
 - **Helps:** any photo-led piece.
 - **Skip:** drawn styles with no photos, which take colour from the subject's own materials or the style's
   palette; a brand with its own colours, because the brand wins.
+- **Ask what the colour says once it fills a wall.** The green of a circuit board is only what the parts sit on, and a deck
+  about a motor in that green looked like a deck about nature. Copper from the windings and black from the chip
+  said motor.
 
 ## One brave colour on large flat areas
 
@@ -121,7 +130,8 @@ A whole section in one strong flat colour tends to beat five polite colours in s
 
 - **Helps:** posters, first screens, the change between two sections.
 - **Skip:** Y2K, where shine is the look; an interface, where colour means a signal (warning, done) and a big
-  field of it would shout.
+  field of it would shout; anything that has to explain (a project talk, a lesson, the docs), where a wall of colour with
+  big words on it reads like a film title and the diagram is missing.
 
 ## Quiet behind text
 
