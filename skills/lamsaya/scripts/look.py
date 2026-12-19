@@ -6,11 +6,14 @@ usage: python look.py <page.html or URL> [--deck N] [--out FOLDER] [--wait MS] [
 
   --deck N     the page is a slide deck with N slides, moved with the right arrow key
   --out        where the pictures go (default: a .look folder next to the page)
-  --wait       how long to wait on each screen before the picture, in milliseconds (default 1400)
+  --wait       the longest wait for a screen to stop moving before its picture, in milliseconds (default 4000)
   --clean      only delete the pictures, when the work is finished
   --save FILE  only save one finished picture of the page, in the exact --size (and --scale times sharper)
   --film CSS   press the element that this selector finds, and put 12 moments of what happens next on one sheet
   --for MS     how long the film is (default 2400)
+
+Pictures are taken once a screen has stopped moving, with every animation paused for that moment, so an intro,
+a reveal or a slideshow is not caught halfway. A screen that never stops (a loop, a video) is named in the notes.
 
 It needs Python and any Chrome, Edge, Brave or Chromium. Nothing to install.
 The notes are hints, not a score. Open the pictures and judge for yourself.
@@ -243,7 +246,7 @@ SHEET = r"""async (shots, cols, width) => {
   return {sheet: c.toDataURL('image/png').split(',')[1], flat};
 }"""
 
-DIFF = r"""async (a, b) => { const px = async s => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = 160; c.height = 100; const g = c.getContext('2d'); g.drawImage(i, 0, 0, 160, 100); return g.getImageData(0, 0, 160, 100).data; };
+DIFF = r"""async (a, b) => { const px = async s => { const i = new Image(); i.src = 'data:image/' + (s.startsWith('/9j/') ? 'jpeg' : 'png') + ';base64,' + s; await i.decode(); const c = document.createElement('canvas'); c.width = 160; c.height = 100; const g = c.getContext('2d'); g.drawImage(i, 0, 0, 160, 100); return g.getImageData(0, 0, 160, 100).data; };
   const p = await px(a), q = await px(b); let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 14) n++; return n / 16000; }"""
 
 
@@ -273,7 +276,10 @@ BEHIND = r"""async (shot, lines, stages) => {
   return {weak, cross: [...new Set(cross)].slice(0, 3), cut};
 }"""
 
-HIDE = "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition: none !important; caret-color: transparent !important } svg text { fill: transparent !important; stroke: transparent !important }"
+# Hold every animation still for the moment of a picture: CSS and Web Animations by the browser, drawing loops here.
+HOLD = "(() => { const w = window; if (w.__lookHeld) return; w.__lookHeld = []; w.__lookRaf = w.requestAnimationFrame; w.requestAnimationFrame = cb => (w.__lookHeld.push(cb), 0); try { w.gsap && w.gsap.ticker.sleep() } catch (e) {} })()"
+LET_GO = "(() => { const w = window; if (!w.__lookHeld) return; const q = w.__lookHeld; w.requestAnimationFrame = w.__lookRaf; delete w.__lookHeld; for (const cb of q) w.requestAnimationFrame(cb); try { w.gsap && w.gsap.ticker.wake() } catch (e) {} })()"
+HIDE = "*, *::before, *::after { color: transparent !important; -webkit-text-fill-color: transparent !important; text-shadow: none !important; transition-duration: 0s !important; transition-delay: 0s !important; caret-color: transparent !important } svg text { fill: transparent !important; stroke: transparent !important }"
 
 
 def main():
@@ -281,7 +287,7 @@ def main():
     ap.add_argument("page")
     ap.add_argument("--deck", type=int, default=0)
     ap.add_argument("--out")
-    ap.add_argument("--wait", type=int, default=1400)
+    ap.add_argument("--wait", type=int, default=4000)
     ap.add_argument("--clean", action="store_true")
     ap.add_argument("--save")
     ap.add_argument("--film")
@@ -329,6 +335,34 @@ def main():
         def save(name, data):
             (out / name).write_bytes(base64.b64decode(data))
 
+        blank = new_tab()
+
+        def glance(t):
+            return t.call("Page.captureScreenshot", format="jpeg", quality=40)["data"]
+
+        def settle(t, least, most):
+            """Wait until the screen stops changing, up to `most` ms. Returns (it moved, it stopped)."""
+            time.sleep(least / 1000)
+            end, prev, calm, moved = time.time() + max(0, most - least) / 1000, glance(t), 0, False
+            while time.time() < end:
+                time.sleep(0.25)
+                cur = glance(t)
+                d, prev = blank.js(f"({DIFF})({json.dumps(prev)}, {json.dumps(cur)})"), cur
+                if d < 0.002:
+                    calm += 1
+                    if calm == 2:
+                        return moved, True
+                else:
+                    calm, moved = 0, True
+            return moved, False
+
+        def hold(t, on):
+            try:
+                t.call("Animation.setPlaybackRate", playbackRate=0 if on else 1)
+            except RuntimeError:
+                pass
+            t.js(HOLD if on else LET_GO)
+
         def open_page(w, h, phone, scale=1):
             t = new_tab()
             for domain in ("Page", "Runtime", "Log", "Network"):
@@ -341,12 +375,12 @@ def main():
             while time.time() < end and t.js("document.readyState") != "complete":
                 time.sleep(0.1)
             t.js("Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 6000))]).then(() => 1)")
-            time.sleep(max(a.wait, 1800) / 1000)
+            t.moved, t.still = settle(t, 800, max(a.wait, 1800))
             return t
 
         def walk(t, h, most):
             """Take a picture of each screen or slide, and measure it."""
-            shots, info = [], []
+            shots, info, t.restless, most = [], [], [], a.wait
             tall = t.js("document.documentElement.scrollHeight")
             n = a.deck or min(most, max(1, -(-tall // h)))
             for i in range(n):
@@ -357,23 +391,32 @@ def main():
                     # scroll in steps, so things that appear on scroll get their chance
                     to = i * (tall - h) / max(1, n - 1)
                     t.js(f"(async () => {{ const a = scrollY, b = {to}; for (let k = 1; k <= 8; k++) {{ scrollTo({{top: a + (b - a) * k / 8, behavior: 'instant'}}); await new Promise(r => setTimeout(r, 40)); }} }})()")
-                time.sleep(a.wait / 1000)
-                shots.append(t.picture())
-                info.append(t.js(SCREEN))
-                t.js(f"(() => {{ const s = document.createElement('style'); s.id = 'look-hide'; s.textContent = {json.dumps(HIDE)}; document.head.append(s); }})()")
-                bare = t.picture()
-                t.js("document.getElementById('look-hide').remove()")
+                moved, still = settle(t, 300, most)
+                if not still:
+                    t.restless.append(i + 1)
+                    most = min(most, 1500)          # it loops: waiting longer on the next screens won't help
+                if i == 0 and moved:
+                    t.moved = True
+                hold(t, True)
+                try:
+                    shots.append(t.picture())
+                    info.append(t.js(SCREEN))
+                    t.js(f"(() => {{ const s = document.createElement('style'); s.id = 'look-hide'; s.textContent = {json.dumps(HIDE)}; document.head.append(s); }})()")
+                    bare = t.picture()
+                    t.js("document.getElementById('look-hide').remove()")
+                finally:
+                    hold(t, False)
                 info[-1]["behind"] = blank.js(f"({BEHIND})({json.dumps(bare)}, {json.dumps(info[-1]['lines'])}, {json.dumps(info[-1]['stages'])})")
             return shots, info
 
         if a.save:
             w, h = map(int, a.size.lower().split("x"))
             t = open_page(w, h, False, a.scale)
-            time.sleep(1.5)                                  # a canvas may still be drawing
+            settle(t, 300, a.wait)                           # a canvas may still be drawing
+            hold(t, True)
             pathlib.Path(a.save).write_bytes(base64.b64decode(t.picture()))
             return print(f"saved {a.save}, {round(w * a.scale)} x {round(h * a.scale)}")
 
-        blank = new_tab()
         if a.film:
             w, h = map(int, a.size.lower().split("x"))
             t = open_page(w, h, w < 600)
@@ -391,6 +434,7 @@ def main():
             return print(f"{out / 'film.png'}: before the press, then after {', '.join(map(str, at[1:]))} ms")
 
         desk = open_page(1280, 800, False)
+        fps = desk.js("new Promise(r => { let n = 0; const s = performance.now(); const f = () => { n++; performance.now() - s < 500 ? requestAnimationFrame(f) : r(n * 2) }; requestAnimationFrame(f) })")
         first = desk.picture()
         time.sleep(0.9)
         second = desk.picture()
@@ -432,8 +476,13 @@ def main():
             notes.append(f"No font was loaded. This is a system font: {', '.join(page['system'][:3])}.")
         if page["missing"]:
             notes.append(f"Asked for but not loaded: {', '.join(page['missing'][:4])}.")
-        if moves < 0.002 and not page["running"]:
+        if moves < 0.002 and not page["running"] and not desk.moved:
             notes.append(f"Nothing moves on the first {word} once it has settled. Fine if scroll or touch does the work.")
+        for tab, where in ((desk, ""), (phone, "phone ")):
+            if tab.restless:
+                notes.append(f"Still moving after the wait, {where}{word} {', '.join(map(str, tab.restless))}: a loop or a video. Those pictures are one moment of it, so judge them and their notes with care.")
+        if fps < 30:
+            notes.append(f"This browser drew only about {fps} frames a second here, so motion is slower than on a normal screen. The pictures waited for it; judge the motion itself on a real browser.")
         if a.deck and same:
             notes.append(f"Looks the same as the one before, the right arrow may not work: {word} {', '.join(map(str, same))}.")
         told = set()
